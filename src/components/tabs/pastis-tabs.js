@@ -1,12 +1,36 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css, nothing } from 'lit';
 
+/**
+ * Tabs: a tab list and the active tab's panel.
+ *
+ * - **Tabs:** the `tabs` property, `[{ id, label, icon?, badge?, disabled?, content? }]`. The
+ *   panel shows the active tab's `content`, else the slot named after its `id`.
+ * - **Keyboard:** Tab reaches the active tab; Arrow Left/Right move to the previous/next enabled
+ *   tab and activate it, Home/End the first/last; Enter or Space activate.
+ * - **Event:** `pastis-tab-change` with `detail { tab }`, cancelable: `preventDefault()` keeps
+ *   `active` as it was, so an app can keep the tabs controlled (for example, following the URL).
+ * - **Font:** labels are the component font (mono, uppercase unless `label-case="none"`); the
+ *   panel inherits the page's font, so slotted content looks as it does elsewhere.
+ *
+ * @fires pastis-tab-change - A tab was activated, detail { tab }; cancelable
+ * @csspart tablist - The tab list
+ * @csspart tab - Each tab button
+ * @csspart panel - The tab panel
+ */
 export class PastisTabs extends LitElement {
   static properties = {
+    /** The tabs: `[{ id, label, icon?, badge?, disabled?, content? }]`. */
     tabs: { type: Array },
+    /** The active tab's `id`; the first enabled tab when unset. */
     active: { type: String, reflect: true },
+    /** `default` (underlined) or `pills`. */
     variant: { type: String, reflect: true },
+    /** `sm`, `md` (default) or `lg`. */
     size: { type: String, reflect: true },
+    /** Tabs share the full width. */
     fullWidth: { type: Boolean, attribute: 'full-width', reflect: true },
+    /** `none` keeps labels as written instead of uppercase. */
+    labelCase: { type: String, attribute: 'label-case', reflect: true },
   };
 
   static styles = css`
@@ -54,6 +78,11 @@ export class PastisTabs extends LitElement {
       white-space: nowrap;
       position: relative;
       transition: color 120ms ease;
+    }
+
+    :host([label-case="none"]) .tab-btn {
+      text-transform: none;
+      letter-spacing: normal;
     }
 
     :host([size="sm"]) .tab-btn { padding: 7px 12px; font-size: 11px; }
@@ -117,11 +146,10 @@ export class PastisTabs extends LitElement {
       border-color: var(--text-primary, #f9f4da);
     }
 
+    /* The panel inherits the font: slotted content keeps the page's typography */
     .tab-panel {
       padding: 20px 0;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
       color: var(--text-secondary, #fff);
-      font-size: 14px;
     }
   `;
 
@@ -131,6 +159,7 @@ export class PastisTabs extends LitElement {
     this.variant = 'default';
     this.size = 'md';
     this.fullWidth = false;
+    this.labelCase = 'upper';
   }
 
   updated(changed) {
@@ -142,26 +171,39 @@ export class PastisTabs extends LitElement {
 
   _selectTab(tab) {
     if (tab.disabled) return;
-    this.active = tab.id;
-    this.dispatchEvent(new CustomEvent('pastis-tab-change', {
+    const accepted = this.dispatchEvent(new CustomEvent('pastis-tab-change', {
       detail: { tab: tab.id },
-      bubbles: true, composed: true
+      bubbles: true, composed: true, cancelable: true,
     }));
+    if (accepted) this.active = tab.id;
+  }
+
+  _focusTab(tab) {
+    this.shadowRoot?.querySelector(`[data-id="${CSS.escape(tab.id)}"]`)?.focus();
   }
 
   _handleKeydown(e, tab) {
+    const enabled = this.tabs.filter(t => !t.disabled);
+    const idx = this.tabs.indexOf(tab);
+    let target;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       this._selectTab(tab);
+      return;
     } else if (e.key === 'ArrowRight') {
-      const idx = this.tabs.indexOf(tab);
-      const next = this.tabs.find((t, i) => i > idx && !t.disabled);
-      if (next) { this._selectTab(next); this.shadowRoot?.querySelector(`[data-id="${next.id}"]`)?.focus(); }
+      target = this.tabs.find((t, i) => i > idx && !t.disabled);
     } else if (e.key === 'ArrowLeft') {
-      const idx = this.tabs.indexOf(tab);
-      const prev = [...this.tabs].reverse().find((t, i) => this.tabs.length - 1 - i < idx && !t.disabled);
-      if (prev) { this._selectTab(prev); this.shadowRoot?.querySelector(`[data-id="${prev.id}"]`)?.focus(); }
+      target = [...this.tabs].reverse().find((t, i) => this.tabs.length - 1 - i < idx && !t.disabled);
+    } else if (e.key === 'Home') {
+      target = enabled[0];
+    } else if (e.key === 'End') {
+      target = enabled[enabled.length - 1];
     }
+    if (!target || target === tab) return;
+    e.preventDefault();
+    // Focus moves even when the change is cancelled; the app's new `active` follows.
+    this._focusTab(target);
+    this._selectTab(target);
   }
 
   render() {
@@ -174,8 +216,9 @@ export class PastisTabs extends LitElement {
             <button
               class="tab-btn ${tab.id === this.active ? 'active' : ''}"
               role="tab"
+              id="tab-${tab.id}"
               aria-selected="${tab.id === this.active}"
-              aria-controls="panel-${tab.id}"
+              aria-controls=${tab.id === this.active ? `panel-${tab.id}` : nothing}
               data-id="${tab.id}"
               ?disabled="${tab.disabled}"
               @click="${() => this._selectTab(tab)}"
@@ -193,6 +236,7 @@ export class PastisTabs extends LitElement {
           class="tab-panel"
           id="panel-${this.active}"
           role="tabpanel"
+          aria-labelledby=${activeTab ? `tab-${activeTab.id}` : nothing}
           part="panel"
         >
           ${activeTab?.content ? html`${activeTab.content}` : html`<slot name="${this.active}"></slot>`}

@@ -67,3 +67,31 @@ export const WithDisabled = {
     return el;
   },
 };
+
+/**
+ * Controlled: `pastis-tab-change` is cancelled and `active` follows the app's state (here a
+ * stand-in for the URL), as written with `label-case="none"`. The panel's slotted content keeps
+ * the page's font.
+ */
+export const Controlled = {
+  render: () => {
+    const wrap = document.createElement('div');
+    wrap.style.fontFamily = 'var(--font-family-body)';
+    wrap.innerHTML = `
+      <pastis-tabs label-case="none">
+        <p slot="items" style="margin:0">Order tiles · Book the plumber · Pick a worktop</p>
+        <p slot="notes" style="margin:0">Kitchen measurements: 3.2 m × 2.8 m, window on the north wall.</p>
+      </pastis-tabs>
+      <p style="color:var(--text-tertiary);font-size:var(--font-size-caption)">Route: <code>/projects/kitchen/items</code></p>`;
+    const tabs = wrap.querySelector('pastis-tabs');
+    const route = wrap.querySelector('code');
+    tabs.tabs = [{ id: 'items', label: 'Items' }, { id: 'notes', label: 'Notes', badge: 1 }];
+    tabs.active = 'items';
+    tabs.addEventListener('pastis-tab-change', (e) => {
+      e.preventDefault();
+      route.textContent = `/projects/kitchen/${e.detail.tab}`;
+      tabs.active = e.detail.tab;
+    });
+    return wrap;
+  },
+};

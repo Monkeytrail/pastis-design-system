@@ -60,3 +60,4 @@ export * from './components/list-row/pastis-list-row.js';
 export * from './components/app-layout/pastis-app-layout.js';
 export * from './components/sidebar/pastis-sidebar.js';
 export * from './components/kbd/pastis-kbd.js';
+export * from './components/menu/pastis-menu.js';

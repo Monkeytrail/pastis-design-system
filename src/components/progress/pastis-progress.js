@@ -1,17 +1,41 @@
 import { LitElement, html, css } from 'lit';
 
+/**
+ * Progress: a bar (default) or a ring showing how far something is along.
+ *
+ * The `label` names the progress bar and is shown with it; `label-hidden` keeps it as the
+ * accessible name only (for example when the same words are already next to the bar).
+ *
+ * @csspart progress - The bar variant's wrapper
+ * @csspart track - The bar's track (the `progressbar`)
+ * @csspart bar - The bar's fill
+ * @csspart ring - The ring variant (the `progressbar`)
+ */
 export class PastisProgress extends LitElement {
   static properties = {
+    /** Current value, from 0 to `max`. */
     value: { type: Number, reflect: true },
+    /** The value that means complete (default 100). */
     max: { type: Number },
+    /** `bar` (default) or `ring`. */
     variant: { type: String, reflect: true },
+    /** `xs`, `sm`, `md` (default), `lg` or `xl`. */
     size: { type: String, reflect: true },
+    /** Overrides the fill colour (use a token, such as `var(--status-success)`). */
     color: { type: String },
+    /** The progress bar's accessible name, shown above the bar (below the ring). */
     label: { type: String },
+    /** Keeps the label for assistive technology only. */
+    labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
+    /** Shows the percentage. */
     showValue: { type: Boolean, attribute: 'show-value', reflect: true },
+    /** Marching stripes on the fill. */
     animated: { type: Boolean, reflect: true },
+    /** Unknown progress: a moving fill, no value. */
     indeterminate: { type: Boolean, reflect: true },
+    /** Ring radius in px. */
     radius: { type: Number },
+    /** Ring stroke width in px. */
     strokeWidth: { type: Number, attribute: 'stroke-width' },
   };
 
@@ -154,6 +178,7 @@ export class PastisProgress extends LitElement {
     this.animated = false;
     this.indeterminate = false;
     this.showValue = false;
+    this.labelHidden = false;
     this.radius = 36;
     this.strokeWidth = 6;
   }
@@ -187,7 +212,7 @@ export class PastisProgress extends LitElement {
           ? html`<span class="ring-value">${Math.round(pct)}%</span>`
           : ''}
       </div>
-      ${this.label ? html`<div class="progress-header"><span class="label">${this.label}</span></div>` : ''}
+      ${this.label && !this.labelHidden ? html`<div class="progress-header"><span class="label">${this.label}</span></div>` : ''}
     `;
   }
 
@@ -195,12 +220,15 @@ export class PastisProgress extends LitElement {
     if (this.variant === 'ring') return this._renderRing();
 
     const pct = this._getPercentage();
+    // The track carries the name (aria-label); a hidden label is not rendered as text at all.
+    const visibleLabel = this.label && !this.labelHidden;
+    const valueShown = this.showValue && !this.indeterminate;
 
     return html`
       <div class="progress-wrap" part="progress">
-        ${this.label || this.showValue ? html`
+        ${visibleLabel || valueShown ? html`
           <div class="progress-header">
-            ${this.label ? html`<span class="label">${this.label}</span>` : ''}
+            ${visibleLabel ? html`<span class="label">${this.label}</span>` : ''}
             ${this.showValue && !this.indeterminate ? html`<span>${Math.round(pct)}%</span>` : ''}
           </div>
         ` : ''}

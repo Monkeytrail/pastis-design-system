@@ -12,6 +12,7 @@ export default {
     indeterminate: { control: 'boolean' },
     showValue: { control: 'boolean' },
     label: { control: 'text' },
+    labelHidden: { control: 'boolean' },
   },
   render: (args) => {
     const el = document.createElement('pastis-progress');
@@ -22,6 +23,7 @@ export default {
     el.indeterminate = args.indeterminate || false;
     el.showValue = args.showValue || false;
     if (args.label) el.label = args.label;
+    el.labelHidden = args.labelHidden || false;
     el.style.maxWidth = '400px';
     return el;
   },
@@ -30,6 +32,15 @@ export default {
 export const Default = { args: { value: 65, size: 'md' } };
 export const WithLabel = { args: { value: 45, label: 'UPLOAD SEQUENCE', showValue: true } };
 export const Ring = { args: { value: 72, variant: 'ring', showValue: true } };
+/** `label-hidden`: the label names the bar for assistive technology; the visible text is the app's own. */
+export const LabelHidden = {
+  render: () => `
+    <div style="max-width:400px;font-family:var(--font-family-body);color:var(--text-secondary)">
+      <p style="margin:0 0 8px">Kitchen renovation · 3 of 5 done</p>
+      <pastis-progress value="3" max="5" size="xs" label="Kitchen renovation, 3 of 5 done" label-hidden></pastis-progress>
+    </div>
+  `,
+};
 export const Indeterminate = { args: { indeterminate: true, label: 'LOADING...' } };
 export const Animated = { args: { value: 60, animated: true, label: 'SYNCING DATA' } };
 

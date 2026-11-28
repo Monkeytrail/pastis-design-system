@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as MenuStories from '../../components/menu/pastis-menu.stories.js';
+
+<Meta of={MenuStories} name="Usage" />
+
+# Menu
+
+`<pastis-menu>` is a menu button: a button that opens a short list of actions
+(`<pastis-menu-item>`), following the ARIA menu button pattern.
+
+<Canvas of={MenuStories.Default} />
+<Canvas of={MenuStories.InTaskRow} />
+
+## Usage
+
+- **Trigger:** `label` is the button's text and accessible name (it also names the menu), `icon`
+  an icon from the Pastis set before it. `label-hidden` makes the trigger icon-only, the label
+  staying its name; write it out in full ("More for Order tiles"). The `trigger` slot replaces
+  the built-in icon and label. `size` is `sm` (32 px) or `md` (40 px).
+- **Items:** `<pastis-menu-item value icon disabled destructive>` with its text as content. A
+  `disabled` item is reachable with the arrow keys but cannot be chosen; `destructive` draws it
+  in the error colour (Delete).
+- **Event:** choosing an item closes the menu, returns focus to the trigger, then fires
+  `pastis-select { value }` from the menu. A handler may move focus on (into a dialog it opens).
+- **Keyboard:** Enter, Space or Arrow Down open on the first item, Arrow Up on the last. In the
+  menu the arrows move (wrapping), Home and End go to the ends, typed characters to the next item
+  starting with them, Enter or Space choose, Escape closes and refocuses the trigger, Tab closes
+  and moves on. Keys the open menu handles do not reach the page, so app shortcuts and an Escape
+  that closes a pane stay quiet.
+- **Placement:** the popup is in the top layer (the Popover API; a fixed popup where it is
+  missing), so a row's `overflow` or hover opacity never clips it. It opens below the trigger,
+  above when only that fits, lined up with the trigger's `align` edge (`start` or `end`) and kept
+  inside the viewport. A click outside closes it.
+- **In a task row:** put menus in the `actions` slot (`slot="actions"`), usually `size="sm"`,
+  icon-only and `align="end"`. The focused item keeps a compact row's actions visible.
+
+<Controls of={MenuStories.Default} />
+
+## Do
+
+```html
+<pastis-menu slot="actions" size="sm" icon="more" label="More for Order tiles" label-hidden align="end">
+  <pastis-menu-item value="rename" icon="edit">Rename</pastis-menu-item>
+  <pastis-menu-item value="delete" icon="trash" destructive>Delete</pastis-menu-item>
+</pastis-menu>
+```
+
+## Don't
+
+```html
+<!-- Don't use a menu to pick a value that stays shown: use pastis-select or a segmented control -->
+<pastis-menu label="Priority">…</pastis-menu>
+
+<!-- Don't leave an icon-only trigger without a label: it would have no name -->
+<pastis-menu icon="more" label-hidden>…</pastis-menu>
+```

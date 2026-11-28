@@ -25,6 +25,7 @@ const INITIAL_SET = [
   'today', 'calendar', 'list', 'search', 'flag', 'repeat', 'clock', 'tag', 'subtasks', 'alert',
   'plus', 'check', 'close', 'more', 'edit', 'trash', 'chevron-right', 'chevron-left', 'chevron-down', 'inbox',
   'trash-restore', 'grip', 'panel-left', 'settings', 'board', 'layers', 'keyboard',
+  'folder', 'folder-open', 'notebook', 'note', 'link', 'attachment', 'copy', 'external-link', 'archive',
 ];
 
 describe('pastis-icon', () => {
