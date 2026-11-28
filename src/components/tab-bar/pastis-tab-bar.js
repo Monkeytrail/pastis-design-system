@@ -143,7 +143,7 @@ export class PastisTabBarItem extends LitElement {
       background: var(--action-primary, #fcba28);
       color: var(--action-primary-text, #0d0d0d);
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       line-height: var(--space-md, 16px);
       text-align: center;
       white-space: nowrap;

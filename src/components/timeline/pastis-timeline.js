@@ -44,9 +44,9 @@ export class PastisTimeline extends LitElement {
     .timeline:has(.item:hover) .item:hover { opacity: 1; }
 
     .title {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       font-size: clamp(var(--font-size-h5, 19px), 2.5vw, var(--font-size-h3, 26px));
-      font-weight: var(--font-weight-display, 400);
+      font-weight: var(--pastis-heading-weight, var(--font-weight-display, 400));
       line-height: var(--line-height-h3, 1.25);
       color: var(--text-primary, #f9f4da);
       margin: 0;

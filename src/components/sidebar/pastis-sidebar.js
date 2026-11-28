@@ -126,10 +126,10 @@ export class PastisSidebarSection extends LitElement {
       font-family: inherit;
       font-size: var(--font-size-caption, 12px);
       font-weight: var(--font-weight-semibold, 600);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       line-height: var(--line-height-caption, 1.4);
       text-align: start;
-      text-transform: uppercase;
+      text-transform: var(--pastis-label-case, uppercase);
       cursor: pointer;
     }
     .heading:hover { color: var(--text-primary, #f4eee3); }
@@ -274,13 +274,13 @@ export class PastisSidebarItem extends LitElement {
 
     .lead { flex: none; display: inline-flex; width: var(--space-md, 16px); justify-content: center; }
     :host([current]) .lead { color: var(--text-accent, #fcba28); }
-    .marker { font-family: var(--font-family-mono, monospace); }
+    .marker { font-family: var(--pastis-control-font, var(--font-family-mono, monospace)); }
 
     .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .count {
       flex: none;
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
       font-size: var(--font-size-caption, 12px);
       color: var(--text-tertiary, #a39b90);
     }

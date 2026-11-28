@@ -30,11 +30,11 @@ export class PastisBreadcrumb extends LitElement {
     li {
       display: inline-flex;
       align-items: center;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     .crumb {
@@ -54,7 +54,7 @@ export class PastisBreadcrumb extends LitElement {
 
     .crumb.active {
       color: var(--text-primary, #f9f4da);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       cursor: default;
       pointer-events: none;
     }
@@ -66,7 +66,7 @@ export class PastisBreadcrumb extends LitElement {
       font-size: 12px;
       margin: 0 8px;
       user-select: none;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .ellipsis {
@@ -74,8 +74,8 @@ export class PastisBreadcrumb extends LitElement {
       cursor: pointer;
       padding: 4px 6px;
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 12px;
       transition: color 120ms ease;
       background: none;

@@ -82,7 +82,7 @@ export class PastisListRow extends LitElement {
 
     .lead { flex: none; display: inline-flex; width: 20px; justify-content: center; }
     pastis-icon { color: var(--text-accent, #fcba28); }
-    .marker { font-family: var(--font-family-mono, 'Fira Code', monospace); color: var(--text-secondary, #fff); }
+    .marker { font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace)); color: var(--text-secondary, #fff); }
 
     .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .label { overflow-wrap: anywhere; }
@@ -94,7 +94,7 @@ export class PastisListRow extends LitElement {
 
     .count {
       flex: none;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
     }
 

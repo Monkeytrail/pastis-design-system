@@ -39,17 +39,17 @@ export class PastisCodeBlock extends LitElement {
 
     .filename {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
     }
 
     .lang-badge {
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-full, 9999px);
@@ -63,9 +63,9 @@ export class PastisCodeBlock extends LitElement {
       color: var(--text-primary, #f9f4da);
       font-family: var(--font-family-mono, 'Fira Code', monospace);
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
       padding: 4px 10px;
       cursor: pointer;
       transition: background 120ms ease;

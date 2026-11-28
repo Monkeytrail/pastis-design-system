@@ -20,11 +20,11 @@ export class PastisDropdown extends LitElement {
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -39,9 +39,9 @@ export class PastisDropdown extends LitElement {
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       transition: border-color 120ms ease;
       user-select: none;
@@ -69,7 +69,7 @@ export class PastisDropdown extends LitElement {
       color: var(--text-tertiary, #909498);
       transition: transform 120ms ease;
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     :host([open]) .chevron { transform: rotate(180deg); }
@@ -100,9 +100,9 @@ export class PastisDropdown extends LitElement {
       padding: 6px 10px;
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       background: var(--bg-primary, #0d0d0d);
       color: var(--text-secondary, #fff);
       outline: none;
@@ -121,9 +121,9 @@ export class PastisDropdown extends LitElement {
       padding: 8px 12px;
       border-radius: var(--radius-md, 6px);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       transition: background 120ms ease;
       display: flex;
@@ -151,9 +151,9 @@ export class PastisDropdown extends LitElement {
       text-align: center;
       color: var(--text-tertiary, #909498);
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     .wrap {
@@ -162,10 +162,10 @@ export class PastisDropdown extends LitElement {
 
     .error-text {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--status-error, #f0505e);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
   `;
 

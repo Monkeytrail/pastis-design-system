@@ -32,7 +32,8 @@ pastis-editor > :not([slot]) {
 .pastis-prose h3 {
   margin: var(--space-md, 16px) 0 var(--space-xs, 4px);
   color: var(--text-primary, #f4eee3);
-  font-family: var(--font-family-display, Georgia, serif);
+  font-family: var(--pastis-heading-font, var(--font-family-display, Georgia, serif));
+  font-weight: var(--pastis-heading-weight, bold);
   line-height: 1.25;
 }
 

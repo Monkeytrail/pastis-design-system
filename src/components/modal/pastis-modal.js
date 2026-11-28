@@ -158,11 +158,11 @@ export class PastisModal extends LitElement {
     }
 
     .modal-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 18px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0;
     }
@@ -179,8 +179,8 @@ export class PastisModal extends LitElement {
       cursor: pointer;
       color: var(--text-primary, #f9f4da);
       font-size: 14px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       transition: box-shadow 120ms ease;
       flex-shrink: 0;
     }
@@ -198,7 +198,7 @@ export class PastisModal extends LitElement {
       padding: 24px;
       overflow-y: auto;
       flex: 1;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-secondary, #fff);
       font-size: 14px;
     }

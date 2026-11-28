@@ -22,7 +22,7 @@ export class PastisCard extends LitElement {
       transition:
         box-shadow 120ms ease,
         transform 120ms ease;
-      font-family: var(--font-family-mono, "Fira Code", monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, "Fira Code", monospace));
       padding: 16px;
     }
 
@@ -114,9 +114,9 @@ export class PastisCard extends LitElement {
 
     slot[name="header"]::slotted(*) {
       margin: 0;
-      font-family: var(--font-family-mono, "Fira Code", monospace);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, "Fira Code", monospace));
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 

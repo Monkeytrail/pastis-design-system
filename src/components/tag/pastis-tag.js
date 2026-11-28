@@ -19,10 +19,10 @@ export class PastisTag extends LitElement {
       gap: 5px;
       border-radius: var(--radius-full, 9999px);
       border: var(--border-width, 1px) solid currentColor;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: default;
       user-select: none;
       transition: box-shadow 120ms ease;
@@ -91,7 +91,7 @@ export class PastisTag extends LitElement {
       font-size: 12px;
       line-height: 1;
       margin-left: 1px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .remove-btn:focus-visible {

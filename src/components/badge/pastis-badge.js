@@ -17,10 +17,10 @@ export class PastisBadge extends LitElement {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.05em);
       border: var(--border-width, 1px) solid currentColor;
       border-radius: var(--radius-full, 9999px);
       white-space: nowrap;

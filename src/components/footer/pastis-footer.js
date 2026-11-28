@@ -29,7 +29,7 @@ export class PastisFooter extends LitElement {
       margin: var(--space-lg, 24px);
       border-radius: var(--radius-2xl, 2px);
       background: var(--bg-card, #1e1e1e);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: var(--space-4xl, 96px) var(--grid-margin, 40px) var(--space-xl, 32px);
     }
 
@@ -58,9 +58,9 @@ export class PastisFooter extends LitElement {
 
     .brand-name {
       font-size: 20px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0 0 var(--space-xs, 4px);
     }
@@ -119,9 +119,9 @@ export class PastisFooter extends LitElement {
 
     .col-heading {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
       margin: 0 0 var(--space-md, 16px);
     }

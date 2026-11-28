@@ -44,7 +44,7 @@ export class PastisToast extends LitElement {
       border: var(--border-width, 1px) solid currentColor;
       max-width: 360px;
       min-width: 280px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       background: var(--bg-primary, #0d0d0d);
       position: relative;
       overflow: hidden;
@@ -68,17 +68,17 @@ export class PastisToast extends LitElement {
     .toast-content { flex: 1; min-width: 0; }
 
     .toast-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       margin: 0 0 4px;
       color: inherit;
     }
 
     .toast-message {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
       color: var(--text-secondary, #fff);
       margin: 0;
@@ -94,7 +94,7 @@ export class PastisToast extends LitElement {
       padding: 0;
       flex-shrink: 0;
       line-height: 1;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .progress-bar {

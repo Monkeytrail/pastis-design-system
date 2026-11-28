@@ -88,7 +88,7 @@ export class PastisShelf extends LitElement {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       background: transparent;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
       font-size: 16px;
       cursor: pointer;
       transition:

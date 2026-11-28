@@ -44,14 +44,14 @@ export class PastisEditor extends LitElement {
       display: flex;
       flex-direction: column;
       gap: var(--space-sm, 8px);
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     .label {
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 

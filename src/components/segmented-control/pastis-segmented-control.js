@@ -34,11 +34,11 @@ export class PastisSegmentedControl extends LitElement {
     .label {
       display: block;
       margin-bottom: var(--space-xs, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-caption, 11px);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -65,9 +65,9 @@ export class PastisSegmentedControl extends LitElement {
       border-inline-start: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       background: transparent;
       color: var(--text-secondary, #fff);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-body-sm, 14px);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       cursor: pointer;
       transition: background 120ms ease, color 120ms ease;
     }

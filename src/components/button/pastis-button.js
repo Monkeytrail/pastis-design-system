@@ -91,12 +91,12 @@ export class PastisButton extends LitElement {
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.05em);
       border: var(--border-width, 1px) solid var(--action-primary, #fcba28);
-      border-radius: var(--radius-2xl, 24px);
+      border-radius: var(--pastis-button-radius, var(--radius-2xl, 24px));
       cursor: pointer;
       text-decoration: none;
       transition: box-shadow 120ms ease, transform 80ms ease,

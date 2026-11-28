@@ -15,7 +15,7 @@ export class PastisSpecTable extends LitElement {
     table {
       width: 100%;
       border-collapse: collapse;
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
       font-size: 12px;
       color: var(--text-primary, #f9f4da);
     }
@@ -24,9 +24,9 @@ export class PastisSpecTable extends LitElement {
       text-align: left;
       padding-bottom: 12px;
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
 
@@ -49,7 +49,7 @@ export class PastisSpecTable extends LitElement {
     .preview { width: 55%; }
 
     .type-sample {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;

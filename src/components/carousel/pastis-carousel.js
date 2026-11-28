@@ -22,7 +22,7 @@ export class PastisCarousel extends LitElement {
       border-radius: var(--radius-md, 6px);
       overflow: hidden;
       background: var(--bg-card, #1e1e1e);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .slides-track {
@@ -72,9 +72,9 @@ export class PastisCarousel extends LitElement {
 
     .slide-title {
       font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0 0 4px;
     }
@@ -101,7 +101,7 @@ export class PastisCarousel extends LitElement {
       justify-content: center;
       cursor: pointer;
       font-size: 18px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       z-index: 10;
       transition: background 120ms ease;
     }
@@ -160,9 +160,9 @@ export class PastisCarousel extends LitElement {
       border-radius: var(--radius-sm, 4px);
       color: var(--text-primary, #f9f4da);
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       padding: 3px 8px;
     }
 

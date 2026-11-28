@@ -45,7 +45,7 @@ export class PastisTestimonial extends LitElement {
     }
 
     .mark {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 64px;
       line-height: 1;
       color: var(--action-primary, #fcba28);
@@ -103,11 +103,11 @@ export class PastisTestimonial extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
       font-weight: 700;
       color: var(--text-primary, #f9f4da);
-      text-transform: uppercase;
+      text-transform: var(--pastis-label-case, uppercase);
     }
 
     .avatar img {
@@ -120,11 +120,11 @@ export class PastisTestimonial extends LitElement {
     .author-info { display: flex; flex-direction: column; gap: 2px; }
 
     .author-name {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 

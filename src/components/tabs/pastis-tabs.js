@@ -64,11 +64,11 @@ export class PastisTabs extends LitElement {
       align-items: center;
       gap: 6px;
       padding: 10px 16px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
       background: none;
       border: none;
@@ -95,7 +95,7 @@ export class PastisTabs extends LitElement {
     .tab-btn.active {
       color: var(--text-primary, #f9f4da);
       border-bottom-color: var(--text-primary, #f9f4da);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
     }
 
     .tab-btn:disabled {
@@ -128,8 +128,8 @@ export class PastisTabs extends LitElement {
       border-radius: var(--radius-full, 9999px);
       border: var(--border-width, 1px) solid currentColor;
       font-size: 10px;
-      font-weight: 700;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-weight: var(--pastis-label-weight, 700);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: 1px 5px;
       line-height: 14px;
     }

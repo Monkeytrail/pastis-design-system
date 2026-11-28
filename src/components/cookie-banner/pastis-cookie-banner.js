@@ -27,7 +27,7 @@ export class PastisCookieBanner extends LitElement {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-lg, 8px);
       padding: 24px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     :host([position="bottom-left"]) .banner,
@@ -45,17 +45,17 @@ export class PastisCookieBanner extends LitElement {
     .cookie-icon { font-size: 24px; margin-bottom: 12px; display: block; }
 
     .banner-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0 0 8px;
     }
 
     .banner-message {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
       color: var(--text-secondary, #fff);
       line-height: 1.6;
@@ -65,7 +65,7 @@ export class PastisCookieBanner extends LitElement {
     .privacy-link {
       color: var(--text-primary, #f9f4da);
       text-decoration: underline;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .categories {
@@ -89,28 +89,28 @@ export class PastisCookieBanner extends LitElement {
     .category-info {}
 
     .category-name {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-secondary, #fff);
       margin: 0;
     }
 
     .category-desc {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 10px;
       color: var(--text-tertiary, #909498);
       margin: 2px 0 0;
     }
 
     .required-badge {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       background: var(--bg-elevated, #383c44);
       color: var(--text-tertiary, #909498);
       border: var(--border-width, 1px) solid var(--text-tertiary, #909498);
@@ -134,11 +134,11 @@ export class PastisCookieBanner extends LitElement {
       flex: 1;
       padding: 10px 16px;
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       border: var(--border-width, 1px) solid currentColor;
       transition: box-shadow 120ms ease, transform 120ms ease;
@@ -166,7 +166,7 @@ export class PastisCookieBanner extends LitElement {
       background: none;
       color: var(--text-tertiary, #909498);
       border-color: var(--text-tertiary, #909498);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 11px;
       padding: 6px;
     }
@@ -174,11 +174,11 @@ export class PastisCookieBanner extends LitElement {
     .btn-ghost:hover { color: var(--text-secondary, #fff); border-color: var(--text-secondary, #fff); box-shadow: 4px 4px 0 var(--action-primary, #fcba28); }
 
     .details-toggle {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       background: none;
       border: none;

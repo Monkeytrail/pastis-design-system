@@ -18,15 +18,15 @@ export class PastisPagination extends LitElement {
       align-items: center;
       gap: 4px;
       flex-wrap: wrap;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .info {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
       margin-left: auto;
     }
@@ -42,10 +42,10 @@ export class PastisPagination extends LitElement {
       border-radius: var(--radius-md, 6px);
       background: var(--bg-primary, #0d0d0d);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-tertiary, #909498);
       transition: border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
       user-select: none;
@@ -60,7 +60,7 @@ export class PastisPagination extends LitElement {
       background: var(--action-primary, #fcba28);
       border-color: var(--action-primary, #fcba28);
       color: #000;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
     }
 
     .btn:disabled {
@@ -81,8 +81,8 @@ export class PastisPagination extends LitElement {
       height: 36px;
       color: var(--text-tertiary, #909498);
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
     }
 
     .nav-btn {
