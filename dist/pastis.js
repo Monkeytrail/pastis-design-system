@@ -516,46 +516,50 @@ var Pastis=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Modul
 
     input { position: absolute; opacity: 0; width: 0; height: 0; }
 
+    /* Track size, thumb size and the gap between thumb and track edge, per size. */
+    :host { --_track-w: 56px; --_track-h: 28px; --_thumb: 16px; }
+    :host([size="sm"]) { --_track-w: 40px; --_track-h: 22px; --_thumb: 10px; }
+    :host([size="lg"]) { --_track-w: 64px; --_track-h: 32px; --_thumb: 20px; }
+
     .track {
+      --_pad: 2px;
+      /* Inner (padding-box) height minus the thumb, split evenly, so the thumb sits centred
+         and keeps the same distance to the track edge on every side. */
+      --_gap: calc((var(--_track-h) + 2 * var(--_pad) - var(--_thumb)) / 2);
       display: inline-flex;
       align-items: center;
       position: relative;
-      width: 56px;
-      height: 28px;
+      width: var(--_track-w);
+      height: var(--_track-h);
       background: var(--bg-elevated, #383c44);
       border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-full, 9999px);
       transition: border-color 120ms ease;
       flex-shrink: 0;
-      padding: 2px;
+      padding: var(--_pad);
     }
-
-    :host([size="sm"]) .track { width: 40px; height: 22px; }
-    :host([size="lg"]) .track { width: 64px; height: 32px; }
 
     :host([checked]) .track { border-color: var(--action-primary, #fcba28); }
 
     .thumb {
       position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
+      top: 50%;
+      left: var(--_gap);
+      width: var(--_thumb);
+      height: var(--_thumb);
       background: var(--text-tertiary, #909498);
       border-radius: 50%;
+      transform: translateY(-50%);
       transition: transform 120ms ease, background 120ms ease;
     }
 
-    :host([size="sm"]) .thumb { width: 10px; height: 10px; }
-    :host([size="lg"]) .thumb { width: 20px; height: 20px; }
-
     :host([checked]) .thumb {
-      transform: translateX(28px);
+      transform: translate(
+        calc(var(--_track-w) + 2 * var(--_pad) - var(--_thumb) - 2 * var(--_gap)),
+        -50%
+      );
       background: var(--action-primary, #fcba28);
     }
-
-    :host([size="sm"][checked]) .thumb { transform: translateX(18px); }
-    :host([size="lg"][checked]) .thumb { transform: translateX(36px); }
 
     input:focus-visible ~ .track {
       outline: 2px solid var(--border-focus, #fcba28);
