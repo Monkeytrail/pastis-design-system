@@ -80,11 +80,11 @@ export class PastisSpinner extends LitElement {
     }
 
     .label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
   `;

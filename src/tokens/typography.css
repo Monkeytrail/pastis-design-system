@@ -51,4 +51,18 @@
   --letter-spacing-normal:  0em;
   --letter-spacing-wide:    0.05em;
   --letter-spacing-display: 0em;
+
+  /* ── Component personality (themes) ──
+     Left unset on purpose: each component falls back to its own Pastis value, so the default
+     look is exactly what it was. A theme sets them (see calm.css):
+       --pastis-control-font          labels, buttons, controls      (Pastis: --font-family-mono)
+       --pastis-heading-font          display headings, statements   (Pastis: --font-family-display)
+       --pastis-heading-weight        their weight                   (Pastis: --font-weight-display)
+       --pastis-label-case            text-transform of labels       (Pastis: uppercase)
+       --pastis-label-letter-spacing  letter-spacing of labels       (Pastis: --letter-spacing-wide, or the component's own)
+       --pastis-label-weight          bold labels and titles         (Pastis: 700)
+       --pastis-field-font-size       text typed in fields           (Pastis: 14px)
+       --pastis-field-weight          its weight                     (Pastis: 700)
+       --pastis-button-radius         buttons and menu triggers      (Pastis: --radius-2xl)
+     A component's label-case="none" still keeps its text as written in every theme. */
 }

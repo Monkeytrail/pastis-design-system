@@ -25,11 +25,11 @@ export class PastisFilterChip extends LitElement {
       background: var(--bg-card, #1e1e1e);
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       color: var(--text-tertiary, #909498);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
       cursor: pointer;
       border-radius: var(--radius-full, 9999px);
       transition: border-color 120ms ease, color 120ms ease;
@@ -101,7 +101,7 @@ export class PastisFilterChip extends LitElement {
       color: var(--text-tertiary, #909498);
       font-size: 13px;
       line-height: 1;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       cursor: pointer;
       transition: border-color 120ms ease, color 120ms ease;
     }
@@ -184,14 +184,14 @@ export class PastisFilterBar extends LitElement {
       gap: 8px;
       flex-wrap: wrap;
       padding: 12px 0;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .filter-label {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 1.5px);
       color: var(--text-tertiary, #909498);
       margin-right: 4px;
       white-space: nowrap;
@@ -202,11 +202,11 @@ export class PastisFilterBar extends LitElement {
       border: var(--border-width, 1px) solid var(--action-ghost-border, #909498);
       border-radius: var(--radius-full, 9999px);
       color: var(--text-tertiary, #909498);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
       padding: 4px 10px;
       height: 34px;
       cursor: pointer;

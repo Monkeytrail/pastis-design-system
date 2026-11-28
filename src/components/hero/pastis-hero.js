@@ -70,20 +70,20 @@ export class PastisHero extends LitElement {
       border: var(--border-width, 1px) solid var(--text-primary, #f9f4da);
       border-radius: var(--radius-full, 9999px);
       padding: 4px 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     h1 {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: clamp(28px, 5vw, 56px);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       line-height: 1.1;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f9f4da);
       margin: 0 0 20px;
       text-shadow: 4px 4px 0 rgba(252, 186, 40, 0.2);
@@ -114,11 +114,11 @@ export class PastisHero extends LitElement {
       gap: 8px;
       padding: 14px 28px;
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       text-decoration: none;
       border: var(--border-width, 1px) solid currentColor;

@@ -46,15 +46,15 @@ export class PastisKanbanColumn extends LitElement {
       gap: var(--space-sm, 8px);
       min-height: calc(var(--space-2xl, 48px) - var(--space-xs, 4px));
       padding: 0 var(--space-sm, 8px) 0 var(--space-md, 16px);
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     h3 {
       margin: 0;
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 
@@ -73,7 +73,7 @@ export class PastisKanbanColumn extends LitElement {
       color: var(--text-primary, #f4eee3);
       font: inherit;
       font-size: var(--font-size-caption, 12px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       cursor: pointer;
     }
     .move:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }

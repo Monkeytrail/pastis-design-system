@@ -97,11 +97,11 @@ export class PastisInput extends LitElement {
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       display: flex;
       align-items: center;
@@ -122,9 +122,9 @@ export class PastisInput extends LitElement {
 
     input, ::slotted(input) {
       width: 100%;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-size: 14px;
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-size: var(--pastis-field-font-size, 14px);
+      font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
@@ -185,14 +185,14 @@ export class PastisInput extends LitElement {
     .has-trailing input, .has-trailing ::slotted(input) { padding-right: 34px; }
 
     .helper-text {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
       color: var(--text-tertiary, #909498);
       margin: 0;
     }
 
     .error-text {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
       color: var(--status-error, #f0505e);
       margin: 0;

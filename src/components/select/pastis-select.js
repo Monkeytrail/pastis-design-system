@@ -48,11 +48,11 @@ export class PastisSelect extends LitElement {
     .field { display: flex; flex-direction: column; gap: var(--space-xs, 6px); }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-caption, 11px);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -62,9 +62,9 @@ export class PastisSelect extends LitElement {
       appearance: none;
       width: 100%;
       min-height: 44px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-size: var(--font-size-body-sm, 14px);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-size: var(--pastis-field-font-size, var(--font-size-body-sm, 14px));
+      font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
@@ -95,7 +95,7 @@ export class PastisSelect extends LitElement {
     }
 
     .helper, .error {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-caption, 11px);
       margin: 0;
     }

@@ -4,6 +4,7 @@
 @import './typography.css';
 @import './spacing.css';
 @import './motion.css';
+@import './calm.css';  /* data-pastis-theme="calm"; last, so it wins over the defaults */
 
 *, *::before, *::after { box-sizing: border-box; }
 

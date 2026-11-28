@@ -21,11 +21,11 @@ export class PastisFileUpload extends LitElement {
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     .field-label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -61,15 +61,15 @@ export class PastisFileUpload extends LitElement {
     }
 
     .upload-text {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       margin: 0 0 6px;
     }
 
     .upload-sub {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
       color: var(--text-tertiary, #909498);
       margin: 0;
@@ -77,10 +77,10 @@ export class PastisFileUpload extends LitElement {
 
     .browse-link {
       color: var(--text-primary, #f9f4da);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       cursor: pointer;
       text-decoration: underline;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     input[type="file"] { display: none; }
@@ -100,7 +100,7 @@ export class PastisFileUpload extends LitElement {
       background: var(--bg-primary, #0d0d0d);
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .file-icon { font-size: 18px; flex-shrink: 0; }
@@ -109,8 +109,8 @@ export class PastisFileUpload extends LitElement {
 
     .file-name {
       font-size: 12px;
-      font-weight: 700;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-weight: var(--pastis-label-weight, 700);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-secondary, #fff);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -119,10 +119,10 @@ export class PastisFileUpload extends LitElement {
 
     .file-size {
       font-size: 10px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     .remove-file {
@@ -132,8 +132,8 @@ export class PastisFileUpload extends LitElement {
       cursor: pointer;
       color: var(--text-tertiary, #909498);
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       padding: 4px 6px;
       transition: color 120ms ease, border-color 120ms ease;
     }
@@ -142,16 +142,16 @@ export class PastisFileUpload extends LitElement {
 
     .error-text {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--status-error, #f0505e);
     }
 
     .helper-text {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
     }
 

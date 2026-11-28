@@ -18,7 +18,7 @@ export class PastisTable extends LitElement {
     table {
       width: 100%;
       border-collapse: collapse;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-md, 6px);
@@ -30,9 +30,9 @@ export class PastisTable extends LitElement {
       text-align: left;
       padding: 10px 14px;
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 1.5px);
       color: var(--text-primary, #f9f4da);
       border-bottom: var(--border-width, 1px) solid var(--border-default, #383c44);
       white-space: nowrap;
@@ -89,7 +89,7 @@ export class PastisTable extends LitElement {
       cursor: pointer;
       color: var(--action-primary, #fcba28);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       pointer-events: none;
     }
 

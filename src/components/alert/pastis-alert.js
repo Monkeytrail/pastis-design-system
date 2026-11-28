@@ -20,7 +20,7 @@ export class PastisAlert extends LitElement {
       border-radius: var(--radius-md, 6px);
       border: var(--border-width, 1px) solid currentColor;
       border-left: 4px solid currentColor;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       background: var(--bg-primary, #0d0d0d);
     }
 
@@ -53,17 +53,17 @@ export class PastisAlert extends LitElement {
     }
 
     .alert-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       margin: 0 0 4px;
       color: inherit;
     }
 
     .alert-body {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       color: var(--text-secondary, #fff);
       margin: 0;
@@ -79,7 +79,7 @@ export class PastisAlert extends LitElement {
       line-height: 1;
       flex-shrink: 0;
       align-self: flex-start;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
     .dismiss-btn:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
   `;

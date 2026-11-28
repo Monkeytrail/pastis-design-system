@@ -21,11 +21,11 @@ export class PastisSearch extends LitElement {
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -35,9 +35,9 @@ export class PastisSearch extends LitElement {
       width: 100%;
       padding: 10px 40px 10px 38px;
       height: auto;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-size: 14px;
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-size: var(--pastis-field-font-size, 14px);
+      font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
@@ -89,8 +89,8 @@ export class PastisSearch extends LitElement {
       cursor: pointer;
       color: var(--text-tertiary, #909498);
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       transition: color 120ms ease, border-color 120ms ease;
       pointer-events: all;
     }
@@ -133,9 +133,9 @@ export class PastisSearch extends LitElement {
       padding: 9px 12px;
       border-radius: var(--radius-md, 6px);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       transition: background 120ms ease;
     }
@@ -152,7 +152,7 @@ export class PastisSearch extends LitElement {
     .suggestion-sub {
       font-size: 11px;
       color: var(--text-tertiary, #909498);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .no-results {
@@ -160,10 +160,10 @@ export class PastisSearch extends LitElement {
       text-align: center;
       color: var(--text-tertiary, #909498);
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     mark {
@@ -171,7 +171,7 @@ export class PastisSearch extends LitElement {
       color: #000;
       border-radius: var(--radius-xs, 2px);
       padding: 0 2px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
     }
   `;
 

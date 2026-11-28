@@ -36,7 +36,7 @@ export class PastisTokenSwatch extends LitElement {
 
     .label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-primary, #f9f4da);
     }
 

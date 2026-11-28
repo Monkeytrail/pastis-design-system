@@ -49,11 +49,11 @@ export class PastisCheckbox extends LitElement {
       align-items: flex-start;
       gap: 10px;
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-secondary, #fff);
       user-select: none;
     }
@@ -135,7 +135,7 @@ export class PastisCheckbox extends LitElement {
     .label-content { display: flex; flex-direction: column; gap: 2px; }
     .helper {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
       text-transform: none;
     }

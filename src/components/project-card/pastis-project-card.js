@@ -32,7 +32,7 @@ export class PastisProjectCard extends LitElement {
       gap: 14px;
       color: var(--text-primary, #f9f4da);
       text-decoration: none;
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
     }
 
     a:focus-visible {
@@ -127,9 +127,9 @@ export class PastisProjectCard extends LitElement {
 
     .tag {
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       padding: 4px 9px;
       border-radius: var(--radius-full, 9999px);
       background: var(--bg-primary, #0d0d0d);
@@ -149,15 +149,15 @@ export class PastisProjectCard extends LitElement {
     .client {
       font-size: 11px;
       font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
 
     .title {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       font-size: clamp(24px, 1.4rem + 0.7vw, 32px);
-      font-weight: var(--font-weight-display, 400);
+      font-weight: var(--pastis-heading-weight, var(--font-weight-display, 400));
       line-height: 1.1;
       letter-spacing: -0.01em;
       margin: 0;

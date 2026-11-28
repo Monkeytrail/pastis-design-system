@@ -20,7 +20,7 @@ export class PastisEmptyState extends LitElement {
       justify-content: center;
       text-align: center;
       padding: 48px 32px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
       background: var(--bg-card, #1e1e1e);
@@ -35,9 +35,9 @@ export class PastisEmptyState extends LitElement {
 
     .heading {
       font-size: 16px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0;
     }
@@ -65,11 +65,11 @@ export class PastisEmptyState extends LitElement {
       border-radius: var(--radius-md, 6px);
       padding: 0 20px;
       height: 44px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       transition: box-shadow 120ms ease;
     }
@@ -83,11 +83,11 @@ export class PastisEmptyState extends LitElement {
       border-radius: var(--radius-md, 6px);
       padding: 0 20px;
       height: 44px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       transition: box-shadow 120ms ease;
     }

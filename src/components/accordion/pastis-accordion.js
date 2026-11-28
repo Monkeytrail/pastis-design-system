@@ -63,11 +63,11 @@ export class PastisAccordion extends LitElement {
       background: none;
       border: none;
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       text-align: left;
       transition: background 120ms ease;
@@ -89,7 +89,7 @@ export class PastisAccordion extends LitElement {
       color: var(--text-tertiary, #909498);
       font-size: 12px;
       transition: transform 120ms ease;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .item.open .chevron { transform: rotate(180deg); }
@@ -102,7 +102,7 @@ export class PastisAccordion extends LitElement {
 
     .body-inner {
       padding: 0 20px 16px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       color: var(--text-secondary, #fff);
       line-height: 1.6;
@@ -116,8 +116,8 @@ export class PastisAccordion extends LitElement {
       border: var(--border-width, 1px) solid var(--text-tertiary, #909498);
       border-radius: var(--radius-full, 9999px);
       font-size: 10px;
-      font-weight: 700;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-weight: var(--pastis-label-weight, 700);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: 1px 6px;
     }
   `;

@@ -156,14 +156,14 @@ export class PastisMenu extends LitElement {
       box-sizing: border-box;
       margin: 0;
       border: var(--border-width, 1px) solid var(--action-ghost-border, #383c44);
-      border-radius: var(--radius-2xl, 24px);
+      border-radius: var(--pastis-button-radius, var(--radius-2xl, 24px));
       background: transparent;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-body-sm, 14px);
-      font-weight: var(--font-weight-bold, 700);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       white-space: nowrap;
       cursor: pointer;
       transition: background var(--duration-fast, 120ms) var(--ease-standard, ease),

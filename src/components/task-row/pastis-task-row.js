@@ -267,7 +267,7 @@ export class PastisTaskRow extends LitElement {
     .meta-item.overdue { color: var(--text-error, #f45f6b); }
     .meta-item.flagged,
     .meta-item.priority { color: var(--text-accent, #fcba28); }
-    .meta-item.priority { font-weight: var(--font-weight-bold, 700); }
+    .meta-item.priority { font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700)); }
     .meta-item.tags { flex-wrap: wrap; }
 
     .tags pastis-tag::part(tag) {

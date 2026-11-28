@@ -16,13 +16,13 @@ export class PastisButtonSplit extends LitElement {
       display: inline-flex;
       align-items: stretch;
       border: var(--border-width, 1px) solid var(--action-ghost-border, #383c44);
-      border-radius: var(--radius-2xl, 24px);
+      border-radius: var(--pastis-button-radius, var(--radius-2xl, 24px));
       overflow: hidden;
-      font-family: var(--font-family-mono, monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.05em);
       white-space: nowrap;
       transition: box-shadow 120ms ease;
     }

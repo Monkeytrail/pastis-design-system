@@ -68,7 +68,7 @@ export class PastisRecurrencePicker extends LitElement {
       display: flex;
       flex-direction: column;
       gap: var(--space-md, 16px);
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     fieldset {
@@ -87,9 +87,9 @@ export class PastisRecurrencePicker extends LitElement {
       padding: 0;
       margin-bottom: var(--space-sm, 8px);
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 
@@ -115,7 +115,7 @@ export class PastisRecurrencePicker extends LitElement {
       background: var(--bg-card, #1b1612);
       color: var(--text-secondary, #e6dfd2);
       font-size: var(--font-size-caption, 12px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       white-space: nowrap;
       cursor: pointer;
       transition: border-color var(--transition-fast, 120ms ease);
@@ -149,8 +149,8 @@ export class PastisRecurrencePicker extends LitElement {
       min-height: var(--space-xl, 32px);
       padding: 0 var(--space-sm, 8px);
       font: inherit;
-      font-size: var(--font-size-body-sm, 14px);
-      font-weight: var(--font-weight-bold, 700);
+      font-size: var(--pastis-field-font-size, var(--font-size-body-sm, 14px));
+      font-weight: var(--pastis-field-weight, var(--font-weight-bold, 700));
       color: var(--text-secondary, #e6dfd2);
       background: var(--bg-primary, #110d0a);
       border: var(--border-width, 1px) solid var(--border-default, #3a322b);

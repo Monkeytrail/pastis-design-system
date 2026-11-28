@@ -18,11 +18,11 @@ export class PastisTooltip extends LitElement {
     .tooltip {
       position: absolute;
       z-index: 9000;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--bg-primary, #0d0d0d);
       background: var(--text-primary, #f9f4da);
       border: var(--border-width, 1px) solid var(--text-primary, #f9f4da);

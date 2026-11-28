@@ -18,7 +18,7 @@ export class PastisStatCard extends LitElement {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-md, 6px);
       padding: 20px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -42,9 +42,9 @@ export class PastisStatCard extends LitElement {
 
     .label {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 1.5px);
       color: var(--text-secondary, #f9f4da);
     }
 
@@ -55,7 +55,7 @@ export class PastisStatCard extends LitElement {
 
     .value {
       font-size: 32px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-primary, #f9f4da);
       line-height: 1;
     }
@@ -68,8 +68,8 @@ export class PastisStatCard extends LitElement {
     }
 
     .delta {
-      font-weight: 700;
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
     }
 
     .trend-up   { color: var(--status-success, #fcba28); }

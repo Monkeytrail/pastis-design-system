@@ -18,7 +18,7 @@ export class PastisRadio extends LitElement {
       align-items: flex-start;
       gap: 10px;
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
       color: var(--text-secondary, #fff);
       user-select: none;

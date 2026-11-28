@@ -31,10 +31,10 @@ export class PastisAvatar extends LitElement {
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       background: var(--bg-primary, #0d0d0d);
       color: var(--text-primary, #f9f4da);
       user-select: none;

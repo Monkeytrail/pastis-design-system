@@ -20,18 +20,18 @@ export class PastisStatement extends LitElement {
     .eyebrow {
       display: block;
       margin-bottom: 20px;
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
       font-size: 12px;
       font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
 
     .body {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       font-size: var(--_size);
-      font-weight: var(--font-weight-display, 400);
+      font-weight: var(--pastis-heading-weight, var(--font-weight-display, 400));
       line-height: var(--line-height-statement, 1);
       letter-spacing: var(--letter-spacing-statement, -0.035em);
       color: var(--text-primary, #f9f4da);
