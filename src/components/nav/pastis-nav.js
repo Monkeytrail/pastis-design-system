@@ -227,7 +227,7 @@ export class PastisNav extends LitElement {
       transition: box-shadow 120ms ease;
     }
 
-    .hamburger:hover { box-shadow: 4px 4px 0 var(--action-secondary, #fc7428); }
+    .hamburger:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-secondary, #fc7428); }
     .hamburger:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
 
     .bar {

@@ -1,0 +1,94 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as CalmStories from './theming.stories.js';
+
+<Meta title="Theming/Overview" />
+
+# Theming
+
+Pastis has two looks. **Pastis** (the default) is the brand: warm near-black or paper, yellow
+and orange, mono uppercase labels, serif headlines and hard offset shadows. **Calm** is a quiet,
+work-focused look for apps: neutral grey surfaces, thin borders, one green accent, Inter in
+sentence case and soft shadows. Mono stays for code only (`<pastis-code-block>`, `<pastis-kbd>`,
+inline code in `.pastis-prose`).
+
+Both come in light and dark. The theme is tokens only: every component reads the same token
+names, and the calm theme gives them other values. Nothing changes without the attribute.
+
+<Canvas of={CalmStories.LightAndDark} />
+
+## Switching
+
+```html
+<html data-pastis-theme="calm" data-theme="light">
+```
+
+- `data-pastis-theme="calm"` on `<html>` (or on any element, for that part of the page) selects
+  the calm look. Remove it for the Pastis look.
+- `data-theme="light"` or `"dark"` picks the variant, exactly as before. Set it on the same
+  element or on an ancestor; the nearest one wins (one on the calm element itself wins over one
+  on its ancestor).
+- **Unset `data-theme`:** each look shows its main variant. Pastis is dark first (as it always
+  was), calm is **light** first. Neither reads `prefers-color-scheme` on its own: to follow the
+  system, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')` before the first
+  paint (and when it changes), which also lets a user override it.
+- `data-surface="inverse"` still flips a band to the other variant, inside either look.
+- In Storybook, the toolbar's **Look** (Pastis, Calm) and **Theme** (Dark, Light) switch every
+  story.
+
+## Tokens
+
+The calm theme (`src/tokens/calm.css`, part of `pastis-tokens.css`) sets every colour token
+(`--bg-*`, `--text-*`, `--border-*`, `--action-*`, `--status-*`, `--shadow-*`) for calm light
+and calm dark: the accent is `#0f7a5a` on light (`--text-accent` a shade darker, `#0c6b4f`) and
+a lighter tint on dark (`#45b88c`, text `#5ccf9f`); dark is neutral grey (`#18191b`), not the
+warm Pastis brown. Every text token is at least 4.5:1 on every background, focus, accent, status
+and checkbox/radio/toggle borders at least 3:1, and text on the action colours at least 4.5:1
+(checked in `tokens.test.js`).
+
+Components route their personality through these tokens. Pastis leaves them **unset**, so every
+component falls back to the value it always had; a theme sets them:
+
+| Token | Used for | Pastis (unset) | Calm |
+| --- | --- | --- | --- |
+| `--pastis-control-font` | labels, buttons, controls, fields | `--font-family-mono` | `--font-family-body` (Inter) |
+| `--pastis-heading-font` | statements, display headings, prose headings | `--font-family-display` | Inter |
+| `--pastis-heading-weight` | their weight | `--font-weight-display` (400) | 600 |
+| `--pastis-label-case` | `text-transform` of labels | `uppercase` | `none` |
+| `--pastis-label-letter-spacing` | letter-spacing of labels | `--letter-spacing-wide` (or the component's own) | `normal` |
+| `--pastis-label-weight` | bold labels, buttons, titles | 700 | 600 |
+| `--pastis-field-font-size` | text typed in fields | 14px | 16px; 14px on desktop |
+| `--pastis-field-weight` | its weight | 700 | 400 |
+| `--pastis-field-border` | text field border | `--border-subtle` | light grey |
+| `--pastis-control-border` | checkbox, radio, toggle border | `--border-subtle` / `--border-default` | grey, ≥ 3:1 |
+| `--pastis-button-radius` | buttons, menu triggers | `--radius-2xl` (pill) | `--radius-md` |
+| `--pastis-offset-shadow` | the hard focus and hover offsets, before their colour | `4px 4px 0` (per component) | `0 0 0 1px` (a thin ring) |
+
+You can set any of them yourself, on `:root` or on one part of the page, to mix the looks.
+
+### `label-case`
+
+`<pastis-checkbox>`, `<pastis-tabs>` and `<pastis-filter-chip>` keep their `label-case`
+attribute. `label-case="none"` keeps the text as written in every theme (the attribute wins
+over the theme). The default, `upper`, follows the theme's `--pastis-label-case`: uppercase in
+Pastis, as written in calm.
+
+## Density
+
+Calm is compact on a desktop with a mouse (`min-width: 1024px`, `hover: hover`,
+`pointer: fine`): `--font-size-body` is 14px and fields are 14px. Touch screens, phones and
+tablets alike, keep 16px in fields (so iOS does not zoom into them) and the components' 44px
+touch targets (`pointer: coarse` rules in the components). Rows on desktop use
+`<pastis-task-row density="compact">` (32px).
+
+## Do
+
+- Set `data-pastis-theme` and `data-theme` on `<html>` before the first paint (an inline
+  script), so the page never flashes the other look.
+- Use the semantic tokens (`--text-accent`, `--action-primary`, `--bg-card`) in app CSS; they
+  follow the look and the variant.
+
+## Don't
+
+- Don't hard-code Pastis colours, `text-transform: uppercase` or the mono font in app CSS: they
+  stay when the look changes.
+- Don't use `--font-family-mono` for anything but code.

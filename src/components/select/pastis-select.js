@@ -67,7 +67,7 @@ export class PastisSelect extends LitElement {
       font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-field-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-md, 6px);
       padding: var(--space-sm, 8px) 40px var(--space-sm, 8px) var(--space-md, 12px);
       margin: 0;
@@ -80,7 +80,7 @@ export class PastisSelect extends LitElement {
     select:focus-visible {
       outline: none;
       border-color: var(--border-focus, #fcba28);
-      box-shadow: 4px 4px 0 var(--border-focus, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--border-focus, #fcba28);
     }
 
     select:disabled { opacity: 0.3; cursor: not-allowed; }

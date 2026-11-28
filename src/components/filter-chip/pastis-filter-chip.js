@@ -9,7 +9,7 @@ export class PastisFilterChip extends LitElement {
     removable: { type: Boolean, reflect: true },
     icon:     { type: String },
     count:    { type: Number },
-    /** `upper` (the default) or `none`: the label as written, for user content such as tag names. */
+    /** `upper` (the default: the theme's label case, `--pastis-label-case`) or `none`: the label as written in every theme, for user content such as tag names. */
     labelCase: { type: String, attribute: 'label-case', reflect: true },
   };
 

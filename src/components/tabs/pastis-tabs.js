@@ -9,8 +9,10 @@ import { LitElement, html, css, nothing } from 'lit';
  *   tab and activate it, Home/End the first/last; Enter or Space activate.
  * - **Event:** `pastis-tab-change` with `detail { tab }`, cancelable: `preventDefault()` keeps
  *   `active` as it was, so an app can keep the tabs controlled (for example, following the URL).
- * - **Font:** labels are the component font (mono, uppercase unless `label-case="none"`); the
- *   panel inherits the page's font, so slotted content looks as it does elsewhere.
+ * - **Font:** labels are the component font (`--pastis-control-font`, `--pastis-label-case`:
+ *   mono and uppercase in the Pastis look, Inter as written in the calm theme; always as written
+ *   with `label-case="none"`); the panel inherits the page's font, so slotted content looks as it
+ *   does elsewhere.
  *
  * @fires pastis-tab-change - A tab was activated, detail { tab }; cancelable
  * @csspart tablist - The tab list
@@ -29,7 +31,7 @@ export class PastisTabs extends LitElement {
     size: { type: String, reflect: true },
     /** Tabs share the full width. */
     fullWidth: { type: Boolean, attribute: 'full-width', reflect: true },
-    /** `none` keeps labels as written instead of uppercase. */
+    /** `none` keeps labels as written in every theme; `upper` (default) follows the theme's `--pastis-label-case`. */
     labelCase: { type: String, attribute: 'label-case', reflect: true },
   };
 

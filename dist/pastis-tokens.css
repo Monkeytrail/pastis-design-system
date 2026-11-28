@@ -186,6 +186,24 @@
   --letter-spacing-normal:  0em;
   --letter-spacing-wide:    0.05em;
   --letter-spacing-display: 0em;
+
+  /* ── Component personality (themes) ──
+     Left unset on purpose: each component falls back to its own Pastis value, so the default
+     look is exactly what it was. A theme sets them (see calm.css):
+       --pastis-control-font          labels, buttons, controls      (Pastis: --font-family-mono)
+       --pastis-heading-font          display headings, statements   (Pastis: --font-family-display)
+       --pastis-heading-weight        their weight                   (Pastis: --font-weight-display)
+       --pastis-label-case            text-transform of labels       (Pastis: uppercase)
+       --pastis-label-letter-spacing  letter-spacing of labels       (Pastis: --letter-spacing-wide, or the component's own)
+       --pastis-label-weight          bold labels and titles         (Pastis: 700)
+       --pastis-field-font-size       text typed in fields           (Pastis: 14px)
+       --pastis-field-weight          its weight                     (Pastis: 700)
+       --pastis-button-radius         buttons and menu triggers      (Pastis: --radius-2xl)
+       --pastis-field-border          border of text fields          (Pastis: --border-subtle)
+       --pastis-control-border        checkbox, radio, toggle border (Pastis: --border-subtle / --border-default)
+       --pastis-offset-shadow         geometry of the hard focus and hover shadows, before their
+                                      colour                         (Pastis: e.g. 4px 4px 0)
+     A component's label-case="none" still keeps its text as written in every theme. */
 }
 
 :root {
@@ -283,6 +301,161 @@
   }
 }
 
+/* ── Calm theme ──
+   A quiet, work-focused look: neutral grey surfaces, thin borders, one green accent, Inter in
+   sentence case, mono only for code. Switch it on with data-pastis-theme="calm" on <html> (or any
+   ancestor); without it nothing here applies and Pastis looks as before.
+
+   Light and dark combine with data-theme exactly like the default theme does, with one
+   difference: the calm theme is light first, so with data-theme unset it is calm light (the
+   default theme is dark when unset). Neither theme reads prefers-color-scheme: the app sets
+   data-theme="light" or "dark" when it follows the system. data-surface="inverse" flips a band
+   to the other calm variant. The nearest data-theme decides: one on the calm element itself (or
+   below it) wins over one on an ancestor of the calm element.
+
+   Contrast (checked in tokens.test.js): text tokens ≥ 4.5:1 and focus, accent and status
+   colours ≥ 3:1 on every background; text on action colours ≥ 4.5:1; checkbox, radio and
+   toggle borders (--pastis-control-border) ≥ 3:1. Divider and field borders are thin and light:
+   a field is identified by its label. */
+
+/* ── Personality: fonts, case, weights, radii (light and dark) ── */
+[data-pastis-theme="calm"] {
+  --font-family:                  var(--font-family-body);  /* component default */
+  --pastis-control-font:          var(--font-family-body);
+  --pastis-heading-font:          var(--font-family-body);
+  --pastis-heading-weight:        var(--font-weight-semibold);
+  --pastis-label-case:            none;
+  --pastis-label-letter-spacing:  normal;
+  --pastis-label-weight:          var(--font-weight-semibold);
+  --pastis-field-weight:          var(--font-weight-regular);
+  --pastis-field-font-size:       16px;  /* phones: 16 px keeps iOS from zooming into a field */
+  --pastis-button-radius:         var(--radius-md);
+  --pastis-offset-shadow:         0 0 0 1px;  /* the hard offsets (focus, hover) become a thin ring */
+}
+
+/* Compact desktop density: 14 px body and fields on a wide screen with a mouse. Touch screens
+   (phones, tablets) keep 16 px fields and the components' 44 px touch targets. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  [data-pastis-theme="calm"] {
+    --font-size-body:         14px;
+    --line-height-body:       1.5;
+    --pastis-field-font-size: 14px;
+  }
+}
+
+/* ── Calm light (the main design; also data-theme unset) ── */
+[data-pastis-theme="calm"],
+[data-pastis-theme="calm"][data-theme="light"],
+[data-pastis-theme="calm"] [data-theme="light"],
+[data-theme="light"] [data-pastis-theme="calm"]:not([data-theme]),
+[data-pastis-theme="calm"][data-theme="dark"] [data-surface="inverse"],
+[data-pastis-theme="calm"] [data-theme="dark"] [data-surface="inverse"],
+[data-theme="dark"] [data-pastis-theme="calm"]:not([data-theme]) [data-surface="inverse"] {
+  --color-scheme: light;
+
+  --bg-primary:   #f5f6f6;
+  --bg-secondary: #ffffff;
+  --bg-card:      #ffffff;
+  --bg-elevated:  #ebedee;
+  --bg-overlay:   #e4e6e8;
+
+  --text-primary:   #1b1d1f;  /* 13.5:1 or more on every background ✓ */
+  --text-secondary: #3a3d42;
+  --text-tertiary:  #5c6168;  /* 5.0:1 on overlay, 5.8:1 on bg ✓ */
+  --text-disabled:  #a7abb0;
+  --text-inverse:   #f5f6f6;
+  --text-on-accent: #ffffff;
+  --text-code:      #6b3fa0;
+  --text-accent:    #0c6b4f;  /* the accent, a shade darker for text: 5.2:1 on overlay ✓ */
+  --text-error:     #b42318;  /* 5.3:1 on overlay ✓ */
+
+  --border-default: #dfe1e4;
+  --border-subtle:  #eceef0;
+  --border-strong:  #0f7a5a;
+  --border-focus:   #0f7a5a;  /* 4.3:1 on overlay, 5.3:1 on white ✓ (3:1 needed) */
+  --pastis-field-border:   #d4d7db;  /* text fields: named by their label */
+  --pastis-control-border: #7c8188;  /* checkbox, radio, toggle: 3.1:1 or more on every background ✓ */
+
+  --action-primary:          #0f7a5a;  /* calm green */
+  --action-primary-hover:    #0d6b4f;
+  --action-primary-pressed:  #0b5c44;
+  --action-primary-text:     #ffffff;  /* 5.3:1 ✓ */
+  --action-secondary:        #0c6b4f;  /* text and outlines on surfaces (secondary buttons) */
+  --action-secondary-text:   #ffffff;  /* 6.5:1 ✓ */
+  --action-destructive:      #c62828;
+  --action-destructive-text: #ffffff;  /* 5.6:1 ✓ */
+  --action-warning:          #a15c07;
+  --action-special:          #6b3fa0;
+  --action-ghost-border:     #d3d6da;
+
+  --status-success: #0f7a5a;
+  --status-warning: #a15c07;  /* 4.1:1 on overlay ✓ */
+  --status-error:   #c62828;
+  --status-info:    #1d6fb8;
+
+  /* Soft, small shadows instead of the hard offsets */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 8px 24px rgba(16, 24, 40, 0.10);
+  --shadow-xl: 0 16px 40px rgba(16, 24, 40, 0.14);
+}
+
+/* ── Calm dark: neutral grey, no warm brown ── */
+[data-pastis-theme="calm"][data-theme="dark"],
+[data-pastis-theme="calm"] [data-theme="dark"],
+[data-theme="dark"] [data-pastis-theme="calm"]:not([data-theme]),
+[data-pastis-theme="calm"] [data-surface="inverse"],
+[data-pastis-theme="calm"][data-theme="light"] [data-surface="inverse"],
+[data-pastis-theme="calm"] [data-theme="light"] [data-surface="inverse"],
+[data-theme="light"] [data-pastis-theme="calm"]:not([data-theme]) [data-surface="inverse"] {
+  --color-scheme: dark;
+
+  --bg-primary:   #18191b;
+  --bg-secondary: #1e1f22;
+  --bg-card:      #1e1f22;
+  --bg-elevated:  #26282b;
+  --bg-overlay:   #2e3034;
+
+  --text-primary:   #ececed;  /* 11.2:1 or more ✓ */
+  --text-secondary: #c8c9cc;
+  --text-tertiary:  #a0a3a8;  /* 5.2:1 on overlay ✓ */
+  --text-disabled:  #55585d;
+  --text-inverse:   #18191b;
+  --text-on-accent: #08130f;
+  --text-code:      #c9a7f2;
+  --text-accent:    #5ccf9f;  /* 6.9:1 on overlay ✓ */
+  --text-error:     #ff8a80;  /* 5.8:1 on overlay ✓ */
+
+  --border-default: #34363a;
+  --border-subtle:  #26282b;
+  --border-strong:  #45b88c;
+  --border-focus:   #5ccf9f;
+  --pastis-field-border:   #3d4044;
+  --pastis-control-border: #80848b;  /* 3.5:1 or more ✓ */
+
+  --action-primary:          #45b88c;  /* the green, a lighter tint */
+  --action-primary-hover:    #52c597;
+  --action-primary-pressed:  #3aa57d;
+  --action-primary-text:     #08130f;  /* 7.6:1 ✓ */
+  --action-secondary:        #5ccf9f;
+  --action-secondary-text:   #08130f;
+  --action-destructive:      #f2665c;
+  --action-destructive-text: #0d0d0d;  /* 6.3:1 ✓ */
+  --action-warning:          #e0a43a;
+  --action-special:          #c9a7f2;
+  --action-ghost-border:     #3d4044;
+
+  --status-success: #45b88c;
+  --status-warning: #e0a43a;
+  --status-error:   #f2665c;
+  --status-info:    #5aa9e6;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.40), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+  /* data-pastis-theme="calm"; last, so it wins over the defaults */
 
 *, *::before, *::after { box-sizing: border-box; }
 

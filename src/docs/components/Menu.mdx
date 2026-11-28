@@ -32,7 +32,9 @@ import * as MenuStories from '../../components/menu/pastis-menu.stories.js';
   above when only that fits, lined up with the trigger's `align` edge (`start` or `end`) and kept
   inside the viewport. A click outside closes it.
 - **In a task row:** put menus in the `actions` slot (`slot="actions"`), usually `size="sm"`,
-  icon-only and `align="end"`. The focused item keeps a compact row's actions visible.
+  icon-only and `align="end"`. An open menu keeps a compact row's actions visible (the menu
+  fires `pastis-menu-toggle { open }` and the row listens), and the open popup always takes
+  pointer events, even when the pointer has left the row.
 
 <Controls of={MenuStories.Default} />
 

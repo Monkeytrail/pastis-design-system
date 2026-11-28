@@ -7,8 +7,9 @@ import { LitElement, html, css, nothing } from 'lit';
  * with `value` (`on` when `value` is empty); `required` makes it invalid until checked; it resets
  * with the form and is disabled by a disabled <fieldset>.
  *
- * The label is uppercase by default (the Pastis look); `label-case="none"` keeps the text as
- * written (for user content such as task titles).
+ * The label follows the theme's label case by default (`--pastis-label-case`: uppercase in the
+ * Pastis look, as written in the calm theme); `label-case="none"` keeps the text as written in
+ * every theme (for user content such as task titles).
  *
  * @fires pastis-change - When the user toggles it, detail { checked, value }
  */
@@ -86,7 +87,7 @@ export class PastisCheckbox extends LitElement {
       height: 20px;
       min-width: 20px;
       border-radius: var(--radius-sm, 4px);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-subtle, #383c44));
       background: var(--bg-primary, #0d0d0d);
       display: flex;
       align-items: center;

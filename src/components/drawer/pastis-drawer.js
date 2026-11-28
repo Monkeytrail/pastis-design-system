@@ -127,7 +127,7 @@ export class PastisDrawer extends LitElement {
       transition: box-shadow 120ms ease;
     }
 
-    .close-btn:hover { box-shadow: 4px 4px 0 var(--text-primary, #f9f4da); }
+    .close-btn:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--text-primary, #f9f4da); }
     .close-btn:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
 
     .drawer-body {

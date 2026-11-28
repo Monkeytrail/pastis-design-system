@@ -116,10 +116,15 @@ export class PastisMenuItem extends LitElement {
  *   open menu handles do not propagate past it.
  * - **Event:** choosing an item closes the menu, focuses the trigger, then fires `pastis-select`
  *   with `detail { value }` (so the app may move focus elsewhere, such as into a dialog).
+ * - **Open state:** every open and close fires `pastis-menu-toggle` with `detail { open }`, and
+ *   `open` is reflected, so a container can react (a compact `pastis-task-row` keeps its actions
+ *   shown while one of its menus is open). The open popup always takes pointer events, even
+ *   inside an ancestor with `pointer-events: none`.
  *
  * @slot - The items (`<pastis-menu-item>`)
  * @slot trigger - Content of the trigger button instead of `icon` and `label`
  * @fires pastis-select - An item was chosen, detail { value }
+ * @fires pastis-menu-toggle - The menu opened or closed, detail { open }
  * @csspart trigger - The trigger button
  * @csspart menu - The popup
  */
@@ -206,6 +211,9 @@ export class PastisMenu extends LitElement {
       border-radius: var(--radius-md, 6px);
       box-shadow: var(--shadow-md, 5px 5px 0 #231f20);
       z-index: 1000;
+      /* In the top layer, but still a descendant for inheritance: never inherit an ancestor's
+         pointer-events: none (hidden hover actions), or clicks fall through to the page. */
+      pointer-events: auto;
     }
     .menu[hidden] { display: none; }
   `;
@@ -300,6 +308,12 @@ export class PastisMenu extends LitElement {
     } else if (changed.get('open') !== undefined) {
       if (supportsPopover && popup.matches(':popover-open')) popup.hidePopover();
       this._listen(false);
+    }
+    if (this.open || changed.get('open') !== undefined) {
+      this.dispatchEvent(new CustomEvent('pastis-menu-toggle', {
+        detail: { open: this.open },
+        bubbles: true, composed: true,
+      }));
     }
   }
 

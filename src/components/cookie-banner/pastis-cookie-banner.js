@@ -146,9 +146,9 @@ export class PastisCookieBanner extends LitElement {
     }
 
     .btn-primary:hover  { box-shadow: var(--shadow-xl, 5px 5px 0 #fc7428); }
-    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--action-secondary, #fc7428); }
-    .btn-secondary:hover  { box-shadow: 4px 4px 0 var(--action-primary, #fcba28); }
-    .btn-secondary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--action-primary, #fcba28); }
+    .btn-primary:active { transform: translate(2px, 2px); box-shadow: var(--pastis-offset-shadow, 2px 2px 0) var(--action-secondary, #fc7428); }
+    .btn-secondary:hover  { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
+    .btn-secondary:active { transform: translate(2px, 2px); box-shadow: var(--pastis-offset-shadow, 2px 2px 0) var(--action-primary, #fcba28); }
 
     .btn-primary {
       background: var(--action-primary, #fcba28);
@@ -171,7 +171,7 @@ export class PastisCookieBanner extends LitElement {
       padding: 6px;
     }
 
-    .btn-ghost:hover { color: var(--text-secondary, #fff); border-color: var(--text-secondary, #fff); box-shadow: 4px 4px 0 var(--action-primary, #fcba28); }
+    .btn-ghost:hover { color: var(--text-secondary, #fff); border-color: var(--text-secondary, #fff); box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
 
     .details-toggle {
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));

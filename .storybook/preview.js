@@ -4,13 +4,13 @@ export const parameters = {
   backgrounds: { disable: true },
   actions: { argTypesRegex: '^on.*' },
   controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
-  options: { storySort: { order: ['Introduction', 'Foundations', 'Basics'] } },
+  options: { storySort: { order: ['Introduction', 'Theming', 'Foundations', 'Basics'] } },
 };
 
 export const globalTypes = {
   theme: {
     name: 'Theme',
-    description: 'Global theme',
+    description: 'Light or dark',
     defaultValue: 'dark',
     toolbar: {
       icon: 'circlehollow',
@@ -21,14 +21,34 @@ export const globalTypes = {
       dynamicTitle: true,
     },
   },
+  look: {
+    name: 'Look',
+    description: 'Pastis (the default) or the calm theme (data-pastis-theme="calm")',
+    defaultValue: 'pastis',
+    toolbar: {
+      icon: 'paintbrush',
+      items: [
+        { value: 'pastis', title: 'Pastis' },
+        { value: 'calm',   title: 'Calm' },
+      ],
+      dynamicTitle: true,
+    },
+  },
 };
 
-const bgMap = { dark: '#0d0d0d', light: '#f7f7f7' };
+const bgMap = {
+  pastis: { dark: '#0d0d0d', light: '#f7f7f7' },
+  calm:   { dark: '#18191b', light: '#f5f6f6' },
+};
 
 const withTheme = (Story, context) => {
   const theme = context.globals.theme || 'dark';
-  document.documentElement.setAttribute('data-theme', theme);
-  document.body.style.background = bgMap[theme] || bgMap.dark;
+  const look = context.globals.look === 'calm' ? 'calm' : 'pastis';
+  const root = document.documentElement;
+  root.setAttribute('data-theme', theme);
+  if (look === 'calm') root.setAttribute('data-pastis-theme', 'calm');
+  else root.removeAttribute('data-pastis-theme');
+  document.body.style.background = bgMap[look][theme] || bgMap[look].dark;
   return Story();
 };
 

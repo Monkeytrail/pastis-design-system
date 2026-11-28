@@ -50,6 +50,31 @@ describe('pastis-menu', () => {
 
   // ─── Default render ───────────────────────────────────────────────────────
 
+  it('fires pastis-menu-toggle { open } on every open and close, not on first render', async () => {
+    const m = await mount();
+    container = m.container;
+    const toggles = [];
+    container.addEventListener('pastis-menu-toggle', e => toggles.push(e.detail.open));
+    await settle(container);
+    expect(toggles).toEqual([]);
+    await userEvent.click(m.trigger);
+    await m.el.updateComplete;
+    await userEvent.keyboard('{Escape}');
+    await m.el.updateComplete;
+    expect(toggles).toEqual([true, false]);
+  });
+
+  it('the open popup takes pointer events inside an ancestor with pointer-events: none', async () => {
+    const m = await mount('label="Actions"', ITEMS, (menu) => `<div style="pointer-events: none">${menu}</div>`);
+    container = m.container;
+    m.el.show();
+    await m.el.updateComplete;
+    expect(getComputedStyle(m.popup).pointerEvents).toBe('auto');
+    await userEvent.click(page.getByRole('menuitem', { name: 'Delete' }));
+    expect(m.chosen).toEqual(['delete']);
+  });
+
+
   it('is a closed menu button named by its label', async () => {
     const m = await mount('label="Actions" icon="more"');
     container = m.container;

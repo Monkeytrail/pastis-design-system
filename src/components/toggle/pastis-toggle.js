@@ -39,7 +39,7 @@ export class PastisToggle extends LitElement {
       width: 56px;
       height: 28px;
       background: var(--bg-elevated, #383c44);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-full, 9999px);
       transition: border-color 120ms ease;
       flex-shrink: 0;
