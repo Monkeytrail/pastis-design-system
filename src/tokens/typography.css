@@ -64,5 +64,9 @@
        --pastis-field-font-size       text typed in fields           (Pastis: 14px)
        --pastis-field-weight          its weight                     (Pastis: 700)
        --pastis-button-radius         buttons and menu triggers      (Pastis: --radius-2xl)
+       --pastis-field-border          border of text fields          (Pastis: --border-subtle)
+       --pastis-control-border        checkbox, radio, toggle border (Pastis: --border-subtle / --border-default)
+       --pastis-offset-shadow         geometry of the hard focus and hover shadows, before their
+                                      colour                         (Pastis: e.g. 4px 4px 0)
      A component's label-case="none" still keeps its text as written in every theme. */
 }

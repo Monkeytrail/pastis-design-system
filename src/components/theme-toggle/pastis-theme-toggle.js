@@ -31,7 +31,7 @@ export class PastisThemeToggle extends LitElement {
     }
 
     button:hover {
-      box-shadow: 4px 4px 0 var(--action-primary, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28);
       background: var(--bg-elevated, #383c44);
     }
 

@@ -8,6 +8,7 @@ import '../../tokens/typography.css';
 import '../../tokens/motion.css';
 import './pastis-task-row.js';
 import '../button/pastis-button.js';
+import '../menu/pastis-menu.js';
 
 async function mount(markup) {
   const container = document.createElement('div');
@@ -547,6 +548,64 @@ describe('pastis-task-row', () => {
       expect(Math.round(actions.getBoundingClientRect().right)).toBe(Math.round(columnsEl.getBoundingClientRect().right));
       await userEvent.tab();
       expect(document.activeElement.textContent).toBe('After');
+    });
+
+    it('keeps the actions shown while a menu among them is open, so a pointer can choose an item', async () => {
+      container = await mount(`${compactList(`
+        <pastis-task-row density="compact" task-title="Buy oat milk">
+          <span slot="meta" style="grid-column: due">Today</span>
+          <pastis-menu slot="actions" label="More for Buy oat milk" label-hidden icon="more" size="sm" align="end">
+            <pastis-menu-item value="rename">Rename</pastis-menu-item>
+            <pastis-menu-item value="delete" destructive>Delete</pastis-menu-item>
+          </pastis-menu>
+        </pastis-task-row>`)}<button style="margin-top:200px">Elsewhere</button>`);
+      await new Promise(requestAnimationFrame);
+      const menu = row().querySelector('pastis-menu');
+      const actions = sr(row()).querySelector('.actions');
+      const columnsEl = sr(row()).querySelector('.columns');
+      const chosen = vi.fn();
+      menu.addEventListener('pastis-select', (e) => chosen(e.detail.value));
+
+      await userEvent.hover(page.getByRole('button', { name: 'Buy oat milk', exact: true }));
+      await userEvent.click(page.getByRole('button', { name: 'More for Buy oat milk' }));
+      await menu.updateComplete;
+      expect(menu.open).toBe(true);
+
+      // The pointer leaves the row, and the row does not match :focus-within (as in Chromium when
+      // focus is in the top-layer popup; here focus moves out of the row without closing the menu)
+      await userEvent.hover(page.getByRole('button', { name: 'Elsewhere' }));
+      container.querySelector('button').focus();
+      expect(row().matches(':focus-within')).toBe(false);
+      expect(menu.open).toBe(true);
+      expect(getComputedStyle(actions).opacity).toBe('1');
+      expect(getComputedStyle(actions).pointerEvents).toBe('auto');
+      expect(getComputedStyle(columnsEl).visibility).toBe('hidden');
+      expect(getComputedStyle(sr(menu).querySelector('.menu')).pointerEvents).toBe('auto');
+
+      await userEvent.click(page.getByRole('menuitem', { name: 'Delete' }));
+      expect(chosen).toHaveBeenCalledWith('delete');
+      expect(menu.open).toBe(false);
+      await row().updateComplete;
+      // Closed: only hover and focus show the actions again
+      container.querySelector('button').focus();
+      await userEvent.hover(page.getByRole('button', { name: 'Elsewhere' }));
+      expect(getComputedStyle(actions).opacity).toBe('0');
+    });
+
+    it('forgets a menu removed while open', async () => {
+      container = await mount(compactList(`
+        <pastis-task-row density="compact" task-title="Buy oat milk">
+          <pastis-menu slot="actions" label="More" icon="more" size="sm"><pastis-menu-item value="rename">Rename</pastis-menu-item></pastis-menu>
+        </pastis-task-row>`));
+      const menu = row().querySelector('pastis-menu');
+      menu.show();
+      await menu.updateComplete;
+      await row().updateComplete;
+      expect(sr(row()).querySelector('.row').classList.contains('menu-open')).toBe(true);
+      menu.remove();
+      await new Promise(requestAnimationFrame);
+      await row().updateComplete;
+      expect(sr(row()).querySelector('.row').classList.contains('menu-open')).toBe(false);
     });
 
     it('without actions, hovering keeps the meta cells visible', async () => {

@@ -40,7 +40,7 @@ export class PastisSearch extends LitElement {
       font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-field-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-md, 6px);
       outline: none;
       transition: border-color 120ms ease;
@@ -52,7 +52,7 @@ export class PastisSearch extends LitElement {
 
     .search-input:focus {
       border-color: var(--border-focus, #fcba28);
-      box-shadow: 4px 4px 0 var(--border-focus, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--border-focus, #fcba28);
     }
 
     .search-input::placeholder { color: var(--text-tertiary, #909498); }

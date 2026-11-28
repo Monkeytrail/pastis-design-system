@@ -37,7 +37,9 @@ Reminders-style list, not a form control; use `<pastis-checkbox>` in forms.
   cell picks its track with `grid-column` (`style="grid-column: due"`), or takes the next one.
   Slotted cells replace the built-in visible meta, but the meta properties still describe the
   title, so mark repeating cells `aria-hidden="true"`. The actions show on hover and while focus
-  is inside the row (always on touch screens), over the cells.
+  is inside the row (always on touch screens), over the cells, and stay shown while a
+  `<pastis-menu>` among them is open (the row listens for `pastis-menu-toggle`), so the pointer
+  can leave the row and still choose an item.
 - **Selected** (`selected`) highlights the row whose details are open. It is styling only: a
   list item takes no `aria-selected`.
 

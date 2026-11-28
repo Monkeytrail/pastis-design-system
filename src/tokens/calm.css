@@ -7,11 +7,13 @@
    difference: the calm theme is light first, so with data-theme unset it is calm light (the
    default theme is dark when unset). Neither theme reads prefers-color-scheme: the app sets
    data-theme="light" or "dark" when it follows the system. data-surface="inverse" flips a band
-   to the other calm variant.
+   to the other calm variant. The nearest data-theme decides: one on the calm element itself (or
+   below it) wins over one on an ancestor of the calm element.
 
    Contrast (checked in tokens.test.js): text tokens ≥ 4.5:1 and focus, accent and status
-   colours ≥ 3:1 on every background; text on action colours ≥ 4.5:1. Borders are decorative
-   (thin, low contrast); controls are identified by their text or a filled background. */
+   colours ≥ 3:1 on every background; text on action colours ≥ 4.5:1; checkbox, radio and
+   toggle borders (--pastis-control-border) ≥ 3:1. Divider and field borders are thin and light:
+   a field is identified by its label. */
 
 /* ── Personality: fonts, case, weights, radii (light and dark) ── */
 [data-pastis-theme="calm"] {
@@ -25,6 +27,7 @@
   --pastis-field-weight:          var(--font-weight-regular);
   --pastis-field-font-size:       16px;  /* phones: 16 px keeps iOS from zooming into a field */
   --pastis-button-radius:         var(--radius-md);
+  --pastis-offset-shadow:         0 0 0 1px;  /* the hard offsets (focus, hover) become a thin ring */
 }
 
 /* Compact desktop density: 14 px body and fields on a wide screen with a mouse. Touch screens
@@ -41,10 +44,10 @@
 [data-pastis-theme="calm"],
 [data-pastis-theme="calm"][data-theme="light"],
 [data-pastis-theme="calm"] [data-theme="light"],
-[data-theme="light"] [data-pastis-theme="calm"],
+[data-theme="light"] [data-pastis-theme="calm"]:not([data-theme]),
 [data-pastis-theme="calm"][data-theme="dark"] [data-surface="inverse"],
 [data-pastis-theme="calm"] [data-theme="dark"] [data-surface="inverse"],
-[data-theme="dark"] [data-pastis-theme="calm"] [data-surface="inverse"] {
+[data-theme="dark"] [data-pastis-theme="calm"]:not([data-theme]) [data-surface="inverse"] {
   --color-scheme: light;
 
   --bg-primary:   #f5f6f6;
@@ -67,13 +70,15 @@
   --border-subtle:  #eceef0;
   --border-strong:  #0f7a5a;
   --border-focus:   #0f7a5a;  /* 4.3:1 on overlay, 5.3:1 on white ✓ (3:1 needed) */
+  --pastis-field-border:   #d4d7db;  /* text fields: named by their label */
+  --pastis-control-border: #7c8188;  /* checkbox, radio, toggle: 3.1:1 or more on every background ✓ */
 
   --action-primary:          #0f7a5a;  /* calm green */
   --action-primary-hover:    #0d6b4f;
   --action-primary-pressed:  #0b5c44;
   --action-primary-text:     #ffffff;  /* 5.3:1 ✓ */
-  --action-secondary:        #e3f1eb;
-  --action-secondary-text:   #0b5c44;  /* 6.9:1 ✓ */
+  --action-secondary:        #0c6b4f;  /* text and outlines on surfaces (secondary buttons) */
+  --action-secondary-text:   #ffffff;  /* 6.5:1 ✓ */
   --action-destructive:      #c62828;
   --action-destructive-text: #ffffff;  /* 5.6:1 ✓ */
   --action-warning:          #a15c07;
@@ -95,11 +100,11 @@
 /* ── Calm dark: neutral grey, no warm brown ── */
 [data-pastis-theme="calm"][data-theme="dark"],
 [data-pastis-theme="calm"] [data-theme="dark"],
-[data-theme="dark"] [data-pastis-theme="calm"],
+[data-theme="dark"] [data-pastis-theme="calm"]:not([data-theme]),
 [data-pastis-theme="calm"] [data-surface="inverse"],
 [data-pastis-theme="calm"][data-theme="light"] [data-surface="inverse"],
 [data-pastis-theme="calm"] [data-theme="light"] [data-surface="inverse"],
-[data-theme="light"] [data-pastis-theme="calm"] [data-surface="inverse"] {
+[data-theme="light"] [data-pastis-theme="calm"]:not([data-theme]) [data-surface="inverse"] {
   --color-scheme: dark;
 
   --bg-primary:   #18191b;
@@ -122,13 +127,15 @@
   --border-subtle:  #26282b;
   --border-strong:  #45b88c;
   --border-focus:   #5ccf9f;
+  --pastis-field-border:   #3d4044;
+  --pastis-control-border: #80848b;  /* 3.5:1 or more ✓ */
 
   --action-primary:          #45b88c;  /* the green, a lighter tint */
   --action-primary-hover:    #52c597;
   --action-primary-pressed:  #3aa57d;
   --action-primary-text:     #08130f;  /* 7.6:1 ✓ */
-  --action-secondary:        #1f3a31;
-  --action-secondary-text:   #bfe9d6;  /* 9.3:1 ✓ */
+  --action-secondary:        #5ccf9f;
+  --action-secondary-text:   #08130f;
   --action-destructive:      #f2665c;
   --action-destructive-text: #0d0d0d;  /* 6.3:1 ✓ */
   --action-warning:          #e0a43a;

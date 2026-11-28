@@ -137,7 +137,7 @@ export class PastisHero extends LitElement {
 
     .cta-btn.primary:active {
       transform: translate(2px, 2px);
-      box-shadow: 4px 4px 0 var(--action-primary, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28);
     }
 
     .cta-btn.secondary {
@@ -147,12 +147,12 @@ export class PastisHero extends LitElement {
     }
 
     .cta-btn.secondary:hover {
-      box-shadow: 6px 6px 0 var(--text-secondary, #fff);
+      box-shadow: var(--pastis-offset-shadow, 6px 6px 0) var(--text-secondary, #fff);
     }
 
     .cta-btn.secondary:active {
       transform: translate(2px, 2px);
-      box-shadow: 4px 4px 0 var(--text-secondary, #fff);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--text-secondary, #fff);
     }
 
     .hero-image {
@@ -160,7 +160,7 @@ export class PastisHero extends LitElement {
       max-width: 500px;
       border-radius: var(--radius-md, 6px);
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
-      box-shadow: 8px 8px 0 var(--text-primary, #f9f4da);
+      box-shadow: var(--pastis-offset-shadow, 8px 8px 0) var(--text-primary, #f9f4da);
     }
 
     @media (max-width: 768px) {

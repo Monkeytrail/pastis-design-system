@@ -47,8 +47,8 @@ describe('colour tokens', () => {
   });
 });
 
-const TEXT = ['--text-primary', '--text-secondary', '--text-tertiary', '--text-accent', '--text-error', '--text-code'];
-const UI = ['--border-focus', '--action-primary', '--status-success', '--status-warning', '--status-error', '--status-info'];
+const TEXT = ['--text-primary', '--text-secondary', '--text-tertiary', '--text-accent', '--text-error', '--text-code', '--action-secondary'];
+const UI = ['--border-focus', '--pastis-control-border', '--action-primary', '--status-success', '--status-warning', '--status-error', '--status-info'];
 /** [text on top, the colour under it]: buttons and tinted fills. */
 const ON_ACTION = [
   ['--action-primary-text', '--action-primary'],
@@ -123,6 +123,19 @@ describe('calm theme tokens', () => {
     el.innerHTML = '<div data-theme="dark"><span style="color: var(--bg-primary)"></span></div>';
     document.body.appendChild(el);
     expect(getComputedStyle(el.querySelector('span')).color).toBe('rgb(24, 25, 27)');
+  });
+
+  it.each([
+    ['dark', 'light', 'rgb(245, 246, 246)'],
+    ['light', 'dark', 'rgb(24, 25, 27)'],
+    ['dark', null, 'rgb(24, 25, 27)'],
+    ['light', null, 'rgb(245, 246, 246)'],
+  ])('under data-theme="%s", a calm element with data-theme=%s follows the nearest one', (outer, own, expected) => {
+    el = document.createElement('div');
+    el.dataset.theme = outer;
+    el.innerHTML = `<div data-pastis-theme="calm" ${own ? `data-theme="${own}"` : ''}><span style="color: var(--bg-primary)"></span></div>`;
+    document.body.appendChild(el);
+    expect(getComputedStyle(el.querySelector('span')).color).toBe(expected);
   });
 
   it('without the attribute the Pastis palette is unchanged', () => {

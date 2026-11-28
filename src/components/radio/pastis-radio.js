@@ -39,7 +39,7 @@ export class PastisRadio extends LitElement {
     .radio-visual {
       width: 20px;
       height: 20px;
-      border: var(--border-width, 1px) solid var(--border-default, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-default, #383c44));
       background: var(--bg-primary, #0d0d0d);
       border-radius: 50%;
       flex-shrink: 0;
@@ -60,7 +60,7 @@ export class PastisRadio extends LitElement {
       border-radius: 50%;
     }
 
-    label:hover .radio-visual { box-shadow: 4px 4px 0 var(--action-secondary, #fc7428); }
+    label:hover .radio-visual { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-secondary, #fc7428); }
     :host([disabled]) label:hover .radio-visual { box-shadow: none; }
 
     :host(:focus-within) .radio-visual { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }

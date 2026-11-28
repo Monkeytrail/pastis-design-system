@@ -82,12 +82,12 @@ var a = {
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.05em);
       border: var(--border-width, 1px) solid var(--action-primary, #fcba28);
-      border-radius: var(--radius-2xl, 24px);
+      border-radius: var(--pastis-button-radius, var(--radius-2xl, 24px));
       cursor: pointer;
       text-decoration: none;
       transition: box-shadow 120ms ease, transform 80ms ease,
@@ -327,13 +327,13 @@ var s = class extends e {
       display: inline-flex;
       align-items: stretch;
       border: var(--border-width, 1px) solid var(--action-ghost-border, #383c44);
-      border-radius: var(--radius-2xl, 24px);
+      border-radius: var(--pastis-button-radius, var(--radius-2xl, 24px));
       overflow: hidden;
-      font-family: var(--font-family-mono, monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.05em);
       white-space: nowrap;
       transition: box-shadow 120ms ease;
     }
@@ -496,11 +496,11 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       display: flex;
       align-items: center;
@@ -521,12 +521,12 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
 
     input, ::slotted(input) {
       width: 100%;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-size: 14px;
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-size: var(--pastis-field-font-size, 14px);
+      font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-field-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-md, 6px);
       padding: 10px 12px;
       height: auto;
@@ -543,7 +543,7 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
 
     input:focus, ::slotted(input:focus) {
       border-color: var(--border-focus, #fcba28);
-      box-shadow: 4px 4px 0 var(--border-focus, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--border-focus, #fcba28);
     }
 
     input::placeholder { color: var(--text-tertiary, #909498); }
@@ -564,7 +564,7 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
     }
 
     .has-error input:focus, .has-error ::slotted(input:focus) {
-      box-shadow: 4px 4px 0 var(--status-error, #f0505e);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--status-error, #f0505e);
     }
 
     .leading-icon, .trailing-icon {
@@ -584,14 +584,14 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
     .has-trailing input, .has-trailing ::slotted(input) { padding-right: 34px; }
 
     .helper-text {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
       color: var(--text-tertiary, #909498);
       margin: 0;
     }
 
     .error-text {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
       color: var(--status-error, #f0505e);
       margin: 0;
@@ -847,11 +847,11 @@ var ee = class extends e {
       align-items: flex-start;
       gap: 10px;
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-secondary, #fff);
       user-select: none;
     }
@@ -884,7 +884,7 @@ var ee = class extends e {
       height: 20px;
       min-width: 20px;
       border-radius: var(--radius-sm, 4px);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-subtle, #383c44));
       background: var(--bg-primary, #0d0d0d);
       display: flex;
       align-items: center;
@@ -933,7 +933,7 @@ var ee = class extends e {
     .label-content { display: flex; flex-direction: column; gap: 2px; }
     .helper {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
       text-transform: none;
     }
@@ -1271,11 +1271,11 @@ var A = (e) => e ?? T, j = class extends e {
       gap: 10px;
       cursor: pointer;
       user-select: none;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-secondary, #fff);
     }
 
@@ -1290,7 +1290,7 @@ var A = (e) => e ?? T, j = class extends e {
       width: 56px;
       height: 28px;
       background: var(--bg-elevated, #383c44);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-full, 9999px);
       transition: border-color 120ms ease;
       flex-shrink: 0;
@@ -1395,10 +1395,10 @@ var M = class extends e {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.05em);
       border: var(--border-width, 1px) solid currentColor;
       border-radius: var(--radius-full, 9999px);
       white-space: nowrap;
@@ -1534,10 +1534,10 @@ var N = class extends e {
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       background: var(--bg-primary, #0d0d0d);
       color: var(--text-primary, #f9f4da);
       user-select: none;
@@ -1662,7 +1662,7 @@ var P = class extends e {
       transition:
         box-shadow 120ms ease,
         transform 120ms ease;
-      font-family: var(--font-family-mono, "Fira Code", monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, "Fira Code", monospace));
       padding: 16px;
     }
 
@@ -1694,7 +1694,7 @@ var P = class extends e {
 
     :host([clickable]) .card:active {
       transform: translate(2px, 2px);
-      box-shadow: 4px 4px 0 var(--action-secondary, #fc7428);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-secondary, #fc7428);
     }
 
     button.card {
@@ -1754,9 +1754,9 @@ var P = class extends e {
 
     slot[name="header"]::slotted(*) {
       margin: 0;
-      font-family: var(--font-family-mono, "Fira Code", monospace);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, "Fira Code", monospace));
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -1946,7 +1946,7 @@ var F = class extends e {
       border-radius: var(--radius-md, 6px);
       border: var(--border-width, 1px) solid currentColor;
       border-left: 4px solid currentColor;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       background: var(--bg-primary, #0d0d0d);
     }
 
@@ -1979,17 +1979,17 @@ var F = class extends e {
     }
 
     .alert-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       margin: 0 0 4px;
       color: inherit;
     }
 
     .alert-body {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       color: var(--text-secondary, #fff);
       margin: 0;
@@ -2005,7 +2005,7 @@ var F = class extends e {
       line-height: 1;
       flex-shrink: 0;
       align-self: flex-start;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
     .dismiss-btn:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
   `;
@@ -2154,11 +2154,11 @@ var R = class extends e {
     }
 
     .modal-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 18px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0;
     }
@@ -2175,8 +2175,8 @@ var R = class extends e {
       cursor: pointer;
       color: var(--text-primary, #f9f4da);
       font-size: 14px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       transition: box-shadow 120ms ease;
       flex-shrink: 0;
     }
@@ -2194,7 +2194,7 @@ var R = class extends e {
       padding: 24px;
       overflow-y: auto;
       flex: 1;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-secondary, #fff);
       font-size: 14px;
     }
@@ -2384,7 +2384,7 @@ var z = class extends e {
       border: var(--border-width, 1px) solid currentColor;
       max-width: 360px;
       min-width: 280px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       background: var(--bg-primary, #0d0d0d);
       position: relative;
       overflow: hidden;
@@ -2408,17 +2408,17 @@ var z = class extends e {
     .toast-content { flex: 1; min-width: 0; }
 
     .toast-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       margin: 0 0 4px;
       color: inherit;
     }
 
     .toast-message {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
       color: var(--text-secondary, #fff);
       margin: 0;
@@ -2434,7 +2434,7 @@ var z = class extends e {
       padding: 0;
       flex-shrink: 0;
       line-height: 1;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .progress-bar {
@@ -2590,11 +2590,11 @@ var Ce = class extends e {
     }
 
     .label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
   `;
@@ -2737,11 +2737,11 @@ var Te = class extends e {
     .tooltip {
       position: absolute;
       z-index: 9000;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--bg-primary, #0d0d0d);
       background: var(--text-primary, #f9f4da);
       border: var(--border-width, 1px) solid var(--text-primary, #f9f4da);
@@ -2871,11 +2871,11 @@ var Ee = class extends e {
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -2890,9 +2890,9 @@ var Ee = class extends e {
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       transition: border-color 120ms ease;
       user-select: none;
@@ -2920,7 +2920,7 @@ var Ee = class extends e {
       color: var(--text-tertiary, #909498);
       transition: transform 120ms ease;
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     :host([open]) .chevron { transform: rotate(180deg); }
@@ -2951,9 +2951,9 @@ var Ee = class extends e {
       padding: 6px 10px;
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       background: var(--bg-primary, #0d0d0d);
       color: var(--text-secondary, #fff);
       outline: none;
@@ -2972,9 +2972,9 @@ var Ee = class extends e {
       padding: 8px 12px;
       border-radius: var(--radius-md, 6px);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       transition: background 120ms ease;
       display: flex;
@@ -3002,9 +3002,9 @@ var Ee = class extends e {
       text-align: center;
       color: var(--text-tertiary, #909498);
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     .wrap {
@@ -3013,10 +3013,10 @@ var Ee = class extends e {
 
     .error-text {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--status-error, #f0505e);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
   `;
 	constructor() {
@@ -3195,11 +3195,11 @@ var De = class extends e {
       align-items: center;
       gap: 6px;
       padding: 10px 16px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
       background: none;
       border: none;
@@ -3226,7 +3226,7 @@ var De = class extends e {
     .tab-btn.active {
       color: var(--text-primary, #f9f4da);
       border-bottom-color: var(--text-primary, #f9f4da);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
     }
 
     .tab-btn:disabled {
@@ -3259,8 +3259,8 @@ var De = class extends e {
       border-radius: var(--radius-full, 9999px);
       border: var(--border-width, 1px) solid currentColor;
       font-size: 10px;
-      font-weight: 700;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-weight: var(--pastis-label-weight, 700);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: 1px 5px;
       line-height: 14px;
     }
@@ -3423,11 +3423,11 @@ var Oe = class extends e {
       background: none;
       border: none;
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       text-align: left;
       transition: background 120ms ease;
@@ -3449,7 +3449,7 @@ var Oe = class extends e {
       color: var(--text-tertiary, #909498);
       font-size: 12px;
       transition: transform 120ms ease;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .item.open .chevron { transform: rotate(180deg); }
@@ -3462,7 +3462,7 @@ var Oe = class extends e {
 
     .body-inner {
       padding: 0 20px 16px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       color: var(--text-secondary, #fff);
       line-height: 1.6;
@@ -3476,8 +3476,8 @@ var Oe = class extends e {
       border: var(--border-width, 1px) solid var(--text-tertiary, #909498);
       border-radius: var(--radius-full, 9999px);
       font-size: 10px;
-      font-weight: 700;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-weight: var(--pastis-label-weight, 700);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: 1px 6px;
     }
   `;
@@ -3567,11 +3567,11 @@ var ke = class extends e {
     li {
       display: inline-flex;
       align-items: center;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     .crumb {
@@ -3591,7 +3591,7 @@ var ke = class extends e {
 
     .crumb.active {
       color: var(--text-primary, #f9f4da);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       cursor: default;
       pointer-events: none;
     }
@@ -3603,7 +3603,7 @@ var ke = class extends e {
       font-size: 12px;
       margin: 0 8px;
       user-select: none;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .ellipsis {
@@ -3611,8 +3611,8 @@ var ke = class extends e {
       cursor: pointer;
       padding: 4px 6px;
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 12px;
       transition: color 120ms ease;
       background: none;
@@ -3697,15 +3697,15 @@ var Ae = class extends e {
       align-items: center;
       gap: 4px;
       flex-wrap: wrap;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .info {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
       margin-left: auto;
     }
@@ -3721,10 +3721,10 @@ var Ae = class extends e {
       border-radius: var(--radius-md, 6px);
       background: var(--bg-primary, #0d0d0d);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-tertiary, #909498);
       transition: border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
       user-select: none;
@@ -3739,7 +3739,7 @@ var Ae = class extends e {
       background: var(--action-primary, #fcba28);
       border-color: var(--action-primary, #fcba28);
       color: #000;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
     }
 
     .btn:disabled {
@@ -3760,8 +3760,8 @@ var Ae = class extends e {
       height: 36px;
       color: var(--text-tertiary, #909498);
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
     }
 
     .nav-btn {
@@ -3918,19 +3918,19 @@ var je = class extends e {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
 
     .label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -4008,8 +4008,8 @@ var je = class extends e {
 
     .ring-value {
       position: absolute;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-primary, #f9f4da);
     }
 
@@ -4115,10 +4115,10 @@ var Me = class extends e {
       gap: 5px;
       border-radius: var(--radius-full, 9999px);
       border: var(--border-width, 1px) solid currentColor;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: default;
       user-select: none;
       transition: box-shadow 120ms ease;
@@ -4187,7 +4187,7 @@ var Me = class extends e {
       font-size: 12px;
       line-height: 1;
       margin-left: 1px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .remove-btn:focus-visible {
@@ -4332,11 +4332,11 @@ var Ne = class extends e {
     :host([orientation="vertical"][spacing="lg"]) { margin: 0 24px; }
 
     .label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
       white-space: nowrap;
     }
@@ -4452,20 +4452,20 @@ var Pe = class extends e {
       border: var(--border-width, 1px) solid var(--text-primary, #f9f4da);
       border-radius: var(--radius-full, 9999px);
       padding: 4px 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     h1 {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: clamp(28px, 5vw, 56px);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       line-height: 1.1;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f9f4da);
       margin: 0 0 20px;
       text-shadow: 4px 4px 0 rgba(252, 186, 40, 0.2);
@@ -4496,11 +4496,11 @@ var Pe = class extends e {
       gap: 8px;
       padding: 14px 28px;
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       text-decoration: none;
       border: var(--border-width, 1px) solid currentColor;
@@ -4519,7 +4519,7 @@ var Pe = class extends e {
 
     .cta-btn.primary:active {
       transform: translate(2px, 2px);
-      box-shadow: 4px 4px 0 var(--action-primary, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28);
     }
 
     .cta-btn.secondary {
@@ -4529,12 +4529,12 @@ var Pe = class extends e {
     }
 
     .cta-btn.secondary:hover {
-      box-shadow: 6px 6px 0 var(--text-secondary, #fff);
+      box-shadow: var(--pastis-offset-shadow, 6px 6px 0) var(--text-secondary, #fff);
     }
 
     .cta-btn.secondary:active {
       transform: translate(2px, 2px);
-      box-shadow: 4px 4px 0 var(--text-secondary, #fff);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--text-secondary, #fff);
     }
 
     .hero-image {
@@ -4542,7 +4542,7 @@ var Pe = class extends e {
       max-width: 500px;
       border-radius: var(--radius-md, 6px);
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
-      box-shadow: 8px 8px 0 var(--text-primary, #f9f4da);
+      box-shadow: var(--pastis-offset-shadow, 8px 8px 0) var(--text-primary, #f9f4da);
     }
 
     @media (max-width: 768px) {
@@ -4631,11 +4631,11 @@ var Fe = class extends e {
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -4645,12 +4645,12 @@ var Fe = class extends e {
       width: 100%;
       padding: 10px 40px 10px 38px;
       height: auto;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-size: 14px;
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-size: var(--pastis-field-font-size, 14px);
+      font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-field-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-md, 6px);
       outline: none;
       transition: border-color 120ms ease;
@@ -4662,7 +4662,7 @@ var Fe = class extends e {
 
     .search-input:focus {
       border-color: var(--border-focus, #fcba28);
-      box-shadow: 4px 4px 0 var(--border-focus, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--border-focus, #fcba28);
     }
 
     .search-input::placeholder { color: var(--text-tertiary, #909498); }
@@ -4699,8 +4699,8 @@ var Fe = class extends e {
       cursor: pointer;
       color: var(--text-tertiary, #909498);
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       transition: color 120ms ease, border-color 120ms ease;
       pointer-events: all;
     }
@@ -4743,9 +4743,9 @@ var Fe = class extends e {
       padding: 9px 12px;
       border-radius: var(--radius-md, 6px);
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       transition: background 120ms ease;
     }
@@ -4762,7 +4762,7 @@ var Fe = class extends e {
     .suggestion-sub {
       font-size: 11px;
       color: var(--text-tertiary, #909498);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .no-results {
@@ -4770,10 +4770,10 @@ var Fe = class extends e {
       text-align: center;
       color: var(--text-tertiary, #909498);
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     mark {
@@ -4781,7 +4781,7 @@ var Fe = class extends e {
       color: #000;
       border-radius: var(--radius-xs, 2px);
       padding: 0 2px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
     }
   `;
 	constructor() {
@@ -5008,11 +5008,11 @@ var Ie = class extends e {
     }
 
     .drawer-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 16px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0;
     }
@@ -5028,19 +5028,19 @@ var Ie = class extends e {
       cursor: pointer;
       color: var(--text-primary, #f9f4da);
       font-size: 13px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       transition: box-shadow 120ms ease;
     }
 
-    .close-btn:hover { box-shadow: 4px 4px 0 var(--text-primary, #f9f4da); }
+    .close-btn:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--text-primary, #f9f4da); }
     .close-btn:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
       padding: 24px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-secondary, #fff);
       font-size: 14px;
     }
@@ -5171,11 +5171,11 @@ var Le = class extends e {
     .field { display: flex; flex-direction: column; gap: 6px; }
 
     .field-label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -5211,15 +5211,15 @@ var Le = class extends e {
     }
 
     .upload-text {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
       margin: 0 0 6px;
     }
 
     .upload-sub {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
       color: var(--text-tertiary, #909498);
       margin: 0;
@@ -5227,10 +5227,10 @@ var Le = class extends e {
 
     .browse-link {
       color: var(--text-primary, #f9f4da);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       cursor: pointer;
       text-decoration: underline;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     input[type="file"] { display: none; }
@@ -5250,7 +5250,7 @@ var Le = class extends e {
       background: var(--bg-primary, #0d0d0d);
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .file-icon { font-size: 18px; flex-shrink: 0; }
@@ -5259,8 +5259,8 @@ var Le = class extends e {
 
     .file-name {
       font-size: 12px;
-      font-weight: 700;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-weight: var(--pastis-label-weight, 700);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-secondary, #fff);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -5269,10 +5269,10 @@ var Le = class extends e {
 
     .file-size {
       font-size: 10px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
 
     .remove-file {
@@ -5282,8 +5282,8 @@ var Le = class extends e {
       cursor: pointer;
       color: var(--text-tertiary, #909498);
       font-size: 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
       padding: 4px 6px;
       transition: color 120ms ease, border-color 120ms ease;
     }
@@ -5292,16 +5292,16 @@ var Le = class extends e {
 
     .error-text {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--status-error, #f0505e);
     }
 
     .helper-text {
       font-size: 11px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
     }
 
@@ -5488,7 +5488,7 @@ var Re = class extends e {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-lg, 8px);
       padding: 24px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     :host([position="bottom-left"]) .banner,
@@ -5506,17 +5506,17 @@ var Re = class extends e {
     .cookie-icon { font-size: 24px; margin-bottom: 12px; display: block; }
 
     .banner-title {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0 0 8px;
     }
 
     .banner-message {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
       color: var(--text-secondary, #fff);
       line-height: 1.6;
@@ -5526,7 +5526,7 @@ var Re = class extends e {
     .privacy-link {
       color: var(--text-primary, #f9f4da);
       text-decoration: underline;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .categories {
@@ -5550,28 +5550,28 @@ var Re = class extends e {
     .category-info {}
 
     .category-name {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-secondary, #fff);
       margin: 0;
     }
 
     .category-desc {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 10px;
       color: var(--text-tertiary, #909498);
       margin: 2px 0 0;
     }
 
     .required-badge {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       background: var(--bg-elevated, #383c44);
       color: var(--text-tertiary, #909498);
       border: var(--border-width, 1px) solid var(--text-tertiary, #909498);
@@ -5595,11 +5595,11 @@ var Re = class extends e {
       flex: 1;
       padding: 10px 16px;
       border-radius: var(--radius-md, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       border: var(--border-width, 1px) solid currentColor;
       transition: box-shadow 120ms ease, transform 120ms ease;
@@ -5607,9 +5607,9 @@ var Re = class extends e {
     }
 
     .btn-primary:hover  { box-shadow: var(--shadow-xl, 5px 5px 0 #fc7428); }
-    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--action-secondary, #fc7428); }
-    .btn-secondary:hover  { box-shadow: 4px 4px 0 var(--action-primary, #fcba28); }
-    .btn-secondary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--action-primary, #fcba28); }
+    .btn-primary:active { transform: translate(2px, 2px); box-shadow: var(--pastis-offset-shadow, 2px 2px 0) var(--action-secondary, #fc7428); }
+    .btn-secondary:hover  { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
+    .btn-secondary:active { transform: translate(2px, 2px); box-shadow: var(--pastis-offset-shadow, 2px 2px 0) var(--action-primary, #fcba28); }
 
     .btn-primary {
       background: var(--action-primary, #fcba28);
@@ -5627,19 +5627,19 @@ var Re = class extends e {
       background: none;
       color: var(--text-tertiary, #909498);
       border-color: var(--text-tertiary, #909498);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       font-size: 11px;
       padding: 6px;
     }
 
-    .btn-ghost:hover { color: var(--text-secondary, #fff); border-color: var(--text-secondary, #fff); box-shadow: 4px 4px 0 var(--action-primary, #fcba28); }
+    .btn-ghost:hover { color: var(--text-secondary, #fff); border-color: var(--text-secondary, #fff); box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
 
     .details-toggle {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       background: none;
       border: none;
@@ -5785,7 +5785,7 @@ var ze = class extends e {
       align-items: flex-start;
       gap: 10px;
       cursor: pointer;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
       color: var(--text-secondary, #fff);
       user-select: none;
@@ -5806,7 +5806,7 @@ var ze = class extends e {
     .radio-visual {
       width: 20px;
       height: 20px;
-      border: var(--border-width, 1px) solid var(--border-default, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-default, #383c44));
       background: var(--bg-primary, #0d0d0d);
       border-radius: 50%;
       flex-shrink: 0;
@@ -5827,7 +5827,7 @@ var ze = class extends e {
       border-radius: 50%;
     }
 
-    label:hover .radio-visual { box-shadow: 4px 4px 0 var(--action-secondary, #fc7428); }
+    label:hover .radio-visual { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-secondary, #fc7428); }
     :host([disabled]) label:hover .radio-visual { box-shadow: none; }
 
     :host(:focus-within) .radio-visual { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
@@ -5897,7 +5897,7 @@ var Be = class extends e {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-md, 6px);
       padding: 20px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -5921,9 +5921,9 @@ var Be = class extends e {
 
     .label {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 1.5px);
       color: var(--text-secondary, #f9f4da);
     }
 
@@ -5934,7 +5934,7 @@ var Be = class extends e {
 
     .value {
       font-size: 32px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-primary, #f9f4da);
       line-height: 1;
     }
@@ -5947,8 +5947,8 @@ var Be = class extends e {
     }
 
     .delta {
-      font-weight: 700;
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
     }
 
     .trend-up   { color: var(--status-success, #fcba28); }
@@ -6015,7 +6015,7 @@ var Ve = class extends e {
     table {
       width: 100%;
       border-collapse: collapse;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-md, 6px);
@@ -6027,9 +6027,9 @@ var Ve = class extends e {
       text-align: left;
       padding: 10px 14px;
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 1.5px);
       color: var(--text-primary, #f9f4da);
       border-bottom: var(--border-width, 1px) solid var(--border-default, #383c44);
       white-space: nowrap;
@@ -6086,7 +6086,7 @@ var Ve = class extends e {
       cursor: pointer;
       color: var(--action-primary, #fcba28);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       pointer-events: none;
     }
 
@@ -6247,17 +6247,17 @@ var He = class extends e {
 
     .filename {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-secondary, #fff);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
     }
 
     .lang-badge {
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-full, 9999px);
@@ -6271,9 +6271,9 @@ var He = class extends e {
       color: var(--text-primary, #f9f4da);
       font-family: var(--font-family-mono, 'Fira Code', monospace);
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
       padding: 4px 10px;
       cursor: pointer;
       transition: background 120ms ease;
@@ -6385,7 +6385,7 @@ var Ue = class extends e {
       justify-content: center;
       text-align: center;
       padding: 48px 32px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       border-radius: var(--radius-md, 6px);
       background: var(--bg-card, #1e1e1e);
@@ -6400,9 +6400,9 @@ var Ue = class extends e {
 
     .heading {
       font-size: 16px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0;
     }
@@ -6430,11 +6430,11 @@ var Ue = class extends e {
       border-radius: var(--radius-md, 6px);
       padding: 0 20px;
       height: 44px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       transition: box-shadow 120ms ease;
     }
@@ -6448,16 +6448,16 @@ var Ue = class extends e {
       border-radius: var(--radius-md, 6px);
       padding: 0 20px;
       height: 44px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       transition: box-shadow 120ms ease;
     }
     /* secondary CTA hover shadow */
-    .cta-secondary:hover { box-shadow: 4px 4px 0 var(--action-primary, #fcba28); }
+    .cta-secondary:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
 
     :host([variant="error"]) .heading { color: var(--status-error, #f0505e); }
     :host([variant="error"]) .empty-state { border-color: var(--status-error, #f0505e); }
@@ -6544,11 +6544,11 @@ var We = class extends e {
       background: var(--bg-card, #1e1e1e);
       border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       color: var(--text-tertiary, #909498);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
       cursor: pointer;
       border-radius: var(--radius-full, 9999px);
       transition: border-color 120ms ease, color 120ms ease;
@@ -6620,7 +6620,7 @@ var We = class extends e {
       color: var(--text-tertiary, #909498);
       font-size: 13px;
       line-height: 1;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       cursor: pointer;
       transition: border-color 120ms ease, color 120ms ease;
     }
@@ -6691,14 +6691,14 @@ var Ge = class extends e {
       gap: 8px;
       flex-wrap: wrap;
       padding: 12px 0;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .filter-label {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 1.5px);
       color: var(--text-tertiary, #909498);
       margin-right: 4px;
       white-space: nowrap;
@@ -6709,11 +6709,11 @@ var Ge = class extends e {
       border: var(--border-width, 1px) solid var(--action-ghost-border, #909498);
       border-radius: var(--radius-full, 9999px);
       color: var(--text-tertiary, #909498);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, 0.5px);
       padding: 4px 10px;
       height: 34px;
       cursor: pointer;
@@ -6793,11 +6793,11 @@ var Ke = class extends e {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       border-radius: var(--radius-md, 6px);
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       cursor: pointer;
       padding: 0 14px;
       height: 40px;
@@ -6805,7 +6805,7 @@ var Ke = class extends e {
     }
 
     button:hover {
-      box-shadow: 4px 4px 0 var(--action-primary, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28);
       background: var(--bg-elevated, #383c44);
     }
 
@@ -6912,7 +6912,7 @@ var qe = class extends e {
       border-radius: var(--radius-md, 6px);
       overflow: hidden;
       background: var(--bg-card, #1e1e1e);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
     }
 
     .slides-track {
@@ -6962,9 +6962,9 @@ var qe = class extends e {
 
     .slide-title {
       font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0 0 4px;
     }
@@ -6991,7 +6991,7 @@ var qe = class extends e {
       justify-content: center;
       cursor: pointer;
       font-size: 18px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       z-index: 10;
       transition: background 120ms ease;
     }
@@ -7050,9 +7050,9 @@ var qe = class extends e {
       border-radius: var(--radius-sm, 4px);
       color: var(--text-primary, #f9f4da);
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       padding: 3px 8px;
     }
 
@@ -7234,9 +7234,9 @@ var Je = class extends e {
     .timeline:has(.item:hover) .item:hover { opacity: 1; }
 
     .title {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       font-size: clamp(var(--font-size-h5, 19px), 2.5vw, var(--font-size-h3, 26px));
-      font-weight: var(--font-weight-display, 400);
+      font-weight: var(--pastis-heading-weight, var(--font-weight-display, 400));
       line-height: var(--line-height-h3, 1.25);
       color: var(--text-primary, #f9f4da);
       margin: 0;
@@ -7333,7 +7333,7 @@ var Ye = class extends e {
     }
 
     .mark {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 64px;
       line-height: 1;
       color: var(--action-primary, #fcba28);
@@ -7391,11 +7391,11 @@ var Ye = class extends e {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 14px;
       font-weight: 700;
       color: var(--text-primary, #f9f4da);
-      text-transform: uppercase;
+      text-transform: var(--pastis-label-case, uppercase);
     }
 
     .avatar img {
@@ -7408,11 +7408,11 @@ var Ye = class extends e {
     .author-info { display: flex; flex-direction: column; gap: 2px; }
 
     .author-name {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -7541,11 +7541,11 @@ var Xe = class extends e {
       border: var(--border-width, 1px) solid var(--action-primary, #fcba28);
       border-radius: var(--radius-full, 9999px);
       padding: 4px 12px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       margin-bottom: var(--space-md, 16px);
     }
 
@@ -7556,12 +7556,12 @@ var Xe = class extends e {
     }
 
     h2 {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: clamp(22px, 4vw, 40px);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       line-height: 1.1;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f9f4da);
       margin: 0 0 var(--space-md, 16px);
     }
@@ -7625,7 +7625,7 @@ var Ze = class extends e {
       margin: var(--space-lg, 24px);
       border-radius: var(--radius-2xl, 2px);
       background: var(--bg-card, #1e1e1e);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: var(--space-4xl, 96px) var(--grid-margin, 40px) var(--space-xl, 32px);
     }
 
@@ -7654,9 +7654,9 @@ var Ze = class extends e {
 
     .brand-name {
       font-size: 20px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
       margin: 0 0 var(--space-xs, 4px);
     }
@@ -7715,9 +7715,9 @@ var Ze = class extends e {
 
     .col-heading {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
       margin: 0 0 var(--space-md, 16px);
     }
@@ -7863,7 +7863,7 @@ var Qe = class extends e {
       gap: 0;
       background: var(--bg-card, #1e1e1e);
       border-bottom: var(--border-width, 1px) solid var(--border-default, #383c44);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: 0 24px;
       height: 64px;
       position: relative;
@@ -7897,9 +7897,9 @@ var Qe = class extends e {
       text-decoration: none;
       color: var(--text-primary, #f9f4da);
       font-size: 16px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -7929,11 +7929,11 @@ var Qe = class extends e {
       padding: 0 16px;
       height: 100%;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       text-decoration: none;
       background: none;
       border: none;
@@ -8015,11 +8015,11 @@ var Qe = class extends e {
       gap: 8px;
       padding: 10px 14px;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       text-decoration: none;
       background: none;
       border: none;
@@ -8069,7 +8069,7 @@ var Qe = class extends e {
       transition: box-shadow 120ms ease;
     }
 
-    .hamburger:hover { box-shadow: 4px 4px 0 var(--action-secondary, #fc7428); }
+    .hamburger:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-secondary, #fc7428); }
     .hamburger:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
 
     .bar {
@@ -8108,11 +8108,11 @@ var Qe = class extends e {
       gap: 10px;
       padding: 14px 24px;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       text-decoration: none;
       background: none;
       border: none;
@@ -8355,7 +8355,7 @@ var $e = class extends e {
       gap: 14px;
       color: var(--text-primary, #f9f4da);
       text-decoration: none;
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
     }
 
     a:focus-visible {
@@ -8450,9 +8450,9 @@ var $e = class extends e {
 
     .tag {
       font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       padding: 4px 9px;
       border-radius: var(--radius-full, 9999px);
       background: var(--bg-primary, #0d0d0d);
@@ -8472,15 +8472,15 @@ var $e = class extends e {
     .client {
       font-size: 11px;
       font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
 
     .title {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       font-size: clamp(24px, 1.4rem + 0.7vw, 32px);
-      font-weight: var(--font-weight-display, 400);
+      font-weight: var(--pastis-heading-weight, var(--font-weight-display, 400));
       line-height: 1.1;
       letter-spacing: -0.01em;
       margin: 0;
@@ -8598,18 +8598,18 @@ var et = class extends e {
     .eyebrow {
       display: block;
       margin-bottom: 20px;
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
       font-size: 12px;
       font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
 
     .body {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       font-size: var(--_size);
-      font-weight: var(--font-weight-display, 400);
+      font-weight: var(--pastis-heading-weight, var(--font-weight-display, 400));
       line-height: var(--line-height-statement, 1);
       letter-spacing: var(--letter-spacing-statement, -0.035em);
       color: var(--text-primary, #f9f4da);
@@ -8711,7 +8711,7 @@ var tt = class extends e {
 
     .label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       color: var(--text-primary, #f9f4da);
     }
 
@@ -8770,7 +8770,7 @@ var nt = class extends e {
     table {
       width: 100%;
       border-collapse: collapse;
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
       font-size: 12px;
       color: var(--text-primary, #f9f4da);
     }
@@ -8779,9 +8779,9 @@ var nt = class extends e {
       text-align: left;
       padding-bottom: 12px;
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-tertiary, #909498);
     }
 
@@ -8804,7 +8804,7 @@ var nt = class extends e {
     .preview { width: 55%; }
 
     .type-sample {
-      font-family: var(--font-family-display, 'Instrument Serif', serif);
+      font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
       line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
@@ -8999,7 +8999,7 @@ var rt = class extends e {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       background: transparent;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'JetBrains Mono', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
       font-size: 16px;
       cursor: pointer;
       transition:
@@ -9271,7 +9271,8 @@ var ot = [
 			reflect: !0
 		},
 		_hasMeta: { state: !0 },
-		_hasActions: { state: !0 }
+		_hasActions: { state: !0 },
+		_menuOpen: { state: !0 }
 	};
 	static styles = t`
     :host { display: block; }
@@ -9437,7 +9438,7 @@ var ot = [
     .meta-item.overdue { color: var(--text-error, #f45f6b); }
     .meta-item.flagged,
     .meta-item.priority { color: var(--text-accent, #fcba28); }
-    .meta-item.priority { font-weight: var(--font-weight-bold, 700); }
+    .meta-item.priority { font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700)); }
     .meta-item.tags { flex-wrap: wrap; }
 
     .tags pastis-tag::part(tag) {
@@ -9546,12 +9547,14 @@ var ot = [
       pointer-events: none;
     }
     :host(:hover) .compact .actions,
-    :host(:focus-within) .compact .actions {
+    :host(:focus-within) .compact .actions,
+    .compact.menu-open .actions {
       opacity: 1;
       pointer-events: auto;
     }
     :host(:hover) .compact.with-actions .columns,
-    :host(:focus-within) .compact.with-actions .columns { visibility: hidden; }
+    :host(:focus-within) .compact.with-actions .columns,
+    .compact.with-actions.menu-open .columns { visibility: hidden; }
 
     @media (hover: none) {
       .compact .actions { opacity: 1; pointer-events: auto; }
@@ -9564,7 +9567,7 @@ var ot = [
     }
   `;
 	constructor() {
-		super(), this.taskTitle = "", this.done = !1, this.overdue = !1, this.repeats = !1, this.flagged = !1, this.priority = 0, this.tags = [], this.indent = !1, this.disabled = !1, this.reorderable = !1, this.selected = !1, this._hasMeta = !1, this._hasActions = !1;
+		super(), this.taskTitle = "", this.done = !1, this.overdue = !1, this.repeats = !1, this.flagged = !1, this.priority = 0, this.tags = [], this.indent = !1, this.disabled = !1, this.reorderable = !1, this.selected = !1, this._hasMeta = !1, this._hasActions = !1, this._menuOpen = !1, this._openMenus = /* @__PURE__ */ new Set(), this.addEventListener("pastis-menu-toggle", this._onMenuToggle.bind(this));
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.hasAttribute("role") || this.setAttribute("role", "listitem");
@@ -9653,7 +9656,7 @@ var ot = [
 	_renderCompact() {
 		let e = this._metaItems(), t = !!String(this.taskTitle ?? "").trim(), i = t ? this.taskTitle : V;
 		return n`
-      <div class="row compact ${this._hasActions ? "with-actions" : ""}" part="row">
+      <div class="row compact ${this._hasActions ? "with-actions" : ""} ${this._menuOpen ? "menu-open" : ""}" part="row">
         <button
           class="toggle"
           part="toggle"
@@ -9704,7 +9707,15 @@ var ot = [
 		this._hasMeta = e.target.assignedElements().length > 0;
 	}
 	_onActionsSlotChange(e) {
-		this._hasActions = e.target.assignedElements().length > 0;
+		this._hasActions = e.target.assignedElements().length > 0, this._syncOpenMenus();
+	}
+	_onMenuToggle(e) {
+		let t = e.composedPath()[0];
+		e.detail?.open ? this._openMenus.add(t) : this._openMenus.delete(t), this._syncOpenMenus();
+	}
+	_syncOpenMenus() {
+		for (let e of this._openMenus) (!e.isConnected || !e.open) && this._openMenus.delete(e);
+		this._menuOpen = this._openMenus.size > 0;
 	}
 	_onToggleKeydown(e) {
 		e.key === "Enter" && e.preventDefault();
@@ -9830,7 +9841,7 @@ var ct = class extends e {
       background: var(--action-primary, #fcba28);
       color: var(--action-primary-text, #0d0d0d);
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       line-height: var(--space-md, 16px);
       text-align: center;
       white-space: nowrap;
@@ -9927,7 +9938,7 @@ var W = class extends e {
       display: flex;
       flex-direction: column;
       gap: var(--space-sm, 8px);
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     label {
@@ -9935,9 +9946,9 @@ var W = class extends e {
       align-items: center;
       gap: var(--space-xs, 4px);
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 
@@ -9961,8 +9972,8 @@ var W = class extends e {
       margin: 0;
       padding: var(--space-sm, 8px) calc(var(--space-sm, 8px) * 1.5);
       font: inherit;
-      font-size: var(--font-size-body-sm, 14px);
-      font-weight: var(--font-weight-bold, 700);
+      font-size: var(--pastis-field-font-size, var(--font-size-body-sm, 14px));
+      font-weight: var(--pastis-field-weight, var(--font-weight-bold, 700));
       color: var(--text-secondary, #e6dfd2);
       background: var(--bg-primary, #110d0a);
       border: var(--border-width, 1px) solid var(--border-default, #3a322b);
@@ -10035,7 +10046,7 @@ var W = class extends e {
       background: var(--bg-card, #1b1612);
       color: var(--text-secondary, #e6dfd2);
       font-size: var(--font-size-caption, 12px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       white-space: nowrap;
       transition: border-color var(--transition-fast, 120ms ease);
     }
@@ -10263,14 +10274,14 @@ var mt = 0, ht = class extends e {
       flex-direction: column;
       gap: var(--space-sm, 8px);
       margin: 0;
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     label {
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 
@@ -10288,8 +10299,8 @@ var mt = 0, ht = class extends e {
       margin: 0;
       padding: var(--space-sm, 8px) calc(var(--space-sm, 8px) * 1.5);
       font: inherit;
-      font-size: var(--font-size-body-sm, 14px);
-      font-weight: var(--font-weight-bold, 700);
+      font-size: var(--pastis-field-font-size, var(--font-size-body-sm, 14px));
+      font-weight: var(--pastis-field-weight, var(--font-weight-bold, 700));
       color: var(--text-secondary, #e6dfd2);
       background: var(--bg-primary, #110d0a);
       border: var(--border-width, 1px) solid var(--border-default, #3a322b);
@@ -10323,9 +10334,9 @@ var mt = 0, ht = class extends e {
       background: var(--action-primary, #fcba28);
       color: var(--action-primary-text, #0d0d0d);
       font-size: var(--font-size-caption, 12px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
     }
 
     .submit:hover:not(:disabled) { filter: brightness(1.08); }
@@ -10350,7 +10361,7 @@ var mt = 0, ht = class extends e {
       background: var(--bg-card, #1b1612);
       color: var(--text-secondary, #e6dfd2);
       font-size: var(--font-size-caption, 12px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       white-space: nowrap;
     }
 
@@ -10528,7 +10539,7 @@ var bt = class extends e {
       display: flex;
       flex-direction: column;
       gap: var(--space-md, 16px);
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     fieldset {
@@ -10547,9 +10558,9 @@ var bt = class extends e {
       padding: 0;
       margin-bottom: var(--space-sm, 8px);
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 
@@ -10575,7 +10586,7 @@ var bt = class extends e {
       background: var(--bg-card, #1b1612);
       color: var(--text-secondary, #e6dfd2);
       font-size: var(--font-size-caption, 12px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       white-space: nowrap;
       cursor: pointer;
       transition: border-color var(--transition-fast, 120ms ease);
@@ -10609,8 +10620,8 @@ var bt = class extends e {
       min-height: var(--space-xl, 32px);
       padding: 0 var(--space-sm, 8px);
       font: inherit;
-      font-size: var(--font-size-body-sm, 14px);
-      font-weight: var(--font-weight-bold, 700);
+      font-size: var(--pastis-field-font-size, var(--font-size-body-sm, 14px));
+      font-weight: var(--pastis-field-weight, var(--font-weight-bold, 700));
       color: var(--text-secondary, #e6dfd2);
       background: var(--bg-primary, #110d0a);
       border: var(--border-width, 1px) solid var(--border-default, #3a322b);
@@ -11031,14 +11042,14 @@ var wt = class extends e {
       display: flex;
       flex-direction: column;
       gap: var(--space-sm, 8px);
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     .label {
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 
@@ -11165,15 +11176,15 @@ var Tt = class extends e {
       gap: var(--space-sm, 8px);
       min-height: calc(var(--space-2xl, 48px) - var(--space-xs, 4px));
       padding: 0 var(--space-sm, 8px) 0 var(--space-md, 16px);
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
     }
 
     h3 {
       margin: 0;
       font-size: var(--font-size-micro, 11px);
-      font-weight: var(--font-weight-bold, 700);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
-      text-transform: uppercase;
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
+      text-transform: var(--pastis-label-case, uppercase);
       color: var(--text-primary, #f4eee3);
     }
 
@@ -11192,7 +11203,7 @@ var Tt = class extends e {
       color: var(--text-primary, #f4eee3);
       font: inherit;
       font-size: var(--font-size-caption, 12px);
-      font-weight: var(--font-weight-bold, 700);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
       cursor: pointer;
     }
     .move:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
@@ -11503,11 +11514,11 @@ var Ot = 0, kt = class extends e {
     .field { display: flex; flex-direction: column; gap: var(--space-xs, 6px); }
 
     label {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-caption, 11px);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -11517,12 +11528,12 @@ var Ot = 0, kt = class extends e {
       appearance: none;
       width: 100%;
       min-height: 44px;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
-      font-size: var(--font-size-body-sm, 14px);
-      font-weight: 700;
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
+      font-size: var(--pastis-field-font-size, var(--font-size-body-sm, 14px));
+      font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-field-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-md, 6px);
       padding: var(--space-sm, 8px) 40px var(--space-sm, 8px) var(--space-md, 12px);
       margin: 0;
@@ -11535,7 +11546,7 @@ var Ot = 0, kt = class extends e {
     select:focus-visible {
       outline: none;
       border-color: var(--border-focus, #fcba28);
-      box-shadow: 4px 4px 0 var(--border-focus, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--border-focus, #fcba28);
     }
 
     select:disabled { opacity: 0.3; cursor: not-allowed; }
@@ -11550,7 +11561,7 @@ var Ot = 0, kt = class extends e {
     }
 
     .helper, .error {
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-caption, 11px);
       margin: 0;
     }
@@ -11661,11 +11672,11 @@ var At = class extends e {
     .label {
       display: block;
       margin-bottom: var(--space-xs, 6px);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-caption, 11px);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, 700);
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       color: var(--text-primary, #f9f4da);
     }
 
@@ -11692,9 +11703,9 @@ var At = class extends e {
       border-inline-start: var(--border-width, 1px) solid var(--border-subtle, #383c44);
       background: transparent;
       color: var(--text-secondary, #fff);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-body-sm, 14px);
-      font-weight: 700;
+      font-weight: var(--pastis-label-weight, 700);
       cursor: pointer;
       transition: background 120ms ease, color 120ms ease;
     }
@@ -11830,7 +11841,7 @@ var jt = class extends e {
 
     .lead { flex: none; display: inline-flex; width: 20px; justify-content: center; }
     pastis-icon { color: var(--text-accent, #fcba28); }
-    .marker { font-family: var(--font-family-mono, 'Fira Code', monospace); color: var(--text-secondary, #fff); }
+    .marker { font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace)); color: var(--text-secondary, #fff); }
 
     .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .label { overflow-wrap: anywhere; }
@@ -11842,7 +11853,7 @@ var jt = class extends e {
 
     .count {
       flex: none;
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       color: var(--text-tertiary, #909498);
     }
 
@@ -12235,10 +12246,10 @@ var Lt = class extends e {
       font-family: inherit;
       font-size: var(--font-size-caption, 12px);
       font-weight: var(--font-weight-semibold, 600);
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       line-height: var(--line-height-caption, 1.4);
       text-align: start;
-      text-transform: uppercase;
+      text-transform: var(--pastis-label-case, uppercase);
       cursor: pointer;
     }
     .heading:hover { color: var(--text-primary, #f4eee3); }
@@ -12355,13 +12366,13 @@ var Lt = class extends e {
 
     .lead { flex: none; display: inline-flex; width: var(--space-md, 16px); justify-content: center; }
     :host([current]) .lead { color: var(--text-accent, #fcba28); }
-    .marker { font-family: var(--font-family-mono, monospace); }
+    .marker { font-family: var(--pastis-control-font, var(--font-family-mono, monospace)); }
 
     .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .count {
       flex: none;
-      font-family: var(--font-family-mono, monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, monospace));
       font-size: var(--font-size-caption, 12px);
       color: var(--text-tertiary, #a39b90);
     }
@@ -12575,14 +12586,14 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
       box-sizing: border-box;
       margin: 0;
       border: var(--border-width, 1px) solid var(--action-ghost-border, #383c44);
-      border-radius: var(--radius-2xl, 24px);
+      border-radius: var(--pastis-button-radius, var(--radius-2xl, 24px));
       background: transparent;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--font-family-mono, 'Fira Code', monospace);
+      font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: var(--font-size-body-sm, 14px);
-      font-weight: var(--font-weight-bold, 700);
-      text-transform: uppercase;
-      letter-spacing: var(--letter-spacing-wide, 0.05em);
+      font-weight: var(--pastis-label-weight, var(--font-weight-bold, 700));
+      text-transform: var(--pastis-label-case, uppercase);
+      letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
       white-space: nowrap;
       cursor: pointer;
       transition: background var(--duration-fast, 120ms) var(--ease-standard, ease),
@@ -12625,6 +12636,9 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
       border-radius: var(--radius-md, 6px);
       box-shadow: var(--shadow-md, 5px 5px 0 #231f20);
       z-index: 1000;
+      /* In the top layer, but still a descendant for inheritance: never inherit an ancestor's
+         pointer-events: none (hidden hover actions), or clicks fall through to the page. */
+      pointer-events: auto;
     }
     .menu[hidden] { display: none; }
   `;
@@ -12686,11 +12700,18 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
 	updated(e) {
 		if (!e.has("open")) return;
 		let t = this._popup;
-		if (t) if (this.open) {
-			Q && !t.matches(":popover-open") && t.showPopover(), this._reposition(), this._listen(!0);
-			let e = this._items();
-			this._focusItem(this._focusOnOpen === "last" ? e.length - 1 : 0);
-		} else e.get("open") !== void 0 && (Q && t.matches(":popover-open") && t.hidePopover(), this._listen(!1));
+		if (t) {
+			if (this.open) {
+				Q && !t.matches(":popover-open") && t.showPopover(), this._reposition(), this._listen(!0);
+				let e = this._items();
+				this._focusItem(this._focusOnOpen === "last" ? e.length - 1 : 0);
+			} else e.get("open") !== void 0 && (Q && t.matches(":popover-open") && t.hidePopover(), this._listen(!1));
+			(this.open || e.get("open") !== void 0) && this.dispatchEvent(new CustomEvent("pastis-menu-toggle", {
+				detail: { open: this.open },
+				bubbles: !0,
+				composed: !0
+			}));
+		}
 	}
 	_listen(e) {
 		let t = e ? "addEventListener" : "removeEventListener";

@@ -41,6 +41,8 @@ const UNTITLED = 'Untitled task';
  *   properties still make the title's description, so mark the cells `aria-hidden="true"` when
  *   they repeat it. The actions appear on hover and while focus is inside the row (always on
  *   touch screens without hover), over the meta cells; they stay in the Tab order.
+ *   They also stay shown while a `pastis-menu` among them is open (its popup is in the top
+ *   layer, outside the row's hover and `:focus-within`), so its items stay clickable.
  * - **Selected** (`selected`): a highlighted background with an accent bar, for the row whose
  *   details are open. Styling only: a `listitem` takes no `aria-selected`, so mark the current
  *   item in words where it matters (the detail pane's heading names it).
@@ -101,6 +103,7 @@ export class PastisTaskRow extends LitElement {
     selected: { type: Boolean, reflect: true },
     _hasMeta: { state: true },
     _hasActions: { state: true },
+    _menuOpen: { state: true },
   };
 
   static styles = css`
@@ -376,12 +379,14 @@ export class PastisTaskRow extends LitElement {
       pointer-events: none;
     }
     :host(:hover) .compact .actions,
-    :host(:focus-within) .compact .actions {
+    :host(:focus-within) .compact .actions,
+    .compact.menu-open .actions {
       opacity: 1;
       pointer-events: auto;
     }
     :host(:hover) .compact.with-actions .columns,
-    :host(:focus-within) .compact.with-actions .columns { visibility: hidden; }
+    :host(:focus-within) .compact.with-actions .columns,
+    .compact.with-actions.menu-open .columns { visibility: hidden; }
 
     @media (hover: none) {
       .compact .actions { opacity: 1; pointer-events: auto; }
@@ -409,6 +414,10 @@ export class PastisTaskRow extends LitElement {
     this.selected = false;
     this._hasMeta = false;
     this._hasActions = false;
+    this._menuOpen = false;
+    /** The open menus inside the row (event targets of `pastis-menu-toggle`). */
+    this._openMenus = new Set();
+    this.addEventListener('pastis-menu-toggle', this._onMenuToggle.bind(this));
   }
 
   connectedCallback() {
@@ -524,7 +533,7 @@ export class PastisTaskRow extends LitElement {
     const hasTitle = Boolean(String(this.taskTitle ?? '').trim());
     const name = hasTitle ? this.taskTitle : UNTITLED;
     return html`
-      <div class="row compact ${this._hasActions ? 'with-actions' : ''}" part="row">
+      <div class="row compact ${this._hasActions ? 'with-actions' : ''} ${this._menuOpen ? 'menu-open' : ''}" part="row">
         <button
           class="toggle"
           part="toggle"
@@ -578,6 +587,22 @@ export class PastisTaskRow extends LitElement {
 
   _onActionsSlotChange(e) {
     this._hasActions = e.target.assignedElements().length > 0;
+    this._syncOpenMenus();
+  }
+
+  _onMenuToggle(e) {
+    const menu = e.composedPath()[0];
+    if (e.detail?.open) this._openMenus.add(menu);
+    else this._openMenus.delete(menu);
+    this._syncOpenMenus();
+  }
+
+  /** Forgets menus that closed or left the row without telling it (removed while open). */
+  _syncOpenMenus() {
+    for (const menu of this._openMenus) {
+      if (!menu.isConnected || !menu.open) this._openMenus.delete(menu);
+    }
+    this._menuOpen = this._openMenus.size > 0;
   }
 
   // A checkbox toggles with Space only; a native button would also click on Enter

@@ -127,7 +127,7 @@ export class PastisInput extends LitElement {
       font-weight: var(--pastis-field-weight, 700);
       color: var(--text-secondary, #fff);
       background: var(--bg-primary, #0d0d0d);
-      border: var(--border-width, 1px) solid var(--border-subtle, #383c44);
+      border: var(--border-width, 1px) solid var(--pastis-field-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-md, 6px);
       padding: 10px 12px;
       height: auto;
@@ -144,7 +144,7 @@ export class PastisInput extends LitElement {
 
     input:focus, ::slotted(input:focus) {
       border-color: var(--border-focus, #fcba28);
-      box-shadow: 4px 4px 0 var(--border-focus, #fcba28);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--border-focus, #fcba28);
     }
 
     input::placeholder { color: var(--text-tertiary, #909498); }
@@ -165,7 +165,7 @@ export class PastisInput extends LitElement {
     }
 
     .has-error input:focus, .has-error ::slotted(input:focus) {
-      box-shadow: 4px 4px 0 var(--status-error, #f0505e);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--status-error, #f0505e);
     }
 
     .leading-icon, .trailing-icon {

@@ -54,7 +54,7 @@ export class PastisCard extends LitElement {
 
     :host([clickable]) .card:active {
       transform: translate(2px, 2px);
-      box-shadow: 4px 4px 0 var(--action-secondary, #fc7428);
+      box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-secondary, #fc7428);
     }
 
     button.card {
