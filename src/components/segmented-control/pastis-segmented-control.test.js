@@ -103,4 +103,20 @@ describe('pastis-segmented-control', () => {
     expect((await axe.run(container, AXE)).violations.map(v => v.id)).toEqual([]);
     document.body.style.background = '';
   });
+
+  it('size="sm" is 32 px; full-width shares the width; subtle marks the choice without the accent', async () => {
+    document.body.style.background = '#0d0d0d';
+    const m = await mount('size="sm" full-width variant="subtle" style="width: 400px"');
+    container = m.container;
+    expect(m.segment('Low').getBoundingClientRect().height).toBe(32);
+    const widths = PRIORITY.map(o => m.segment(o.label).getBoundingClientRect().width);
+    expect(Math.abs(widths.reduce((a, b) => a + b, 0) - 398)).toBeLessThan(2);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(2);
+    const chosen = getComputedStyle(m.segment('None'));
+    const other = getComputedStyle(m.segment('Low'));
+    expect(chosen.backgroundColor).not.toBe(other.backgroundColor);
+    expect(chosen.fontWeight).not.toBe(other.fontWeight);
+    expect((await axe.run(container, AXE)).violations.map(v => v.id)).toEqual([]);
+    document.body.style.background = '';
+  });
 });

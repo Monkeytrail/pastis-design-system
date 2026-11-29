@@ -39,3 +39,26 @@ export const Default = {
 };
 export const LabelHidden = { args: { labelHidden: true } };
 export const Disabled = { args: { disabled: true } };
+
+/** A compact, quiet switch that fills its column (e.g. a sidebar's Personal | Work). */
+export const SubtleFullWidth = {
+  render: () => {
+    const wrap = document.createElement('div');
+    wrap.style.width = '240px';
+    const el = document.createElement('pastis-segmented-control');
+    Object.assign(el, {
+      label: 'Space',
+      labelHidden: true,
+      size: 'sm',
+      fullWidth: true,
+      variant: 'subtle',
+      value: 'personal',
+      options: [
+        { value: 'personal', label: 'Personal' },
+        { value: 'work', label: 'Work' },
+      ],
+    });
+    wrap.append(el);
+    return wrap;
+  },
+};

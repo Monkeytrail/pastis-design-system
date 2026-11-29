@@ -54,11 +54,11 @@ export class PastisToast extends LitElement {
       opacity: 0;
     }
 
-    :host([variant="success"]) .toast { color: var(--status-success, #fcba28); }
-    :host([variant="error"]) .toast { color: var(--status-error, #f0505e); }
-    :host([variant="warning"]) .toast { color: var(--status-warning, #fcba28); }
+    :host([variant="success"]) .toast { color: var(--text-success, var(--status-success, #fcba28)); }
+    :host([variant="error"]) .toast { color: var(--text-error, var(--status-error, #f0505e)); }
+    :host([variant="warning"]) .toast { color: var(--text-warning, var(--status-warning, #fcba28)); }
     :host([variant="info"]) .toast,
-    :host(:not([variant])) .toast { color: var(--status-info, #fc7428); }
+    :host(:not([variant])) .toast { color: var(--text-info, var(--status-info, #fc7428)); }
     :host([variant="default"]) .toast {
       color: var(--text-primary, #f9f4da);
     }

@@ -25,20 +25,20 @@ export class PastisAlert extends LitElement {
     }
 
     :host([variant="success"]) .alert {
-      color: var(--status-success, #fcba28);
+      color: var(--text-success, var(--status-success, #fcba28));
     }
 
     :host([variant="warning"]) .alert {
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
     }
 
     :host([variant="error"]) .alert {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     :host([variant="info"]) .alert,
     :host(:not([variant])) .alert {
-      color: var(--status-info, #fc7428);
+      color: var(--text-info, var(--status-info, #fc7428));
     }
 
     .alert-icon {

@@ -1,3 +1,4 @@
+import { trackFocusModality } from '../focus-modality.js';
 import { LitElement, html, css, nothing } from 'lit';
 import '../icon/pastis-icon.js';
 
@@ -134,7 +135,8 @@ export class PastisDateTimeFieldBase extends LitElement {
 
     input:focus { border-color: var(--border-focus, #fcba28); outline: none; }
 
-    input:focus-visible {
+    /* The outer ring only for keyboard focus (focus-modality.js). */
+    :host([focus-keyboard]) input:focus {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
@@ -231,6 +233,7 @@ export class PastisDateTimeFieldBase extends LitElement {
 
   constructor() {
     super();
+    trackFocusModality(this);
     this.value = '';
     this.disabled = false;
     this.required = false;

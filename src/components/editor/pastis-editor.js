@@ -1,3 +1,4 @@
+import { trackFocusModality } from '../focus-modality.js';
 import { LitElement, html, css, nothing } from 'lit';
 
 /**
@@ -18,6 +19,9 @@ import { LitElement, html, css, nothing } from 'lit';
  *
  * @slot - The editable element
  * @slot toolbar - Formatting buttons (e.g. pastis-button with `aria-pressed`)
+ * - **Fill:** `fill` makes the field grow to the height its flex container leaves (a note's
+ *   page), the frame and the editable area with it; without it the area starts at 144 px.
+ *
  * @csspart frame - The bordered frame around the content
  * @csspart toolbar - The toolbar row
  */
@@ -34,6 +38,8 @@ export class PastisEditor extends LitElement {
      * input, hidden from assistive technology until enabled again).
      */
     disabled: { type: Boolean, reflect: true },
+    /** Grows to the height its flex container leaves (see above). */
+    fill: { type: Boolean, reflect: true },
   };
 
   static styles = css`
@@ -66,8 +72,9 @@ export class PastisEditor extends LitElement {
 
     .frame:hover { border-color: var(--text-tertiary, #a39b90); }
 
-    .frame:focus-within {
-      border-color: var(--border-focus, #fcba28);
+    .frame:focus-within { border-color: var(--border-focus, #fcba28); }
+    /* The outer ring only for keyboard focus (focus-modality.js): a click shows the border. */
+    :host([focus-keyboard]) .frame:focus-within {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
@@ -85,6 +92,11 @@ export class PastisEditor extends LitElement {
     }
 
     .toolbar:not(.filled) { display: none; }
+
+    :host([fill]) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .field { flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .frame { flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .content { flex: 1 1 auto; }
 
     .content {
       display: flex;
@@ -106,7 +118,9 @@ export class PastisEditor extends LitElement {
 
   constructor() {
     super();
+    trackFocusModality(this);
     this.disabled = false;
+    this.fill = false;
     this._toolbarFilled = false;
   }
 

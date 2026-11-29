@@ -94,7 +94,7 @@ export class PastisEmptyState extends LitElement {
     /* secondary CTA hover shadow */
     .cta-secondary:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
 
-    :host([variant="error"]) .heading { color: var(--status-error, #f0505e); }
+    :host([variant="error"]) .heading { color: var(--text-error, var(--status-error, #f0505e)); }
     :host([variant="error"]) .empty-state { border-color: var(--status-error, #f0505e); }
 
     .pixel-deco {

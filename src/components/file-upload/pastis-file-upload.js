@@ -138,7 +138,7 @@ export class PastisFileUpload extends LitElement {
       transition: color 120ms ease, border-color 120ms ease;
     }
 
-    .remove-file:hover { color: var(--status-error, #f0505e); border-color: var(--status-error, #f0505e); }
+    .remove-file:hover { color: var(--text-error, var(--status-error, #f0505e)); border-color: var(--status-error, #f0505e); }
 
     .error-text {
       font-size: 11px;
@@ -146,7 +146,7 @@ export class PastisFileUpload extends LitElement {
       font-weight: var(--pastis-label-weight, 700);
       text-transform: var(--pastis-label-case, uppercase);
       letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     .helper-text {

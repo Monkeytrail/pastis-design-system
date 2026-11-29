@@ -1,3 +1,4 @@
+import { trackFocusModality } from '../focus-modality.js';
 import { LitElement, html, css, nothing } from 'lit';
 
 let nextId = 0;
@@ -109,7 +110,7 @@ export class PastisInput extends LitElement {
     }
 
     .required-dot {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       font-size: 16px;
       line-height: 1;
     }
@@ -194,14 +195,15 @@ export class PastisInput extends LitElement {
     .error-text {
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       margin: 0;
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    input:focus-visible, ::slotted(input:focus-visible) {
+    /* The outer ring only for keyboard focus (focus-modality.js): a click shows the border. */
+    :host([focus-keyboard]) input:focus, :host([focus-keyboard]) ::slotted(input:focus) {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
@@ -209,6 +211,7 @@ export class PastisInput extends LitElement {
 
   constructor() {
     super();
+    trackFocusModality(this);
     this.type = 'text';
     this.value = '';
     this.disabled = false;

@@ -94,23 +94,23 @@ export default {
   parameters: { a11y: { test: 'error' }, layout: 'fullscreen' },
 };
 
-/** Calm light, the main design. */
+/** Calm light: the Pastis paper and yellow, the calm personality. */
 export const CalmLight = {
   render: () => calmPanel('light'),
   play: async ({ canvasElement }) => {
     await expectCalm(canvasElement);
     const section = canvasElement.querySelector('section');
-    await expect(getComputedStyle(section).backgroundColor).toBe('rgb(245, 246, 246)');
+    await expect(getComputedStyle(section).backgroundColor).toBe('rgb(244, 241, 234)');
   },
 };
 
-/** Calm dark: neutral grey, the green a lighter tint. */
+/** Calm dark: the Pastis near-black and yellow, the calm personality. */
 export const CalmDark = {
   render: () => calmPanel('dark'),
   play: async ({ canvasElement }) => {
     await expectCalm(canvasElement);
     const section = canvasElement.querySelector('section');
-    await expect(getComputedStyle(section).backgroundColor).toBe('rgb(24, 25, 27)');
+    await expect(getComputedStyle(section).backgroundColor).toBe('rgb(17, 13, 10)');
   },
 };
 
