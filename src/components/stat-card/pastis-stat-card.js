@@ -72,8 +72,8 @@ export class PastisStatCard extends LitElement {
       text-transform: var(--pastis-label-case, uppercase);
     }
 
-    .trend-up   { color: var(--status-success, #fcba28); }
-    .trend-down { color: var(--status-error, #f0505e); }
+    .trend-up   { color: var(--text-success, var(--status-success, #fcba28)); }
+    .trend-down { color: var(--text-error, var(--status-error, #f0505e)); }
     .trend-neutral { color: var(--text-tertiary, #909498); }
 
     .delta-label { color: var(--text-tertiary, #909498); }

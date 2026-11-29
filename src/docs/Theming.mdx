@@ -5,14 +5,15 @@ import * as CalmStories from './theming.stories.js';
 
 # Theming
 
-Pastis has two looks. **Pastis** (the default) is the brand: warm near-black or paper, yellow
-and orange, mono uppercase labels, serif headlines and hard offset shadows. **Calm** is a quiet,
-work-focused look for apps: neutral grey surfaces, thin borders, one green accent, Inter in
-sentence case and soft shadows. Mono stays for code only (`<pastis-code-block>`, `<pastis-kbd>`,
-inline code in `.pastis-prose`).
+Pastis has two looks on one palette (warm near-black or paper, yellow and orange). **Pastis**
+(the default) is the brand: mono uppercase labels, serif headlines and hard offset shadows.
+**Calm** is a quiet, work-focused personality for apps: Inter in sentence case, semibold labels,
+rounder buttons, thin rings instead of offsets, soft shadows and a denser desktop. Mono stays
+for code only (`<pastis-code-block>`, `<pastis-kbd>`, inline code in `.pastis-prose`).
 
 Both come in light and dark. The theme is tokens only: every component reads the same token
-names, and the calm theme gives them other values. Nothing changes without the attribute.
+names, and the calm theme gives the personality ones other values; it sets no colour. Nothing
+changes without the attribute.
 
 <Canvas of={CalmStories.LightAndDark} />
 
@@ -24,26 +25,19 @@ names, and the calm theme gives them other values. Nothing changes without the a
 
 - `data-pastis-theme="calm"` on `<html>` (or on any element, for that part of the page) selects
   the calm look. Remove it for the Pastis look.
-- `data-theme="light"` or `"dark"` picks the variant, exactly as before. Set it on the same
-  element or on an ancestor; the nearest one wins (one on the calm element itself wins over one
-  on its ancestor).
-- **Unset `data-theme`:** each look shows its main variant. Pastis is dark first (as it always
-  was), calm is **light** first. Neither reads `prefers-color-scheme` on its own: to follow the
-  system, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')` before the first
-  paint (and when it changes), which also lets a user override it.
+- `data-theme="light"` or `"dark"` picks the variant, exactly as before.
+- **Unset `data-theme`:** dark, in both looks. Neither reads `prefers-color-scheme` on its own:
+  to follow the system, set `data-theme` from `matchMedia('(prefers-color-scheme: dark)')`
+  before the first paint (and when it changes), which also lets a user override it.
 - `data-surface="inverse"` still flips a band to the other variant, inside either look.
 - In Storybook, the toolbar's **Look** (Pastis, Calm) and **Theme** (Dark, Light) switch every
   story.
 
 ## Tokens
 
-The calm theme (`src/tokens/calm.css`, part of `pastis-tokens.css`) sets every colour token
-(`--bg-*`, `--text-*`, `--border-*`, `--action-*`, `--status-*`, `--shadow-*`) for calm light
-and calm dark: the accent is `#0f7a5a` on light (`--text-accent` a shade darker, `#0c6b4f`) and
-a lighter tint on dark (`#45b88c`, text `#5ccf9f`); dark is neutral grey (`#18191b`), not the
-warm Pastis brown. Every text token is at least 4.5:1 on every background, focus, accent, status
-and checkbox/radio/toggle borders at least 3:1, and text on the action colours at least 4.5:1
-(checked in `tokens.test.js`).
+The calm theme (`src/tokens/calm.css`, part of `pastis-tokens.css`) sets no colour: `--bg-*`,
+`--text-*`, `--border-*`, `--action-*` and `--status-*` are the palette's (`colors.css`), so its
+contrast checks (`tokens.test.js`) hold in both looks. It sets the soft `--shadow-*`.
 
 Components route their personality through these tokens. Pastis leaves them **unset**, so every
 component falls back to the value it always had; a theme sets them:
@@ -58,8 +52,6 @@ component falls back to the value it always had; a theme sets them:
 | `--pastis-label-weight` | bold labels, buttons, titles | 700 | 600 |
 | `--pastis-field-font-size` | text typed in fields | 14px | 16px; 14px on desktop |
 | `--pastis-field-weight` | its weight | 700 | 400 |
-| `--pastis-field-border` | text field border | `--border-subtle` | light grey |
-| `--pastis-control-border` | checkbox, radio, toggle border | `--border-subtle` / `--border-default` | grey, ≥ 3:1 |
 | `--pastis-button-radius` | buttons, menu triggers | `--radius-2xl` (pill) | `--radius-md` |
 | `--pastis-offset-shadow` | the hard focus and hover offsets, before their colour | `4px 4px 0` (per component) | `0 0 0 1px` (a thin ring) |
 

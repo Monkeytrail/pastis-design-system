@@ -100,7 +100,7 @@ export class PastisSelect extends LitElement {
       margin: 0;
     }
     .helper { color: var(--text-tertiary, #909498); }
-    .error { color: var(--status-error, #f0505e); }
+    .error { color: var(--text-error, var(--status-error, #f0505e)); }
   `;
 
   constructor() {

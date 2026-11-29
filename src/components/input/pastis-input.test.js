@@ -34,6 +34,21 @@ describe('pastis-input', () => {
     }
   });
 
+  it('draws the outer focus ring only for keyboard focus; a click shows the focused border', () => {
+    const input = el.shadowRoot.querySelector('input');
+    document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    input.focus();
+    expect(el.hasAttribute('focus-keyboard')).toBe(false);
+    expect(getComputedStyle(input).outlineStyle).toBe('none');
+    input.blur();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    input.focus();
+    expect(el.hasAttribute('focus-keyboard')).toBe(true);
+    expect(getComputedStyle(input).outlineStyle).toBe('solid');
+    input.blur();
+    expect(el.hasAttribute('focus-keyboard')).toBe(false);
+  });
+
   it('renders a native <input> element', () => {
     expect(el.shadowRoot.querySelector('input')).toBeTruthy();
   });

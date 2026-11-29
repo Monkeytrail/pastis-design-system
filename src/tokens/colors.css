@@ -74,6 +74,10 @@
   --status-warning: #fcba28;
   --status-error:   #f0505e;  /* 5.57:1 on #0d0d0d, 4.77:1 on #1e1e1e ✓ */
   --status-info:    #12b5e5;
+  /* Status colours as text (spec 030): the same on the dark background. */
+  --text-success: var(--status-success);
+  --text-warning: var(--status-warning);
+  --text-info:    var(--status-info);
 
   /* Pastis hard offset shadows — 5px, no blur */
   --shadow-sm:  3px 3px 0 #262522;
@@ -112,8 +116,8 @@
   --action-primary-hover:   #f5b01e;
   --action-primary-pressed: #e0a018;
   --action-primary-text:    #0d0d0d;
-  --action-secondary:       #fc7428;
-  --action-secondary-text:  #0d0d0d;
+  --action-secondary:       #9c3f00;  /* orange, dark enough for text on paper: 5.0:1 on overlay ✓ (#fc7428 is 2.0–2.7:1) */
+  --action-secondary-text:  #ffffff;  /* 6.7:1 ✓ */
   --action-destructive:      #ed203d;
   --action-destructive-text: #000000;  /* 4.87:1 on #ed203d ✓ */
   --action-warning:          #fcba28;
@@ -124,6 +128,10 @@
   --status-warning: #fcba28;
   --status-error:   #ed203d;
   --status-info:    #12b5e5;
+  /* Status colours as text: darker on paper (the fills above are 1.5–3.8:1 as text). */
+  --text-success: #066a38;  /* 4.8:1 on overlay ✓ */
+  --text-warning: #8a5200;  /* 4.6:1 on overlay ✓ */
+  --text-info:    #1a62a3;  /* 4.6:1 on overlay ✓ */
 
   --shadow-sm:  3px 3px 0 #e1e2e4;
   --shadow-md:  5px 5px 0 #e1e2e4;

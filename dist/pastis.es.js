@@ -428,12 +428,32 @@ var s = class extends e {
 };
 customElements.define("pastis-button-split", s);
 //#endregion
-//#region src/components/input/pastis-input.js
-var c = 0;
+//#region src/components/focus-modality.js
+var c = !1;
+if (typeof document < "u") {
+	document.addEventListener("keydown", (e) => {
+		!e.metaKey && !e.ctrlKey && !e.altKey && (c = !0);
+	}, !0);
+	for (let e of [
+		"pointerdown",
+		"mousedown",
+		"touchstart"
+	]) document.addEventListener(e, () => {
+		c = !1;
+	}, !0);
+}
 function l(e) {
+	e.addEventListener("focusin", () => e.toggleAttribute("focus-keyboard", c)), e.addEventListener("focusout", (t) => {
+		!e.contains(t.relatedTarget) && !e.shadowRoot?.contains(t.relatedTarget) && e.removeAttribute("focus-keyboard");
+	});
+}
+//#endregion
+//#region src/components/input/pastis-input.js
+var u = 0;
+function d(e) {
 	return Array.from(e.elements).find((e) => e.type === "submit" || e instanceof HTMLInputElement && e.type === "image");
 }
-var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, d = class extends e {
+var ee = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, te = class extends e {
 	static formAssociated = !0;
 	static shadowRootOptions = {
 		...e.shadowRootOptions,
@@ -508,7 +528,7 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
     }
 
     .required-dot {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       font-size: 16px;
       line-height: 1;
     }
@@ -593,20 +613,21 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
     .error-text {
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       margin: 0;
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    input:focus-visible, ::slotted(input:focus-visible) {
+    /* The outer ring only for keyboard focus (focus-modality.js): a click shows the border. */
+    :host([focus-keyboard]) input:focus, :host([focus-keyboard]) ::slotted(input:focus) {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
   `;
 	constructor() {
-		super(), this.type = "text", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.size = "md", this.autofocus = !1, this._slotted = null, this._owned = {}, this._slottedObserver = new MutationObserver(() => this.requestUpdate()), this._formDisabled = !1, this._inputId = `pastis-input-${++c}`, this._internals = this.attachInternals(), this.addEventListener("keydown", (e) => this._onKeydown(e));
+		super(), l(this), this.type = "text", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.size = "md", this.autofocus = !1, this._slotted = null, this._owned = {}, this._slottedObserver = new MutationObserver(() => this.requestUpdate()), this._formDisabled = !1, this._inputId = `pastis-input-${++u}`, this._internals = this.attachInternals(), this.addEventListener("keydown", (e) => this._onKeydown(e));
 	}
 	get form() {
 		return this._internals.form;
@@ -781,9 +802,9 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
 		if (!t || e.composedPath()[0] !== t) return;
 		let n = this._slotted ? this._slotted.form : this.form;
 		if (!n) return;
-		let r = l(n);
+		let r = d(n);
 		if (this._slotted) {
-			if (e.defaultPrevented || r && u(r)) return;
+			if (e.defaultPrevented || r && ee(r)) return;
 			e.preventDefault(), this._submitVia(n, r);
 			return;
 		}
@@ -799,10 +820,10 @@ var u = (e) => e instanceof HTMLButtonElement || e instanceof HTMLInputElement, 
 		t.disabled || t.matches(":disabled") || t.click();
 	}
 };
-customElements.define("pastis-input", d);
+customElements.define("pastis-input", te);
 //#endregion
 //#region src/components/checkbox/pastis-checkbox.js
-var ee = class extends e {
+var f = class extends e {
 	static formAssociated = !0;
 	static shadowRootOptions = {
 		...e.shadowRootOptions,
@@ -1020,56 +1041,56 @@ var ee = class extends e {
 		}));
 	}
 };
-customElements.define("pastis-checkbox", ee);
+customElements.define("pastis-checkbox", f);
 //#endregion
 //#region node_modules/lit-html/lit-html.js
-var f = globalThis, te = (e) => e, p = f.trustedTypes, ne = p ? p.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, re = "$lit$", m = `lit$${Math.random().toFixed(9).slice(2)}$`, ie = "?" + m, ae = `<${ie}>`, h = document, g = () => h.createComment(""), _ = (e) => e === null || typeof e != "object" && typeof e != "function", v = Array.isArray, oe = (e) => v(e) || typeof e?.[Symbol.iterator] == "function", y = "[ 	\n\f\r]", b = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, x = /-->/g, S = />/g, C = RegExp(`>|${y}(?:([^\\s"'>=/]+)(${y}*=${y}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), se = /'/g, ce = /"/g, le = /^(?:script|style|textarea|title)$/i, w = Symbol.for("lit-noChange"), T = Symbol.for("lit-nothing"), ue = /* @__PURE__ */ new WeakMap(), E = h.createTreeWalker(h, 129);
-function de(e, t) {
-	if (!v(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return ne === void 0 ? t : ne.createHTML(t);
+var p = globalThis, ne = (e) => e, m = p.trustedTypes, re = m ? m.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, h = "$lit$", g = `lit$${Math.random().toFixed(9).slice(2)}$`, ie = "?" + g, ae = `<${ie}>`, _ = document, v = () => _.createComment(""), y = (e) => e === null || typeof e != "object" && typeof e != "function", b = Array.isArray, oe = (e) => b(e) || typeof e?.[Symbol.iterator] == "function", x = "[ 	\n\f\r]", S = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, se = /-->/g, ce = />/g, C = RegExp(`>|${x}(?:([^\\s"'>=/]+)(${x}*=${x}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), le = /'/g, ue = /"/g, de = /^(?:script|style|textarea|title)$/i, w = Symbol.for("lit-noChange"), T = Symbol.for("lit-nothing"), fe = /* @__PURE__ */ new WeakMap(), E = _.createTreeWalker(_, 129);
+function pe(e, t) {
+	if (!b(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return re === void 0 ? t : re.createHTML(t);
 }
-var fe = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = b;
+var me = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = S;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === b ? c[1] === "!--" ? o = x : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = C) : (le.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = C) : o = S : o === C ? c[0] === ">" ? (o = i ?? b, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? C : c[3] === "\"" ? ce : se) : o === ce || o === se ? o = C : o === x || o === S ? o = b : (o = C, i = void 0);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === S ? c[1] === "!--" ? o = se : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = C) : (de.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = C) : o = ce : o === C ? c[0] === ">" ? (o = i ?? S, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? C : c[3] === "\"" ? ue : le) : o === ue || o === le ? o = C : o === se || o === ce ? o = S : (o = C, i = void 0);
 		let d = o === C && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === b ? n + ae : l >= 0 ? (r.push(s), n.slice(0, l) + re + n.slice(l) + m + d) : n + m + (l === -2 ? t : d);
+		a += o === S ? n + ae : l >= 0 ? (r.push(s), n.slice(0, l) + h + n.slice(l) + g + d) : n + g + (l === -2 ? t : d);
 	}
-	return [de(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+	return [pe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
 }, D = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = fe(t, n);
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = me(t, n);
 		if (this.el = e.createElement(l, r), E.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
 		for (; (i = E.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(re)) {
-					let t = u[o++], n = i.getAttribute(e).split(m), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(h)) {
+					let t = u[o++], n = i.getAttribute(e).split(g), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? he : r[1] === "?" ? ge : r[1] === "@" ? _e : k
+						ctor: r[1] === "." ? ge : r[1] === "?" ? _e : r[1] === "@" ? ve : A
 					}), i.removeAttribute(e);
-				} else e.startsWith(m) && (c.push({
+				} else e.startsWith(g) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (le.test(i.tagName)) {
-					let e = i.textContent.split(m), t = e.length - 1;
+				if (de.test(i.tagName)) {
+					let e = i.textContent.split(g), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = p ? p.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], g()), E.nextNode(), c.push({
+						i.textContent = m ? m.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], v()), E.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], g());
+						i.append(e[t], v());
 					}
 				}
 			} else if (i.nodeType === 8) if (i.data === ie) c.push({
@@ -1078,25 +1099,25 @@ var fe = (e, t) => {
 			});
 			else {
 				let e = -1;
-				for (; (e = i.data.indexOf(m, e + 1)) !== -1;) c.push({
+				for (; (e = i.data.indexOf(g, e + 1)) !== -1;) c.push({
 					type: 7,
 					index: a
-				}), e += m.length - 1;
+				}), e += g.length - 1;
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = h.createElement("template");
+		let n = _.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
 function O(e, t, n = e, r) {
 	if (t === w) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = _(t) ? void 0 : t._$litDirective$;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = y(t) ? void 0 : t._$litDirective$;
 	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = O(e, i._$AS(e, t.values), i, r)), t;
 }
-var pe = class {
+var he = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -1107,23 +1128,23 @@ var pe = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? h).importNode(t, !0);
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? _).importNode(t, !0);
 		E.currentNode = r;
 		let i = E.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new me(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ve(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new k(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ye(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
 			a !== s?.index && (i = E.nextNode(), a++);
 		}
-		return E.currentNode = h, r;
+		return E.currentNode = _, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, me = class e {
+}, k = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
@@ -1141,7 +1162,7 @@ var pe = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = O(this, e, t), _(e) ? e === T || e == null || e === "" ? (this._$AH !== T && this._$AR(), this._$AH = T) : e !== this._$AH && e !== w && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? oe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = O(this, e, t), y(e) ? e === T || e == null || e === "" ? (this._$AH !== T && this._$AR(), this._$AH = T) : e !== this._$AH && e !== w && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? oe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -1150,36 +1171,36 @@ var pe = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== T && _(this._$AH) ? this._$AA.nextSibling.data = e : this.T(h.createTextNode(e)), this._$AH = e;
+		this._$AH !== T && y(this._$AH) ? this._$AA.nextSibling.data = e : this.T(_.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = D.createElement(de(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = D.createElement(pe(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new pe(r, this), n = e.u(this.options);
+			let e = new he(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = ue.get(e.strings);
-		return t === void 0 && ue.set(e.strings, t = new D(e)), t;
+		let t = fe.get(e.strings);
+		return t === void 0 && fe.set(e.strings, t = new D(e)), t;
 	}
 	k(t) {
-		v(this._$AH) || (this._$AH = [], this._$AR());
+		b(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(g()), this.O(g()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(v()), this.O(v()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = te(e).nextSibling;
-			te(e).remove(), e = t;
+			let t = ne(e).nextSibling;
+			ne(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, k = class {
+}, A = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -1191,31 +1212,31 @@ var pe = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = O(this, e, t, 0), a = !_(e) || e !== this._$AH && e !== w, a && (this._$AH = e);
+		if (i === void 0) e = O(this, e, t, 0), a = !y(e) || e !== this._$AH && e !== w, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = O(this, r[n + o], t, o), s === w && (s = this._$AH[o]), a ||= !_(s) || s !== this._$AH[o], s === T ? e = T : e !== T && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = O(this, r[n + o], t, o), s === w && (s = this._$AH[o]), a ||= !y(s) || s !== this._$AH[o], s === T ? e = T : e !== T && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
 		e === T ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, he = class extends k {
+}, ge = class extends A {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === T ? void 0 : e;
 	}
-}, ge = class extends k {
+}, _e = class extends A {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== T);
 	}
-}, _e = class extends k {
+}, ve = class extends A {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
@@ -1227,7 +1248,7 @@ var pe = class {
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, ve = class {
+}, ye = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -1237,11 +1258,11 @@ var pe = class {
 	_$AI(e) {
 		O(this, e);
 	}
-}, ye = f.litHtmlPolyfillSupport;
-ye?.(D, me), (f.litHtmlVersions ??= []).push("3.3.2");
+}, be = p.litHtmlPolyfillSupport;
+be?.(D, k), (p.litHtmlVersions ??= []).push("3.3.2");
 //#endregion
 //#region node_modules/lit-html/directives/if-defined.js
-var A = (e) => e ?? T, j = class extends e {
+var j = (e) => e ?? T, M = class extends e {
 	static properties = {
 		checked: {
 			type: Boolean,
@@ -1283,46 +1304,50 @@ var A = (e) => e ?? T, j = class extends e {
 
     input { position: absolute; opacity: 0; width: 0; height: 0; }
 
+    /* Track size, thumb size and the gap between thumb and track edge, per size. */
+    :host { --_track-w: 56px; --_track-h: 28px; --_thumb: 16px; }
+    :host([size="sm"]) { --_track-w: 40px; --_track-h: 22px; --_thumb: 10px; }
+    :host([size="lg"]) { --_track-w: 64px; --_track-h: 32px; --_thumb: 20px; }
+
     .track {
+      --_pad: 2px;
+      /* Inner (padding-box) height minus the thumb, split evenly, so the thumb sits centred
+         and keeps the same distance to the track edge on every side. */
+      --_gap: calc((var(--_track-h) + 2 * var(--_pad) - var(--_thumb)) / 2);
       display: inline-flex;
       align-items: center;
       position: relative;
-      width: 56px;
-      height: 28px;
+      width: var(--_track-w);
+      height: var(--_track-h);
       background: var(--bg-elevated, #383c44);
       border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-full, 9999px);
       transition: border-color 120ms ease;
       flex-shrink: 0;
-      padding: 2px;
+      padding: var(--_pad);
     }
-
-    :host([size="sm"]) .track { width: 40px; height: 22px; }
-    :host([size="lg"]) .track { width: 64px; height: 32px; }
 
     :host([checked]) .track { border-color: var(--action-primary, #fcba28); }
 
     .thumb {
       position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
+      top: 50%;
+      left: var(--_gap);
+      width: var(--_thumb);
+      height: var(--_thumb);
       background: var(--text-tertiary, #909498);
       border-radius: 50%;
+      transform: translateY(-50%);
       transition: transform 120ms ease, background 120ms ease;
     }
 
-    :host([size="sm"]) .thumb { width: 10px; height: 10px; }
-    :host([size="lg"]) .thumb { width: 20px; height: 20px; }
-
     :host([checked]) .thumb {
-      transform: translateX(28px);
+      transform: translate(
+        calc(var(--_track-w) + 2 * var(--_pad) - var(--_thumb) - 2 * var(--_gap)),
+        -50%
+      );
       background: var(--action-primary, #fcba28);
     }
-
-    :host([size="sm"][checked]) .thumb { transform: translateX(18px); }
-    :host([size="lg"][checked]) .thumb { transform: translateX(36px); }
 
     input:focus-visible ~ .track {
       outline: 2px solid var(--border-focus, #fcba28);
@@ -1346,7 +1371,7 @@ var A = (e) => e ?? T, j = class extends e {
           name="${this.name || ""}"
           role="switch"
           aria-checked="${this.checked}"
-          aria-label="${A(t)}"
+          aria-label="${j(t)}"
           @change="${this._handleChange}"
         />
         <span class="track" aria-hidden="true">
@@ -1367,10 +1392,10 @@ var A = (e) => e ?? T, j = class extends e {
 		})) ? this.checked = t : e.target.checked = this.checked;
 	}
 };
-customElements.define("pastis-toggle", j);
+customElements.define("pastis-toggle", M);
 //#endregion
 //#region src/components/badge/pastis-badge.js
-var M = class extends e {
+var N = class extends e {
 	static properties = {
 		variant: {
 			type: String,
@@ -1428,22 +1453,22 @@ var M = class extends e {
     }
 
     :host([variant="success"]) .badge {
-      color: var(--status-success, #0ba95b);
+      color: var(--text-success, var(--status-success, #0ba95b));
       background: transparent;
     }
 
     :host([variant="warning"]) .badge {
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
       background: transparent;
     }
 
     :host([variant="error"]) .badge {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       background: transparent;
     }
 
     :host([variant="info"]) .badge {
-      color: var(--status-info, #12b5e5);
+      color: var(--text-info, var(--status-info, #12b5e5));
       background: transparent;
     }
 
@@ -1492,10 +1517,10 @@ var M = class extends e {
     `;
 	}
 };
-customElements.define("pastis-badge", M);
+customElements.define("pastis-badge", N);
 //#endregion
 //#region src/components/avatar/pastis-avatar.js
-var N = class extends e {
+var P = class extends e {
 	static properties = {
 		src: { type: String },
 		alt: { type: String },
@@ -1623,10 +1648,10 @@ var N = class extends e {
     `;
 	}
 };
-customElements.define("pastis-avatar", N);
+customElements.define("pastis-avatar", P);
 //#endregion
 //#region src/components/card/pastis-card.js
-var P = class extends e {
+var F = class extends e {
 	static properties = {
 		variant: {
 			type: String,
@@ -1915,10 +1940,10 @@ var P = class extends e {
 		}));
 	}
 };
-customElements.define("pastis-card", P);
+customElements.define("pastis-card", F);
 //#endregion
 //#region src/components/alert/pastis-alert.js
-var F = class extends e {
+var I = class extends e {
 	static properties = {
 		variant: {
 			type: String,
@@ -1951,20 +1976,20 @@ var F = class extends e {
     }
 
     :host([variant="success"]) .alert {
-      color: var(--status-success, #fcba28);
+      color: var(--text-success, var(--status-success, #fcba28));
     }
 
     :host([variant="warning"]) .alert {
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
     }
 
     :host([variant="error"]) .alert {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     :host([variant="info"]) .alert,
     :host(:not([variant])) .alert {
-      color: var(--status-info, #fc7428);
+      color: var(--text-info, var(--status-info, #fc7428));
     }
 
     .alert-icon {
@@ -2041,22 +2066,22 @@ var F = class extends e {
 		}));
 	}
 };
-customElements.define("pastis-alert", F);
+customElements.define("pastis-alert", I);
 //#endregion
 //#region src/components/modal/pastis-modal.js
-function I() {
+function L() {
 	let e = document.activeElement;
 	for (; e?.shadowRoot?.activeElement;) e = e.shadowRoot.activeElement;
 	return e;
 }
-function be(e) {
-	for (let t = I(); t; t = t.getRootNode().host) if (t === e || e.contains(t)) return !0;
+function xe(e) {
+	for (let t = L(); t; t = t.getRootNode().host) if (t === e || e.contains(t)) return !0;
 	return !1;
 }
-function xe(e) {
+function Se(e) {
 	return e.tabIndex < 0 || e.localName === "slot" || e.localName === "a" && !e.hasAttribute("href") && !e.hasAttribute("tabindex") || e.disabled || e.matches(":disabled") || e.inert || e.closest("[inert]") ? !1 : typeof e.checkVisibility == "function" ? e.checkVisibility({ visibilityProperty: !0 }) : e.getClientRects().length > 0;
 }
-function Se(e) {
+function Ce(e) {
 	let t = (e) => e instanceof HTMLInputElement && e.type === "radio" && e.name ? e.name : null, n = /* @__PURE__ */ new Map();
 	for (let r of e) {
 		let e = t(r);
@@ -2070,13 +2095,13 @@ function Se(e) {
 	for (let e of n.values()) for (let t of e.values()) r.add(t.find((e) => e.checked) ?? t[0]);
 	return e.filter((e) => !t(e) || r.has(e));
 }
-function* L(e) {
-	for (let t of e) if (t instanceof HTMLElement) if (xe(t) && (yield t), t.localName === "slot") {
+function* R(e) {
+	for (let t of e) if (t instanceof HTMLElement) if (Se(t) && (yield t), t.localName === "slot") {
 		let e = t.assignedElements({ flatten: !0 });
-		yield* L(e.length ? e : t.children);
-	} else t.shadowRoot ? yield* L(t.shadowRoot.children) : yield* L(t.children);
+		yield* R(e.length ? e : t.children);
+	} else t.shadowRoot ? yield* R(t.shadowRoot.children) : yield* R(t.children);
 }
-var R = class extends e {
+var z = class extends e {
 	static properties = {
 		open: {
 			type: Boolean,
@@ -2233,22 +2258,22 @@ var R = class extends e {
 	}
 	_getFocusableElements() {
 		let e = this.shadowRoot?.querySelector(".dialog");
-		return e ? Se([...L(e.children)]) : [];
+		return e ? Ce([...R(e.children)]) : [];
 	}
 	willUpdate(e) {
 		e.has("open") && !this.open && this._dialog?.close();
 	}
 	updated(e) {
 		if (e.has("open")) if (this._openGeneration++, this.open) {
-			this._previousFocus = I(), document.body.style.overflow = "hidden";
+			this._previousFocus = L(), document.body.style.overflow = "hidden";
 			let e = this._dialog;
-			e && !e.open && e.isConnected && e.showModal(), this._dialogFocus = I(), this._focusInitialWhenReady();
-		} else e.get("open") && (document.body.style.overflow = "", this._previousFocus?.isConnected && I() !== this._previousFocus && this._previousFocus.focus(), this._previousFocus = null, this._dialogFocus = null);
+			e && !e.open && e.isConnected && e.showModal(), this._dialogFocus = L(), this._focusInitialWhenReady();
+		} else e.get("open") && (document.body.style.overflow = "", this._previousFocus?.isConnected && L() !== this._previousFocus && this._previousFocus.focus(), this._previousFocus = null, this._dialogFocus = null);
 	}
 	async _focusInitialWhenReady() {
 		let e = this._openGeneration, t = [...this.querySelectorAll("*")].map((e) => e.updateComplete).filter((e) => e && typeof e.then == "function");
 		if (t.length && await Promise.all(t), e !== this._openGeneration || !this.open || !this.isConnected) return;
-		let n = I();
+		let n = L();
 		n && (this.contains(n) || this.shadowRoot.contains(n) || this.contains(n.getRootNode().host)) && n !== this._dialogFocus && n !== this._dialog || this._focusInitial();
 	}
 	_focusInitial() {
@@ -2258,7 +2283,7 @@ var R = class extends e {
 			this.shadowRoot.querySelector(".close-btn"),
 			this.shadowRoot.querySelector(".modal-body")
 		];
-		for (let e of t) if (e && (e.focus(), be(e))) return;
+		for (let e of t) if (e && (e.focus(), xe(e))) return;
 	}
 	render() {
 		if (!this.open) return n``;
@@ -2310,7 +2335,7 @@ var R = class extends e {
 			e.preventDefault();
 			return;
 		}
-		let n = t[0], r = t[t.length - 1], i = I(), a = t.includes(i);
+		let n = t[0], r = t[t.length - 1], i = L(), a = t.includes(i);
 		e.shiftKey && (i === n || !a) ? (e.preventDefault(), r.focus()) : !e.shiftKey && (i === r || !a) && (e.preventDefault(), n.focus());
 	}
 	open_() {
@@ -2326,10 +2351,10 @@ var R = class extends e {
 		}));
 	}
 };
-customElements.define("pastis-modal", R);
+customElements.define("pastis-modal", z);
 //#endregion
 //#region src/components/toast/pastis-toast.js
-var z = class extends e {
+var B = class extends e {
 	static properties = {
 		message: { type: String },
 		variant: {
@@ -2394,11 +2419,11 @@ var z = class extends e {
       opacity: 0;
     }
 
-    :host([variant="success"]) .toast { color: var(--status-success, #fcba28); }
-    :host([variant="error"]) .toast { color: var(--status-error, #f0505e); }
-    :host([variant="warning"]) .toast { color: var(--status-warning, #fcba28); }
+    :host([variant="success"]) .toast { color: var(--text-success, var(--status-success, #fcba28)); }
+    :host([variant="error"]) .toast { color: var(--text-error, var(--status-error, #f0505e)); }
+    :host([variant="warning"]) .toast { color: var(--text-warning, var(--status-warning, #fcba28)); }
     :host([variant="info"]) .toast,
-    :host(:not([variant])) .toast { color: var(--status-info, #fc7428); }
+    :host(:not([variant])) .toast { color: var(--text-info, var(--status-info, #fc7428)); }
     :host([variant="default"]) .toast {
       color: var(--text-primary, #f9f4da);
     }
@@ -2502,10 +2527,10 @@ var z = class extends e {
     ` : n``;
 	}
 };
-customElements.define("pastis-toast", z);
+customElements.define("pastis-toast", B);
 //#endregion
 //#region src/components/spinner/pastis-spinner.js
-var Ce = class extends e {
+var we = class extends e {
 	static properties = {
 		size: {
 			type: String,
@@ -2616,10 +2641,10 @@ var Ce = class extends e {
     `;
 	}
 };
-customElements.define("pastis-spinner", Ce);
+customElements.define("pastis-spinner", we);
 //#endregion
 //#region src/components/skeleton/pastis-skeleton.js
-var we = class extends e {
+var Te = class extends e {
 	static properties = {
 		variant: {
 			type: String,
@@ -2705,10 +2730,10 @@ var we = class extends e {
 		return n`<div class="skeleton" style="${e || "width:100%;height:16px"}" part="skeleton"></div>`;
 	}
 };
-customElements.define("pastis-skeleton", we);
+customElements.define("pastis-skeleton", Te);
 //#endregion
 //#region src/components/tooltip/pastis-tooltip.js
-var Te = class extends e {
+var Ee = class extends e {
 	static properties = {
 		content: { type: String },
 		position: {
@@ -2831,10 +2856,10 @@ var Te = class extends e {
 		}, 100);
 	}
 };
-customElements.define("pastis-tooltip", Te);
+customElements.define("pastis-tooltip", Ee);
 //#endregion
 //#region src/components/dropdown/pastis-dropdown.js
-var Ee = class extends e {
+var De = class extends e {
 	static properties = {
 		label: { type: String },
 		placeholder: { type: String },
@@ -3014,7 +3039,7 @@ var Ee = class extends e {
     .error-text {
       font-size: 11px;
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       text-transform: var(--pastis-label-case, uppercase);
       letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
@@ -3135,10 +3160,10 @@ var Ee = class extends e {
     `;
 	}
 };
-customElements.define("pastis-dropdown", Ee);
+customElements.define("pastis-dropdown", De);
 //#endregion
 //#region src/components/tabs/pastis-tabs.js
-var De = class extends e {
+var Oe = class extends e {
 	static properties = {
 		tabs: { type: Array },
 		active: {
@@ -3349,10 +3374,10 @@ var De = class extends e {
     `;
 	}
 };
-customElements.define("pastis-tabs", De);
+customElements.define("pastis-tabs", Oe);
 //#endregion
 //#region src/components/accordion/pastis-accordion.js
-var Oe = class extends e {
+var ke = class extends e {
 	static properties = {
 		items: { type: Array },
 		multiple: {
@@ -3532,10 +3557,10 @@ var Oe = class extends e {
     `;
 	}
 };
-customElements.define("pastis-accordion", Oe);
+customElements.define("pastis-accordion", ke);
 //#endregion
 //#region src/components/breadcrumb/pastis-breadcrumb.js
-var ke = class extends e {
+var Ae = class extends e {
 	static properties = {
 		items: { type: Array },
 		separator: { type: String },
@@ -3662,10 +3687,10 @@ var ke = class extends e {
     `;
 	}
 };
-customElements.define("pastis-breadcrumb", ke);
+customElements.define("pastis-breadcrumb", Ae);
 //#endregion
 //#region src/components/pagination/pastis-pagination.js
-var Ae = class extends e {
+var je = class extends e {
 	static properties = {
 		total: { type: Number },
 		page: {
@@ -3861,10 +3886,10 @@ var Ae = class extends e {
     `;
 	}
 };
-customElements.define("pastis-pagination", Ae);
+customElements.define("pastis-pagination", je);
 //#endregion
 //#region src/components/progress/pastis-progress.js
-var je = class extends e {
+var Me = class extends e {
 	static properties = {
 		value: {
 			type: Number,
@@ -4082,10 +4107,10 @@ var je = class extends e {
     `;
 	}
 };
-customElements.define("pastis-progress", je);
+customElements.define("pastis-progress", Me);
 //#endregion
 //#region src/components/tag/pastis-tag.js
-var Me = class extends e {
+var Ne = class extends e {
 	static properties = {
 		variant: {
 			type: String,
@@ -4143,22 +4168,22 @@ var Me = class extends e {
 
     :host([variant="success"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-success, #fcba28);
+      color: var(--text-success, var(--status-success, #fcba28));
     }
 
     :host([variant="warning"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
     }
 
     :host([variant="error"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     :host([variant="info"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-info, #fc7428);
+      color: var(--text-info, var(--status-info, #fc7428));
     }
 
     :host([variant="solid"]) .tag {
@@ -4228,10 +4253,10 @@ var Me = class extends e {
 		}));
 	}
 };
-customElements.define("pastis-tag", Me);
+customElements.define("pastis-tag", Ne);
 //#endregion
 //#region src/components/divider/pastis-divider.js
-var Ne = class extends e {
+var Pe = class extends e {
 	static properties = {
 		orientation: {
 			type: String,
@@ -4358,10 +4383,10 @@ var Ne = class extends e {
     `;
 	}
 };
-customElements.define("pastis-divider", Ne);
+customElements.define("pastis-divider", Pe);
 //#endregion
 //#region src/components/hero/pastis-hero.js
-var Pe = class extends e {
+var Fe = class extends e {
 	static properties = {
 		heading: { type: String },
 		subheading: { type: String },
@@ -4588,10 +4613,10 @@ var Pe = class extends e {
     `;
 	}
 };
-customElements.define("pastis-hero", Pe);
+customElements.define("pastis-hero", Fe);
 //#endregion
 //#region src/components/search/pastis-search.js
-var Fe = class extends e {
+var Ie = class extends e {
 	static properties = {
 		placeholder: { type: String },
 		value: {
@@ -4849,7 +4874,7 @@ var Fe = class extends e {
             aria-expanded="${this.open}"
             aria-autocomplete="list"
             aria-controls="${this._listboxId}"
-            aria-activedescendant="${A(this._focusedIndex >= 0 ? this._optionId(this._focusedIndex) : void 0)}"
+            aria-activedescendant="${j(this._focusedIndex >= 0 ? this._optionId(this._focusedIndex) : void 0)}"
             @input="${this._handleInput}"
             @focus="${() => {
 			this.value.length >= this.minChars && (this.open = !0);
@@ -4886,10 +4911,10 @@ var Fe = class extends e {
     `;
 	}
 };
-customElements.define("pastis-search", Fe);
+customElements.define("pastis-search", Ie);
 //#endregion
 //#region src/components/drawer/pastis-drawer.js
-var Ie = class extends e {
+var Le = class extends e {
 	static properties = {
 		open: {
 			type: Boolean,
@@ -5124,10 +5149,10 @@ var Ie = class extends e {
     ` : n``;
 	}
 };
-customElements.define("pastis-drawer", Ie);
+customElements.define("pastis-drawer", Le);
 //#endregion
 //#region src/components/file-upload/pastis-file-upload.js
-var Le = class extends e {
+var Re = class extends e {
 	static properties = {
 		accept: { type: String },
 		multiple: {
@@ -5288,7 +5313,7 @@ var Le = class extends e {
       transition: color 120ms ease, border-color 120ms ease;
     }
 
-    .remove-file:hover { color: var(--status-error, #f0505e); border-color: var(--status-error, #f0505e); }
+    .remove-file:hover { color: var(--text-error, var(--status-error, #f0505e)); border-color: var(--status-error, #f0505e); }
 
     .error-text {
       font-size: 11px;
@@ -5296,7 +5321,7 @@ var Le = class extends e {
       font-weight: var(--pastis-label-weight, 700);
       text-transform: var(--pastis-label-case, uppercase);
       letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     .helper-text {
@@ -5434,10 +5459,10 @@ var Le = class extends e {
     `;
 	}
 };
-customElements.define("pastis-file-upload", Le);
+customElements.define("pastis-file-upload", Re);
 //#endregion
 //#region src/components/cookie-banner/pastis-cookie-banner.js
-var Re = class extends e {
+var ze = class extends e {
 	static properties = {
 		visible: {
 			type: Boolean,
@@ -5759,10 +5784,10 @@ var Re = class extends e {
     `;
 	}
 };
-customElements.define("pastis-cookie-banner", Re);
+customElements.define("pastis-cookie-banner", ze);
 //#endregion
 //#region src/components/radio/pastis-radio.js
-var ze = class extends e {
+var Be = class extends e {
 	static properties = {
 		label: { type: String },
 		value: { type: String },
@@ -5874,10 +5899,10 @@ var ze = class extends e {
 		(e.key === " " || e.key === "Enter") && (e.preventDefault(), this.disabled || (this.checked = !0, this._handleChange({ target: { checked: !0 } })));
 	}
 };
-customElements.define("pastis-radio", ze);
+customElements.define("pastis-radio", Be);
 //#endregion
 //#region src/components/stat-card/pastis-stat-card.js
-var Be = class extends e {
+var Ve = class extends e {
 	static properties = {
 		label: { type: String },
 		value: { type: String },
@@ -5951,8 +5976,8 @@ var Be = class extends e {
       text-transform: var(--pastis-label-case, uppercase);
     }
 
-    .trend-up   { color: var(--status-success, #fcba28); }
-    .trend-down { color: var(--status-error, #f0505e); }
+    .trend-up   { color: var(--text-success, var(--status-success, #fcba28)); }
+    .trend-down { color: var(--text-error, var(--status-error, #f0505e)); }
     .trend-neutral { color: var(--text-tertiary, #909498); }
 
     .delta-label { color: var(--text-tertiary, #909498); }
@@ -5983,10 +6008,10 @@ var Be = class extends e {
     `;
 	}
 };
-customElements.define("pastis-stat-card", Be);
+customElements.define("pastis-stat-card", Ve);
 //#endregion
 //#region src/components/table-row/pastis-table-row.js
-var Ve = class extends e {
+var He = class extends e {
 	static properties = {
 		columns: { type: Array },
 		rows: { type: Array },
@@ -6197,10 +6222,10 @@ var Ve = class extends e {
     `;
 	}
 };
-customElements.define("pastis-table", Ve);
+customElements.define("pastis-table", He);
 //#endregion
 //#region src/components/code-block/pastis-code-block.js
-var He = class extends e {
+var Ue = class extends e {
 	static properties = {
 		code: { type: String },
 		language: { type: String },
@@ -6360,10 +6385,10 @@ var He = class extends e {
     `;
 	}
 };
-customElements.define("pastis-code-block", He);
+customElements.define("pastis-code-block", Ue);
 //#endregion
 //#region src/components/empty-state/pastis-empty-state.js
-var Ue = class extends e {
+var We = class extends e {
 	static properties = {
 		icon: { type: String },
 		heading: { type: String },
@@ -6459,7 +6484,7 @@ var Ue = class extends e {
     /* secondary CTA hover shadow */
     .cta-secondary:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
 
-    :host([variant="error"]) .heading { color: var(--status-error, #f0505e); }
+    :host([variant="error"]) .heading { color: var(--text-error, var(--status-error, #f0505e)); }
     :host([variant="error"]) .empty-state { border-color: var(--status-error, #f0505e); }
 
     .pixel-deco {
@@ -6505,10 +6530,10 @@ var Ue = class extends e {
     `;
 	}
 };
-customElements.define("pastis-empty-state", Ue);
+customElements.define("pastis-empty-state", We);
 //#endregion
 //#region src/components/filter-chip/pastis-filter-chip.js
-var We = class extends e {
+var Ge = class extends e {
 	static properties = {
 		label: { type: String },
 		value: { type: String },
@@ -6675,8 +6700,8 @@ var We = class extends e {
     `;
 	}
 };
-customElements.define("pastis-filter-chip", We);
-var Ge = class extends e {
+customElements.define("pastis-filter-chip", Ge);
+var Ke = class extends e {
 	static properties = {
 		filters: { type: Array },
 		active: { type: Array },
@@ -6763,10 +6788,10 @@ var Ge = class extends e {
     `;
 	}
 };
-customElements.define("pastis-filter-bar", Ge);
+customElements.define("pastis-filter-bar", Ke);
 //#endregion
 //#region src/components/theme-toggle/pastis-theme-toggle.js
-var Ke = class extends e {
+var qe = class extends e {
 	static properties = {
 		theme: {
 			type: String,
@@ -6873,10 +6898,10 @@ var Ke = class extends e {
     `;
 	}
 };
-customElements.define("pastis-theme-toggle", Ke);
+customElements.define("pastis-theme-toggle", qe);
 //#endregion
 //#region src/components/carousel/pastis-carousel.js
-var qe = class extends e {
+var Je = class extends e {
 	static properties = {
 		slides: { type: Array },
 		active: {
@@ -7192,10 +7217,10 @@ var qe = class extends e {
     `;
 	}
 };
-customElements.define("pastis-carousel", qe);
+customElements.define("pastis-carousel", Je);
 //#endregion
 //#region src/components/timeline/pastis-timeline.js
-var Je = class extends e {
+var Ye = class extends e {
 	static properties = {
 		items: { type: Array },
 		variant: {
@@ -7290,10 +7315,10 @@ var Je = class extends e {
     `;
 	}
 };
-customElements.define("pastis-timeline", Je);
+customElements.define("pastis-timeline", Ye);
 //#endregion
 //#region src/components/testimonial/pastis-testimonial.js
-var Ye = class extends e {
+var Xe = class extends e {
 	static properties = {
 		quote: { type: String },
 		name: { type: String },
@@ -7469,10 +7494,10 @@ var Ye = class extends e {
     `;
 	}
 };
-customElements.define("pastis-testimonial", Ye);
+customElements.define("pastis-testimonial", Xe);
 //#endregion
 //#region src/components/section/pastis-section.js
-var Xe = class extends e {
+var Ze = class extends e {
 	static properties = {
 		label: { type: String },
 		heading: { type: String },
@@ -7603,10 +7628,10 @@ var Xe = class extends e {
     `;
 	}
 };
-customElements.define("pastis-section", Xe);
+customElements.define("pastis-section", Ze);
 //#endregion
 //#region src/components/footer/pastis-footer.js
-var Ze = class extends e {
+var Qe = class extends e {
 	static properties = {
 		brand: { type: String },
 		tagline: { type: String },
@@ -7834,10 +7859,10 @@ var Ze = class extends e {
     `;
 	}
 };
-customElements.define("pastis-footer", Ze);
+customElements.define("pastis-footer", Qe);
 //#endregion
 //#region src/components/nav/pastis-nav.js
-var Qe = class extends e {
+var $e = class extends e {
 	static properties = {
 		brand: { type: String },
 		items: { type: Array },
@@ -8309,10 +8334,10 @@ var Qe = class extends e {
     `;
 	}
 };
-customElements.define("pastis-nav", Qe);
+customElements.define("pastis-nav", $e);
 //#endregion
 //#region src/components/project-card/pastis-project-card.js
-var $e = class extends e {
+var et = class extends e {
 	static properties = {
 		href: { type: String },
 		heading: { type: String },
@@ -8570,10 +8595,10 @@ var $e = class extends e {
     `;
 	}
 };
-customElements.define("pastis-project-card", $e);
+customElements.define("pastis-project-card", et);
 //#endregion
 //#region src/components/statement/pastis-statement.js
-var et = class extends e {
+var tt = class extends e {
 	static properties = {
 		eyebrow: { type: String },
 		size: {
@@ -8673,10 +8698,10 @@ var et = class extends e {
     `;
 	}
 };
-customElements.define("pastis-statement", et);
+customElements.define("pastis-statement", tt);
 //#endregion
 //#region src/components/token-swatch/pastis-token-swatch.js
-var tt = class extends e {
+var nt = class extends e {
 	static properties = {
 		token: { type: String },
 		label: { type: String },
@@ -8750,10 +8775,10 @@ var tt = class extends e {
     `;
 	}
 };
-customElements.define("pastis-token-swatch", tt);
+customElements.define("pastis-token-swatch", nt);
 //#endregion
 //#region src/components/spec-table/pastis-spec-table.js
-var nt = class extends e {
+var rt = class extends e {
 	static properties = {
 		tokens: { type: Array },
 		kind: {
@@ -8919,10 +8944,10 @@ var nt = class extends e {
     `;
 	}
 };
-customElements.define("pastis-spec-table", nt);
+customElements.define("pastis-spec-table", rt);
 //#endregion
 //#region src/components/shelf/pastis-shelf.js
-var rt = class extends e {
+var it = class extends e {
 	static properties = {
 		label: { type: String },
 		stagger: { type: Number },
@@ -9117,10 +9142,10 @@ var rt = class extends e {
     `;
 	}
 };
-customElements.define("pastis-shelf", rt);
+customElements.define("pastis-shelf", it);
 //#endregion
 //#region src/components/icon/icons.js
-var B = {
+var V = {
 	today: i`<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />`,
 	calendar: i`<path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" />`,
 	list: i`<path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" />`,
@@ -9157,7 +9182,7 @@ var B = {
 	copy: i`<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />`,
 	"external-link": i`<path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />`,
 	archive: i`<rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" />`
-}, it = Object.keys(B), at = class extends e {
+}, at = Object.keys(V), ot = class extends e {
 	static properties = {
 		name: {
 			type: String,
@@ -9188,10 +9213,10 @@ var B = {
 		super(), this.size = "md";
 	}
 	willUpdate(e) {
-		e.has("name") && !Object.hasOwn(B, this.name ?? "") && console.warn(`pastis-icon: unknown icon name "${this.name ?? ""}"`), this.label ? (this.setAttribute("role", "img"), this.setAttribute("aria-label", this.label), this.removeAttribute("aria-hidden")) : (this.removeAttribute("role"), this.removeAttribute("aria-label"), this.setAttribute("aria-hidden", "true"));
+		e.has("name") && !Object.hasOwn(V, this.name ?? "") && console.warn(`pastis-icon: unknown icon name "${this.name ?? ""}"`), this.label ? (this.setAttribute("role", "img"), this.setAttribute("aria-label", this.label), this.removeAttribute("aria-hidden")) : (this.removeAttribute("role"), this.removeAttribute("aria-label"), this.setAttribute("aria-hidden", "true"));
 	}
 	render() {
-		let e = Object.hasOwn(B, this.name ?? "") ? B[this.name] : null;
+		let e = Object.hasOwn(V, this.name ?? "") ? V[this.name] : null;
 		return e ? n`<svg
       part="svg"
       viewBox="0 0 24 24"
@@ -9205,15 +9230,15 @@ var B = {
     >${e}</svg>` : r;
 	}
 };
-customElements.define("pastis-icon", at);
+customElements.define("pastis-icon", ot);
 //#endregion
 //#region src/components/task-row/pastis-task-row.js
-var ot = [
+var st = [
 	"",
 	"low",
 	"medium",
 	"high"
-], V = "Untitled task", st = class extends e {
+], H = "Untitled task", ct = class extends e {
 	static properties = {
 		taskTitle: {
 			type: String,
@@ -9472,6 +9497,8 @@ var ot = [
     .row.compact {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
+      /* A reorder handle is a fourth child: an extra auto column, never a second line */
+      grid-auto-flow: column;
       grid-auto-columns: auto;
       align-items: center;
       gap: 0 var(--space-sm, 8px);
@@ -9589,7 +9616,7 @@ var ot = [
 		});
 		let t = Math.trunc(Number(this.priority));
 		t >= 1 && t <= 3 && e.push({
-			text: `Priority ${ot[t]}`,
+			text: `Priority ${st[t]}`,
 			view: n`<span class="meta-item priority">${"!".repeat(t)}</span>`
 		}), this.subtasks && e.push({
 			text: `Subtasks ${this.subtasks}`,
@@ -9607,7 +9634,7 @@ var ot = [
 	}
 	render() {
 		if (this.density === "compact") return this._renderCompact();
-		let e = this._metaItems(), t = !!String(this.taskTitle ?? "").trim(), i = t ? this.taskTitle : V;
+		let e = this._metaItems(), t = !!String(this.taskTitle ?? "").trim(), i = t ? this.taskTitle : H;
 		return n`
       <div class="row" part="row">
         <button
@@ -9630,7 +9657,7 @@ var ot = [
             class="title"
             part="title"
             type="button"
-            aria-label=${t ? r : V}
+            aria-label=${t ? r : H}
             aria-describedby=${e.length ? "description" : r}
             ?disabled=${this.disabled}
             @click=${this._onOpen}
@@ -9654,7 +9681,7 @@ var ot = [
     `;
 	}
 	_renderCompact() {
-		let e = this._metaItems(), t = !!String(this.taskTitle ?? "").trim(), i = t ? this.taskTitle : V;
+		let e = this._metaItems(), t = !!String(this.taskTitle ?? "").trim(), i = t ? this.taskTitle : H;
 		return n`
       <div class="row compact ${this._hasActions ? "with-actions" : ""} ${this._menuOpen ? "menu-open" : ""}" part="row">
         <button
@@ -9677,7 +9704,7 @@ var ot = [
             class="title"
             part="title"
             type="button"
-            aria-label=${t ? r : V}
+            aria-label=${t ? r : H}
             aria-describedby=${e.length ? "description" : r}
             ?disabled=${this.disabled}
             @click=${this._onOpen}
@@ -9737,10 +9764,10 @@ var ot = [
 		}));
 	}
 };
-customElements.define("pastis-task-row", st);
+customElements.define("pastis-task-row", ct);
 //#endregion
 //#region src/components/tab-bar/pastis-tab-bar.js
-var ct = class extends e {
+var lt = class extends e {
 	static properties = { label: { type: String } };
 	static styles = t`
     :host {
@@ -9769,7 +9796,7 @@ var ct = class extends e {
 	render() {
 		return n`<nav part="nav" aria-label=${this.label || r}><slot></slot></nav>`;
 	}
-}, lt = class extends e {
+}, ut = class extends e {
 	static properties = {
 		href: { type: String },
 		icon: { type: String },
@@ -9891,17 +9918,17 @@ var ct = class extends e {
 		this.dispatchEvent(t) || e.preventDefault();
 	}
 };
-customElements.define("pastis-tab-bar", ct), customElements.define("pastis-tab-bar-item", lt);
+customElements.define("pastis-tab-bar", lt), customElements.define("pastis-tab-bar-item", ut);
 //#endregion
 //#region src/components/date-field/pastis-date-time-field-base.js
-var ut = 0, H = {};
-function U(e, t) {
-	return t == null || t === "" ? "" : (H[e] ??= Object.assign(document.createElement("input"), { type: e }), H[e].value = String(t), H[e].value);
+var dt = 0, U = {};
+function W(e, t) {
+	return t == null || t === "" ? "" : (U[e] ??= Object.assign(document.createElement("input"), { type: e }), U[e].value = String(t), U[e].value);
 }
-function dt(e) {
+function ft(e) {
 	return Array.from(e.elements).find((e) => e.type === "submit" || e instanceof HTMLInputElement && e.type === "image");
 }
-var W = class extends e {
+var G = class extends e {
 	static formAssociated = !0;
 	static shadowRootOptions = {
 		...e.shadowRootOptions,
@@ -9987,7 +10014,8 @@ var W = class extends e {
 
     input:focus { border-color: var(--border-focus, #fcba28); outline: none; }
 
-    input:focus-visible {
+    /* The outer ring only for keyboard focus (focus-modality.js). */
+    :host([focus-keyboard]) input:focus {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
@@ -10082,7 +10110,7 @@ var W = class extends e {
     }
   `;
 	constructor() {
-		super(), this.value = "", this.disabled = !1, this.required = !1, this.chips = [], this._formDisabled = !1, this._id = `pastis-dt-field-${++ut}`, this._internals = this.attachInternals(), this.addEventListener("keydown", (e) => this._onKeydown(e));
+		super(), l(this), this.value = "", this.disabled = !1, this.required = !1, this.chips = [], this._formDisabled = !1, this._id = `pastis-dt-field-${++dt}`, this._internals = this.attachInternals(), this.addEventListener("keydown", (e) => this._onKeydown(e));
 	}
 	get form() {
 		return this._internals.form;
@@ -10121,7 +10149,7 @@ var W = class extends e {
 		return this.disabled || this._formDisabled;
 	}
 	willUpdate(e) {
-		e.has("value") && (this.value = U(this.constructor.inputType, this.value)), this.hasUpdated || (this._defaultValue = this.value), e.has("disabled") && this.toggleAttribute("disabled", this.disabled);
+		e.has("value") && (this.value = W(this.constructor.inputType, this.value)), this.hasUpdated || (this._defaultValue = this.value), e.has("disabled") && this.toggleAttribute("disabled", this.disabled);
 	}
 	updated() {
 		this._syncForm();
@@ -10180,7 +10208,7 @@ var W = class extends e {
                 class="chip"
                 part="chip"
                 type="button"
-                aria-pressed=${U(this.constructor.inputType, e.value) === this.value ? "true" : "false"}
+                aria-pressed=${W(this.constructor.inputType, e.value) === this.value ? "true" : "false"}
                 ?disabled=${i}
                 @click=${() => this._pick(e.value)}
               >${e.label}</button>
@@ -10204,7 +10232,7 @@ var W = class extends e {
 		this.value = e.target.value, this._syncForm(), this._emit("pastis-change");
 	}
 	_setByUser(e) {
-		let t = U(this.constructor.inputType, e);
+		let t = W(this.constructor.inputType, e);
 		return t === this.value && (!this._input || this._input.value === t) ? !1 : (this.value = t, this._input && (this._input.value = t), this._syncForm(), this._emit("pastis-input"), this._emit("pastis-change"), !0);
 	}
 	_pick(e) {
@@ -10218,30 +10246,30 @@ var W = class extends e {
 		let t = this.form;
 		t && setTimeout(() => {
 			if (e.defaultPrevented) return;
-			let n = dt(t);
+			let n = ft(t);
 			n ? !n.disabled && !n.matches(":disabled") && n.click() : t.requestSubmit();
 		});
 	}
-}, ft = class extends W {
+}, pt = class extends G {
 	static inputType = "date";
 };
-customElements.define("pastis-date-field", ft);
+customElements.define("pastis-date-field", pt);
 //#endregion
 //#region src/components/time-field/pastis-time-field.js
-var pt = class extends W {
+var mt = class extends G {
 	static inputType = "time";
 	static properties = {
-		...W.properties,
+		...G.properties,
 		step: { type: Number }
 	};
 	_inputAttributes() {
 		return { step: this.step };
 	}
 };
-customElements.define("pastis-time-field", pt);
+customElements.define("pastis-time-field", mt);
 //#endregion
 //#region src/components/quick-add/pastis-quick-add.js
-var mt = 0, ht = class extends e {
+var ht = 0, gt = class extends e {
 	static shadowRootOptions = {
 		...e.shadowRootOptions,
 		delegatesFocus: !0
@@ -10311,7 +10339,8 @@ var mt = 0, ht = class extends e {
     input::placeholder { color: var(--text-tertiary, #a39b90); font-weight: 400; }
     input:hover { border-color: var(--text-tertiary, #a39b90); }
     input:focus { border-color: var(--border-focus, #fcba28); outline: none; }
-    input:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
+    /* The outer ring only for keyboard focus (focus-modality.js). */
+    :host([focus-keyboard]) input:focus { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
     input:disabled { opacity: 0.4; cursor: not-allowed; }
 
     button {
@@ -10398,7 +10427,7 @@ var mt = 0, ht = class extends e {
     }
   `;
 	constructor() {
-		super(), this.value = "", this.tokens = [], this.disabled = !1, this._id = `pastis-quick-add-${++mt}`;
+		super(), l(this), this.value = "", this.tokens = [], this.disabled = !1, this._id = `pastis-quick-add-${++ht}`;
 	}
 	focus(e) {
 		let t = this.shadowRoot?.querySelector("input");
@@ -10479,21 +10508,21 @@ var mt = 0, ht = class extends e {
 		})), this.focus();
 	}
 };
-customElements.define("pastis-quick-add", ht);
+customElements.define("pastis-quick-add", gt);
 //#endregion
 //#region src/components/recurrence-picker/pastis-recurrence-picker.js
-var gt = 0, _t = [
+var _t = 0, vt = [
 	["", "Never"],
 	["daily", "Daily"],
 	["weekly", "Weekly"],
 	["monthly", "Monthly"],
 	["yearly", "Yearly"]
-], vt = {
+], yt = {
 	daily: ["day", "days"],
 	weekly: ["week", "weeks"],
 	monthly: ["month", "months"],
 	yearly: ["year", "years"]
-}, yt = [
+}, bt = [
 	"MO",
 	"TU",
 	"WE",
@@ -10501,10 +10530,10 @@ var gt = 0, _t = [
 	"FR",
 	"SA",
 	"SU"
-], G = 99;
-function K(e) {
-	if (!e || !vt[e.freq]) return null;
-	let t = Math.min(G, Math.max(1, Math.trunc(Number(e.interval)) || 1)), n = yt.filter((t) => Array.isArray(e.byDay) && e.byDay.includes(t));
+], K = 99;
+function q(e) {
+	if (!e || !yt[e.freq]) return null;
+	let t = Math.min(K, Math.max(1, Math.trunc(Number(e.interval)) || 1)), n = bt.filter((t) => Array.isArray(e.byDay) && e.byDay.includes(t));
 	return {
 		freq: e.freq,
 		interval: t,
@@ -10513,7 +10542,7 @@ function K(e) {
 		until: typeof e.until == "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.until) ? e.until : null
 	};
 }
-var bt = class extends e {
+var xt = class extends e {
 	static shadowRootOptions = {
 		...e.shadowRootOptions,
 		delegatesFocus: !0
@@ -10657,7 +10686,7 @@ var bt = class extends e {
     }
   `;
 	constructor() {
-		super(), this.value = null, this.disabled = !1, this._id = `pastis-recurrence-${++gt}`;
+		super(), this.value = null, this.disabled = !1, this._id = `pastis-recurrence-${++_t}`;
 	}
 	_labels() {
 		return Array.isArray(this.weekdayLabels) && this.weekdayLabels.length === 7 ? this.weekdayLabels : [
@@ -10685,13 +10714,13 @@ var bt = class extends e {
     `;
 	}
 	render() {
-		let e = this._id, t = K(this.value), i = t?.freq ?? "", a = t ? vt[t.freq] : null, o = this._labels();
+		let e = this._id, t = q(this.value), i = t?.freq ?? "", a = t ? yt[t.freq] : null, o = this._labels();
 		return n`
       <div class="picker">
         <!-- aria-label on each fieldset: Chrome would name it by the uppercased legend -->
         <fieldset part="group" aria-label=${this.label || "Repeat"}>
           <legend>${this.label || "Repeat"}</legend>
-          ${_t.map(([t, n]) => this._choice({
+          ${vt.map(([t, n]) => this._choice({
 			type: "radio",
 			name: `${e}-freq`,
 			value: t,
@@ -10707,7 +10736,7 @@ var bt = class extends e {
               id="${e}-interval"
               type="number"
               min="1"
-              max="${G}"
+              max="${K}"
               inputmode="numeric"
               .value=${String(t.interval)}
               aria-describedby="${e}-unit"
@@ -10738,7 +10767,7 @@ var bt = class extends e {
           ${t.freq === "weekly" && t.mode === "schedule" ? n`
             <fieldset part="group" aria-label="On">
               <legend>On</legend>
-              ${yt.map((n, r) => this._choice({
+              ${bt.map((n, r) => this._choice({
 			type: "checkbox",
 			name: `${e}-day`,
 			value: n,
@@ -10789,8 +10818,8 @@ var bt = class extends e {
 		}));
 	}
 	_update(e) {
-		let t = K(this.value);
-		t && this._emit(K({
+		let t = q(this.value);
+		t && this._emit(q({
 			...t,
 			...e
 		}));
@@ -10800,8 +10829,8 @@ var bt = class extends e {
 			this._emit(null);
 			return;
 		}
-		let t = K(this.value);
-		this._emit(K({
+		let t = q(this.value);
+		this._emit(q({
 			interval: 1,
 			byDay: [],
 			mode: "schedule",
@@ -10812,11 +10841,11 @@ var bt = class extends e {
 		}));
 	}
 	_onInterval(e) {
-		let t = Math.min(G, Math.max(1, Math.trunc(Number(e.target.value)) || 1));
+		let t = Math.min(K, Math.max(1, Math.trunc(Number(e.target.value)) || 1));
 		e.target.value = String(t), this._update({ interval: t });
 	}
 	_toggleDay(e, t) {
-		let n = K(this.value);
+		let n = q(this.value);
 		if (!n) return;
 		let r = t ? [...n.byDay, e] : n.byDay.filter((t) => t !== e);
 		this._update({ byDay: r });
@@ -10829,18 +10858,18 @@ var bt = class extends e {
 	}
 	_onUntil(e) {
 		if (!e.target.value) {
-			e.target.value = K(this.value)?.until ?? "";
+			e.target.value = q(this.value)?.until ?? "";
 			return;
 		}
 		this._update({ until: e.target.value });
 	}
 };
-customElements.define("pastis-recurrence-picker", bt);
+customElements.define("pastis-recurrence-picker", xt);
 //#endregion
 //#region src/components/sortable/announcer.js
-var q = null;
-function xt() {
-	return q?.isConnected ? q : (q = document.createElement("div"), q.setAttribute("aria-live", "polite"), q.setAttribute("aria-atomic", "true"), q.dataset.pastisAnnouncer = "", Object.assign(q.style, {
+var J = null;
+function St() {
+	return J?.isConnected ? J : (J = document.createElement("div"), J.setAttribute("aria-live", "polite"), J.setAttribute("aria-atomic", "true"), J.dataset.pastisAnnouncer = "", Object.assign(J.style, {
 		position: "absolute",
 		width: "1px",
 		height: "1px",
@@ -10850,20 +10879,20 @@ function xt() {
 		clip: "rect(0, 0, 0, 0)",
 		whiteSpace: "nowrap",
 		border: "0"
-	}), document.body.append(q), q);
+	}), document.body.append(J), J);
 }
-function J(e) {
-	let t = xt();
+function Y(e) {
+	let t = St();
 	t.textContent = "", setTimeout(() => {
 		t.textContent = e;
 	}, 50);
 }
-function Y(e) {
+function X(e) {
 	return e.getAttribute("data-sortable-label") || e.getAttribute("aria-label") || e.taskTitle || e.textContent.trim().replace(/\s+/g, " ") || "Item";
 }
 //#endregion
 //#region src/components/sortable/pastis-sortable.js
-var St = 6, Ct = class extends e {
+var Ct = 6, wt = class extends e {
 	static properties = { disabled: {
 		type: Boolean,
 		reflect: !0
@@ -10928,11 +10957,11 @@ var St = 6, Ct = class extends e {
 			},
 			bubbles: !0,
 			composed: !0
-		})), J(`${Y(n[e])}, ${t + 1} of ${n.length}`));
+		})), Y(`${X(n[e])}, ${t + 1} of ${n.length}`));
 	}
 	_setPicked(e, { announced: t = !0 } = {}) {
 		let n = this._picked;
-		n?.removeAttribute("data-picked"), this._picked = e, e?.setAttribute("data-picked", ""), t && (e ? J(`${Y(e)} picked up. Choose its place with another handle, or press Escape.`) : n && J(`${Y(n)} put back`));
+		n?.removeAttribute("data-picked"), this._picked = e, e?.setAttribute("data-picked", ""), t && (e ? Y(`${X(e)} picked up. Choose its place with another handle, or press Escape.`) : n && Y(`${X(n)} put back`));
 	}
 	_onClick(e) {
 		if (this.disabled) return;
@@ -10980,7 +11009,7 @@ var St = 6, Ct = class extends e {
 		if (!t || e.pointerId !== t.pointerId) return;
 		let n = e.clientY - t.startY;
 		if (!t.dragging) {
-			if (Math.abs(n) < St) return;
+			if (Math.abs(n) < Ct) return;
 			t.dragging = !0;
 			try {
 				this.setPointerCapture(t.pointerId);
@@ -11021,15 +11050,19 @@ var St = 6, Ct = class extends e {
 		n.style.top = `${a - i.top}px`, n.removeAttribute("hidden");
 	}
 };
-customElements.define("pastis-sortable", Ct);
+customElements.define("pastis-sortable", wt);
 //#endregion
 //#region src/components/editor/pastis-editor.js
-var wt = class extends e {
+var Tt = class extends e {
 	static properties = {
 		label: { type: String },
 		helper: { type: String },
 		error: { type: String },
 		disabled: {
+			type: Boolean,
+			reflect: !0
+		},
+		fill: {
 			type: Boolean,
 			reflect: !0
 		}
@@ -11064,8 +11097,9 @@ var wt = class extends e {
 
     .frame:hover { border-color: var(--text-tertiary, #a39b90); }
 
-    .frame:focus-within {
-      border-color: var(--border-focus, #fcba28);
+    .frame:focus-within { border-color: var(--border-focus, #fcba28); }
+    /* The outer ring only for keyboard focus (focus-modality.js): a click shows the border. */
+    :host([focus-keyboard]) .frame:focus-within {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
@@ -11083,6 +11117,11 @@ var wt = class extends e {
     }
 
     .toolbar:not(.filled) { display: none; }
+
+    :host([fill]) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .field { flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .frame { flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .content { flex: 1 1 auto; }
 
     .content {
       display: flex;
@@ -11102,7 +11141,7 @@ var wt = class extends e {
     .error-text { color: var(--text-error, #f45f6b); }
   `;
 	constructor() {
-		super(), this.disabled = !1, this._toolbarFilled = !1;
+		super(), l(this), this.disabled = !1, this.fill = !1, this._toolbarFilled = !1;
 	}
 	render() {
 		let e = !!this.error;
@@ -11135,10 +11174,10 @@ var wt = class extends e {
 		t !== this._toolbarFilled && (this._toolbarFilled = t, this.requestUpdate());
 	}
 };
-customElements.define("pastis-editor", wt);
+customElements.define("pastis-editor", Tt);
 //#endregion
 //#region src/components/kanban/pastis-kanban-column.js
-var Tt = class extends e {
+var Et = class extends e {
 	static properties = {
 		value: {
 			type: String,
@@ -11248,10 +11287,10 @@ var Tt = class extends e {
 		}));
 	}
 };
-customElements.define("pastis-kanban-column", Tt);
+customElements.define("pastis-kanban-column", Et);
 //#endregion
 //#region src/components/kanban/pastis-kanban-board.js
-var Et = 6, Dt = class extends e {
+var Dt = 6, Z = class extends e {
 	static properties = { disabled: {
 		type: Boolean,
 		reflect: !0
@@ -11333,11 +11372,11 @@ var Et = 6, Dt = class extends e {
 			composed: !0
 		})), i && r) {
 			let e = this._cards(r).length + (n === r ? 0 : 1);
-			J(`${Y(i)}, ${r.label || r.value}, ${t.index + 1} of ${e}`);
+			Y(`${X(i)}, ${r.label || r.value}, ${t.index + 1} of ${e}`);
 		}
 	}
 	_setPicked(e) {
-		this._picked && this._picked.card.removeAttribute("data-picked"), e && J(`${Y(e.card)} picked up. Choose its place with another handle or a column's Move here, or press Escape.`), this._picked = e, e && e.card.setAttribute("data-picked", "");
+		this._picked && this._picked.card.removeAttribute("data-picked"), e && Y(`${X(e.card)} picked up. Choose its place with another handle or a column's Move here, or press Escape.`), this._picked = e, e && e.card.setAttribute("data-picked", "");
 		for (let t of this._columns()) t.dropTarget = !!e && t !== e.column;
 	}
 	_onClick(e) {
@@ -11414,7 +11453,7 @@ var Et = 6, Dt = class extends e {
 		let t = this._press;
 		if (!t || e.pointerId !== t.pointerId) return;
 		if (!t.dragging) {
-			if (Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < Et) return;
+			if (Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < Dt) return;
 			t.dragging = !0;
 			try {
 				this.setPointerCapture(t.pointerId);
@@ -11475,7 +11514,7 @@ var Et = 6, Dt = class extends e {
 		r.style.top = `${s - a.top}px`, r.style.left = `${o.left - a.left + 8}px`, r.style.width = `${o.width - 16}px`, r.removeAttribute("hidden");
 	}
 };
-customElements.define("pastis-kanban-board", Dt);
+customElements.define("pastis-kanban-board", Z);
 //#endregion
 //#region src/components/select/pastis-select.js
 var Ot = 0, kt = class extends e {
@@ -11566,7 +11605,7 @@ var Ot = 0, kt = class extends e {
       margin: 0;
     }
     .helper { color: var(--text-tertiary, #909498); }
-    .error { color: var(--status-error, #f0505e); }
+    .error { color: var(--text-error, var(--status-error, #f0505e)); }
   `;
 	constructor() {
 		super(), this.label = "", this.value = "", this.options = [], this.required = !1, this.disabled = !1, this._formDisabled = !1, this._id = `pastis-select-${++Ot}`, this._internals = this.attachInternals();
@@ -11663,6 +11702,19 @@ var At = class extends e {
 		disabled: {
 			type: Boolean,
 			reflect: !0
+		},
+		size: {
+			type: String,
+			reflect: !0
+		},
+		fullWidth: {
+			type: Boolean,
+			attribute: "full-width",
+			reflect: !0
+		},
+		variant: {
+			type: String,
+			reflect: !0
 		}
 	};
 	static styles = t`
@@ -11726,9 +11778,34 @@ var At = class extends e {
     button[aria-checked="true"]:focus-visible { outline-color: var(--action-primary-text, #0d0d0d); }
 
     :host([disabled]) button { opacity: 0.3; cursor: not-allowed; }
+
+    :host([full-width]) .group { display: flex; }
+    :host([full-width]) button { flex: 1 1 0; min-width: 0; }
+
+    :host([size="sm"]) button {
+      min-height: 32px;
+      min-width: 32px;
+      padding: 0 var(--space-sm, 8px);
+      font-size: var(--font-size-caption, 12px);
+    }
+
+    :host([variant="subtle"]) .group { background: transparent; }
+    :host([variant="subtle"]) button {
+      color: var(--text-secondary, #fff);
+      font-weight: var(--font-weight-regular, 400);
+    }
+    :host([variant="subtle"]) button[aria-checked="true"],
+    :host([variant="subtle"]) button[aria-checked="true"]:hover {
+      background: var(--bg-elevated, #383c44);
+      color: var(--text-primary, #f9f4da);
+      font-weight: var(--font-weight-semibold, 600);
+    }
+    :host([variant="subtle"]) button[aria-checked="true"]:focus-visible {
+      outline-color: var(--border-focus, #fcba28);
+    }
   `;
 	constructor() {
-		super(), this.label = "", this.labelHidden = !1, this.value = "", this.options = [], this.disabled = !1;
+		super(), this.label = "", this.labelHidden = !1, this.value = "", this.options = [], this.disabled = !1, this.size = "md", this.fullWidth = !1, this.variant = "default";
 	}
 	focus(e) {
 		let t = this._buttons();
@@ -11889,7 +11966,7 @@ var jt = class extends e {
 customElements.define("pastis-list-group", jt), customElements.define("pastis-list-row", Mt);
 //#endregion
 //#region src/components/app-layout/pastis-app-layout.js
-var Nt = 380, Pt = .6, Ft = 16, It = 64, X = class extends e {
+var Nt = 380, Pt = .6, Ft = 16, It = 64, Lt = class extends e {
 	static properties = {
 		sidebarCollapsed: {
 			type: Boolean,
@@ -12150,10 +12227,10 @@ var Nt = 380, Pt = .6, Ft = 16, It = 64, X = class extends e {
 		this._drag = void 0, this.removeAttribute("data-dragging"), this.detailEffectiveWidth !== e && this._emitResize();
 	}
 };
-customElements.define("pastis-app-layout", X);
+customElements.define("pastis-app-layout", Lt);
 //#endregion
 //#region src/components/sidebar/pastis-sidebar.js
-var Lt = class extends e {
+var Rt = class extends e {
 	static properties = {
 		label: { type: String },
 		_filled: { state: !0 }
@@ -12215,7 +12292,7 @@ var Lt = class extends e {
 			[t.name]: t.assignedNodes({ flatten: !0 }).length > 0
 		};
 	}
-}, Rt = class extends e {
+}, zt = class extends e {
 	static properties = {
 		label: { type: String },
 		collapsed: {
@@ -12308,7 +12385,7 @@ var Lt = class extends e {
 		});
 		this.dispatchEvent(t) && (this.collapsed = e);
 	}
-}, zt = class extends e {
+}, Bt = class extends e {
 	static properties = {
 		href: { type: String },
 		icon: { type: String },
@@ -12427,10 +12504,10 @@ var Lt = class extends e {
 		this.dispatchEvent(t) || e.preventDefault();
 	}
 };
-customElements.define("pastis-sidebar", Lt), customElements.define("pastis-sidebar-section", Rt), customElements.define("pastis-sidebar-item", zt);
+customElements.define("pastis-sidebar", Rt), customElements.define("pastis-sidebar-section", zt), customElements.define("pastis-sidebar-item", Bt);
 //#endregion
 //#region src/components/kbd/pastis-kbd.js
-var Bt = class extends e {
+var Vt = class extends e {
 	static properties = { label: { type: String } };
 	static styles = t`
     :host { display: inline-flex; vertical-align: baseline; }
@@ -12468,10 +12545,10 @@ var Bt = class extends e {
 		return this.label ? n`<kbd part="kbd"><span aria-hidden="true"><slot></slot></span><span class="sr">${this.label}</span></kbd>` : n`<kbd part="kbd"><slot></slot></kbd>`;
 	}
 };
-customElements.define("pastis-kbd", Bt);
+customElements.define("pastis-kbd", Vt);
 //#endregion
 //#region src/components/menu/pastis-menu.js
-var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.prototype.showPopover == "function", Ut = class extends e {
+var Ht = 4, Q = 8, Ut = 500, $ = typeof HTMLElement < "u" && typeof HTMLElement.prototype.showPopover == "function", Wt = class extends e {
 	static properties = {
 		value: {
 			type: String,
@@ -12545,7 +12622,7 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
       </div>
     `;
 	}
-}, $ = class extends e {
+}, Gt = class extends e {
 	static properties = {
 		label: { type: String },
 		labelHidden: {
@@ -12690,7 +12767,7 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
         part="menu"
         role="menu"
         aria-labelledby="trigger"
-        popover=${Q ? "manual" : r}
+        popover=${$ ? "manual" : r}
         ?hidden=${!this.open}
         @keydown=${this._onMenuKeydown}
         @click=${this._onMenuClick}
@@ -12702,10 +12779,10 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
 		let t = this._popup;
 		if (t) {
 			if (this.open) {
-				Q && !t.matches(":popover-open") && t.showPopover(), this._reposition(), this._listen(!0);
+				$ && !t.matches(":popover-open") && t.showPopover(), this._reposition(), this._listen(!0);
 				let e = this._items();
 				this._focusItem(this._focusOnOpen === "last" ? e.length - 1 : 0);
-			} else e.get("open") !== void 0 && (Q && t.matches(":popover-open") && t.hidePopover(), this._listen(!1));
+			} else e.get("open") !== void 0 && ($ && t.matches(":popover-open") && t.hidePopover(), this._listen(!1));
 			(this.open || e.get("open") !== void 0) && this.dispatchEvent(new CustomEvent("pastis-menu-toggle", {
 				detail: { open: this.open },
 				bubbles: !0,
@@ -12728,9 +12805,9 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
 		let e = this._popup, t = this._trigger;
 		if (!this.open || !e || !t) return;
 		let n = t.getBoundingClientRect(), { width: r, height: i } = e.getBoundingClientRect(), a = document.documentElement.clientWidth, o = document.documentElement.clientHeight, s = getComputedStyle(this).direction === "rtl", c = this.align === "end" === s ? n.left : n.right - r;
-		c = Math.max(Z, Math.min(c, a - r - Z));
-		let l = n.bottom + Vt, u = n.top - Vt - i, d;
-		d = l + i <= o - Z ? l : u >= Z ? u : Math.max(Z, Math.min(l, o - i - Z)), e.style.left = `${Math.round(c)}px`, e.style.top = `${Math.round(d)}px`, e.dataset.placement = d === u ? "above" : "below";
+		c = Math.max(Q, Math.min(c, a - r - Q));
+		let l = n.bottom + Ht, u = n.top - Ht - i, d;
+		d = l + i <= o - Q ? l : u >= Q ? u : Math.max(Q, Math.min(l, o - i - Q)), e.style.left = `${Math.round(c)}px`, e.style.top = `${Math.round(d)}px`, e.dataset.placement = d === u ? "above" : "below";
 	}
 	_onTriggerClick() {
 		this.open ? this.close() : this.show("first");
@@ -12777,7 +12854,7 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
 	}
 	_typeahead(e, t, n) {
 		let r = Date.now();
-		this._typed = r - this._typedAt > Ht ? e : this._typed + e, this._typedAt = r;
+		this._typed = r - this._typedAt > Ut ? e : this._typed + e, this._typedAt = r;
 		let i = this._typed.toLowerCase(), a = i.length > 1 && [...i].every((e) => e === i[0]) ? i[0] : i, o = a.length === 1 ? n + 1 : n;
 		for (let e = 0; e < t.length; e++) {
 			let n = (o + e + t.length) % t.length;
@@ -12795,6 +12872,6 @@ var Vt = 4, Z = 8, Ht = 500, Q = typeof HTMLElement < "u" && typeof HTMLElement.
 		})));
 	}
 };
-customElements.define("pastis-menu-item", Ut), customElements.define("pastis-menu", $);
+customElements.define("pastis-menu-item", Wt), customElements.define("pastis-menu", Gt);
 //#endregion
-export { Pt as DETAIL_MAX_RATIO, Nt as DETAIL_MIN_WIDTH, Oe as PastisAccordion, F as PastisAlert, X as PastisAppLayout, N as PastisAvatar, M as PastisBadge, ke as PastisBreadcrumb, o as PastisButton, s as PastisButtonSplit, P as PastisCard, qe as PastisCarousel, ee as PastisCheckbox, He as PastisCodeBlock, Re as PastisCookieBanner, ft as PastisDateField, Ne as PastisDivider, Ie as PastisDrawer, Ee as PastisDropdown, wt as PastisEditor, Ue as PastisEmptyState, Le as PastisFileUpload, Ge as PastisFilterBar, We as PastisFilterChip, Ze as PastisFooter, Pe as PastisHero, at as PastisIcon, d as PastisInput, Dt as PastisKanbanBoard, Tt as PastisKanbanColumn, Bt as PastisKbd, jt as PastisListGroup, Mt as PastisListRow, $ as PastisMenu, Ut as PastisMenuItem, R as PastisModal, Qe as PastisNav, Ae as PastisPagination, je as PastisProgress, $e as PastisProjectCard, ht as PastisQuickAdd, ze as PastisRadio, bt as PastisRecurrencePicker, Fe as PastisSearch, Xe as PastisSection, At as PastisSegmentedControl, kt as PastisSelect, rt as PastisShelf, Lt as PastisSidebar, zt as PastisSidebarItem, Rt as PastisSidebarSection, we as PastisSkeleton, Ct as PastisSortable, nt as PastisSpecTable, Ce as PastisSpinner, Be as PastisStatCard, et as PastisStatement, ct as PastisTabBar, lt as PastisTabBarItem, Ve as PastisTable, De as PastisTabs, Me as PastisTag, st as PastisTaskRow, Ye as PastisTestimonial, Ke as PastisThemeToggle, pt as PastisTimeField, Je as PastisTimeline, z as PastisToast, j as PastisToggle, tt as PastisTokenSwatch, Te as PastisTooltip, it as iconNames, B as icons };
+export { Pt as DETAIL_MAX_RATIO, Nt as DETAIL_MIN_WIDTH, ke as PastisAccordion, I as PastisAlert, Lt as PastisAppLayout, P as PastisAvatar, N as PastisBadge, Ae as PastisBreadcrumb, o as PastisButton, s as PastisButtonSplit, F as PastisCard, Je as PastisCarousel, f as PastisCheckbox, Ue as PastisCodeBlock, ze as PastisCookieBanner, pt as PastisDateField, Pe as PastisDivider, Le as PastisDrawer, De as PastisDropdown, Tt as PastisEditor, We as PastisEmptyState, Re as PastisFileUpload, Ke as PastisFilterBar, Ge as PastisFilterChip, Qe as PastisFooter, Fe as PastisHero, ot as PastisIcon, te as PastisInput, Z as PastisKanbanBoard, Et as PastisKanbanColumn, Vt as PastisKbd, jt as PastisListGroup, Mt as PastisListRow, Gt as PastisMenu, Wt as PastisMenuItem, z as PastisModal, $e as PastisNav, je as PastisPagination, Me as PastisProgress, et as PastisProjectCard, gt as PastisQuickAdd, Be as PastisRadio, xt as PastisRecurrencePicker, Ie as PastisSearch, Ze as PastisSection, At as PastisSegmentedControl, kt as PastisSelect, it as PastisShelf, Rt as PastisSidebar, Bt as PastisSidebarItem, zt as PastisSidebarSection, Te as PastisSkeleton, wt as PastisSortable, rt as PastisSpecTable, we as PastisSpinner, Ve as PastisStatCard, tt as PastisStatement, lt as PastisTabBar, ut as PastisTabBarItem, He as PastisTable, Oe as PastisTabs, Ne as PastisTag, ct as PastisTaskRow, Xe as PastisTestimonial, qe as PastisThemeToggle, mt as PastisTimeField, Ye as PastisTimeline, B as PastisToast, M as PastisToggle, nt as PastisTokenSwatch, Ee as PastisTooltip, at as iconNames, V as icons };

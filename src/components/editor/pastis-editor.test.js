@@ -45,12 +45,24 @@ describe('pastis-editor', () => {
     empty.container.remove();
   });
 
-  it('draws the focus ring while the slotted editor has focus', async () => {
+  it('draws the outer focus ring only for keyboard focus; a click shows the focused border', async () => {
     const m = await mountEditor();
     container = m.container;
+    const editable = m.container.querySelector('[contenteditable]');
     expect(getComputedStyle(m.frame).outlineStyle).toBe('none');
-    m.container.querySelector('[contenteditable]').focus();
+    // A pointer first: just the border.
+    document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    editable.focus();
+    expect(getComputedStyle(m.frame).outlineStyle).toBe('none');
+    expect(getComputedStyle(m.frame).borderColor).not.toBe('');
+    editable.blur();
+    // The keyboard (Tab): the ring.
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    editable.focus();
+    expect(m.editor.hasAttribute('focus-keyboard')).toBe(true);
     expect(getComputedStyle(m.frame).outlineStyle).toBe('solid');
+    editable.blur();
+    expect(m.editor.hasAttribute('focus-keyboard')).toBe(false);
   });
 
   it('disabled makes the slotted editor and toolbar inert, until enabled again', async () => {
@@ -63,6 +75,21 @@ describe('pastis-editor', () => {
     m.editor.disabled = false;
     await m.editor.updateComplete;
     expect(editable.inert).toBe(false);
+  });
+
+  it('fill grows the frame to the height its flex container leaves', async () => {
+    const m = await mountEditor('fill', {
+      toolbar: false,
+      wrap: s => `<div style="display:flex;flex-direction:column;height:600px">${s}</div>`,
+    });
+    container = m.container;
+    expect(m.frame.getBoundingClientRect().height).toBeGreaterThan(500);
+    const plain = await mountEditor('', {
+      toolbar: false,
+      wrap: s => `<div style="display:flex;flex-direction:column;height:600px">${s}</div>`,
+    });
+    expect(plain.frame.getBoundingClientRect().height).toBeLessThan(250);
+    plain.container.remove();
   });
 
   it('a tap on the empty part of the field focuses the editor', async () => {

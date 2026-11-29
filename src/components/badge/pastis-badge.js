@@ -50,22 +50,22 @@ export class PastisBadge extends LitElement {
     }
 
     :host([variant="success"]) .badge {
-      color: var(--status-success, #0ba95b);
+      color: var(--text-success, var(--status-success, #0ba95b));
       background: transparent;
     }
 
     :host([variant="warning"]) .badge {
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
       background: transparent;
     }
 
     :host([variant="error"]) .badge {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       background: transparent;
     }
 
     :host([variant="info"]) .badge {
-      color: var(--status-info, #12b5e5);
+      color: var(--text-info, var(--status-info, #12b5e5));
       background: transparent;
     }
 

@@ -47,22 +47,22 @@ export class PastisTag extends LitElement {
 
     :host([variant="success"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-success, #fcba28);
+      color: var(--text-success, var(--status-success, #fcba28));
     }
 
     :host([variant="warning"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
     }
 
     :host([variant="error"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     :host([variant="info"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-info, #fc7428);
+      color: var(--text-info, var(--status-info, #fc7428));
     }
 
     :host([variant="solid"]) .tag {

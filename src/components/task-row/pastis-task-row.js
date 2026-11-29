@@ -304,6 +304,8 @@ export class PastisTaskRow extends LitElement {
     .row.compact {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
+      /* A reorder handle is a fourth child: an extra auto column, never a second line */
+      grid-auto-flow: column;
       grid-auto-columns: auto;
       align-items: center;
       gap: 0 var(--space-sm, 8px);

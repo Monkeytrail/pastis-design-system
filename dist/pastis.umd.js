@@ -207,7 +207,7 @@
           ${this._copied?`✓`:t.html`<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4" y="1" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.25"/><path d="M1 5v8h8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
         </button>
       </div>
-    `}};customElements.define(`pastis-button-split`,i);var a=0;function o(e){return Array.from(e.elements).find(e=>e.type===`submit`||e instanceof HTMLInputElement&&e.type===`image`)}var s=e=>e instanceof HTMLButtonElement||e instanceof HTMLInputElement,c=class extends t.LitElement{static formAssociated=!0;static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},placeholder:{type:String},value:{type:String,reflect:!0},type:{type:String},helper:{type:String},error:{type:String},disabled:{type:Boolean,reflect:!0},readonly:{type:Boolean,reflect:!0},required:{type:Boolean,reflect:!0},size:{type:String,reflect:!0},leadingIcon:{type:String,attribute:`leading-icon`},trailingIcon:{type:String,attribute:`trailing-icon`},name:{type:String},maxlength:{type:Number},minlength:{type:Number},pattern:{type:String},autocomplete:{type:String},inputmode:{type:String},enterkeyhint:{type:String},autofocus:{type:Boolean},spellcheck:{type:String},autocapitalize:{type:String},ariaLabel:{type:String,attribute:`aria-label`},_slotted:{state:!0},_formDisabled:{state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-button-split`,i);var a=!1;if(typeof document<`u`){document.addEventListener(`keydown`,e=>{!e.metaKey&&!e.ctrlKey&&!e.altKey&&(a=!0)},!0);for(let e of[`pointerdown`,`mousedown`,`touchstart`])document.addEventListener(e,()=>{a=!1},!0)}function o(e){e.addEventListener(`focusin`,()=>e.toggleAttribute(`focus-keyboard`,a)),e.addEventListener(`focusout`,t=>{!e.contains(t.relatedTarget)&&!e.shadowRoot?.contains(t.relatedTarget)&&e.removeAttribute(`focus-keyboard`)})}var s=0;function c(e){return Array.from(e.elements).find(e=>e.type===`submit`||e instanceof HTMLInputElement&&e.type===`image`)}var l=e=>e instanceof HTMLButtonElement||e instanceof HTMLInputElement,u=class extends t.LitElement{static formAssociated=!0;static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},placeholder:{type:String},value:{type:String,reflect:!0},type:{type:String},helper:{type:String},error:{type:String},disabled:{type:Boolean,reflect:!0},readonly:{type:Boolean,reflect:!0},required:{type:Boolean,reflect:!0},size:{type:String,reflect:!0},leadingIcon:{type:String,attribute:`leading-icon`},trailingIcon:{type:String,attribute:`trailing-icon`},name:{type:String},maxlength:{type:Number},minlength:{type:Number},pattern:{type:String},autocomplete:{type:String},inputmode:{type:String},enterkeyhint:{type:String},autofocus:{type:Boolean},spellcheck:{type:String},autocapitalize:{type:String},ariaLabel:{type:String,attribute:`aria-label`},_slotted:{state:!0},_formDisabled:{state:!0}};static styles=t.css`
     :host { display: block; background: var(--bg-primary, #0d0d0d); }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
@@ -225,7 +225,7 @@
     }
 
     .required-dot {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       font-size: 16px;
       line-height: 1;
     }
@@ -310,18 +310,19 @@
     .error-text {
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       font-size: 11px;
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       margin: 0;
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    input:focus-visible, ::slotted(input:focus-visible) {
+    /* The outer ring only for keyboard focus (focus-modality.js): a click shows the border. */
+    :host([focus-keyboard]) input:focus, :host([focus-keyboard]) ::slotted(input:focus) {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
-  `;constructor(){super(),this.type=`text`,this.value=``,this.disabled=!1,this.readonly=!1,this.required=!1,this.size=`md`,this.autofocus=!1,this._slotted=null,this._owned={},this._slottedObserver=new MutationObserver(()=>this.requestUpdate()),this._formDisabled=!1,this._inputId=`pastis-input-${++a}`,this._internals=this.attachInternals(),this.addEventListener(`keydown`,e=>this._onKeydown(e))}get form(){return this._internals.form}get validity(){return this._internals.validity}get validationMessage(){return this._internals.validationMessage}get willValidate(){return this._internals.willValidate}checkValidity(){return this._slotted?this._slotted.checkValidity():this._internals.checkValidity()}reportValidity(){return this._slotted?this._slotted.reportValidity():this._internals.reportValidity()}formResetCallback(){if(this._slotted){queueMicrotask(()=>{this._slotted&&(this.value=this._slotted.value)});return}this.value=this._defaultValue??``}formDisabledCallback(e){this._formDisabled=e}formStateRestoreCallback(e){typeof e==`string`&&(this.value=e)}focus(e){this._slotted?this._slotted.focus(e):super.focus(e)}get _control(){return this._slotted||this.shadowRoot?.querySelector(`input`)||null}willUpdate(e){this._slotted===null&&this._adoptSlotted(),this.hasUpdated||(this._defaultValue=this.value),e.has(`disabled`)&&this.toggleAttribute(`disabled`,this.disabled),e.has(`value`)&&this._slotted&&this._slotted.value!==(this.value??``)&&(this._slotted.value=this.value??``)}firstUpdated(){this.autofocus&&this.focus()}updated(){if(this._slotted){this._syncSlotted(),this._internals.setValidity({});return}let e=this.shadowRoot.querySelector(`input`);this._internals.setFormValue(this.value??``,this.value??``),e.validity.valid?this._internals.setValidity({}):this._internals.setValidity(e.validity,e.validationMessage,e)}connectedCallback(){super.connectedCallback(),this._slotted&&this._observeSlotted()}disconnectedCallback(){super.disconnectedCallback(),this._slottedObserver.disconnect()}_adoptSlotted(){let e=this.querySelector(`:scope > input[slot="input"]`)||!1;e!==this._slotted&&(this._slottedObserver.disconnect(),this._slotted=e,this._owned={},e&&(this.value=e.value,this._internals.setFormValue(null),this._observeSlotted()))}_observeSlotted(){this._slottedObserver.observe(this._slotted,{attributes:!0,attributeFilter:[`required`,`disabled`,`readonly`,`aria-label`,`aria-labelledby`,`aria-description`,`aria-invalid`]})}_syncSlotted(){let e=this._slotted,t=e.labels?.length>0||e.hasAttribute(`aria-labelledby`);this._setOwned(e,`aria-label`,t?null:this.label||this.ariaLabel||null),this._setOwned(e,`aria-description`,this.error||this.helper||null),this._setOwned(e,`aria-invalid`,this.error?`true`:null),this._setOwned(e,`required`,this.required?``:null),this._setOwned(e,`disabled`,this.disabled?``:null),this._setOwned(e,`readonly`,this.readonly?``:null),this._slottedObserver.takeRecords()}_setOwned(e,t,n){let r=e.getAttribute(t),i=Object.hasOwn(this._owned,t);r!==null&&!(i&&r===this._owned[t])||r!==n&&(n===null?(i&&e.removeAttribute(t),delete this._owned[t]):(e.setAttribute(t,n),this._owned[t]=n))}_focusSlotted(){this._slotted&&this._slotted.focus()}render(){let e=!!this.error,n=!!this.leadingIcon,r=!!this.trailingIcon,i=!!this._slotted,a=[`input-wrap`,e?`has-error`:``,n?`has-leading`:``,r?`has-trailing`:``].filter(Boolean).join(` `),o=this._inputId,s=`${o}-error`,c=`${o}-helper`,l=this.required||i&&this._slotted.required;return t.html`
+  `;constructor(){super(),o(this),this.type=`text`,this.value=``,this.disabled=!1,this.readonly=!1,this.required=!1,this.size=`md`,this.autofocus=!1,this._slotted=null,this._owned={},this._slottedObserver=new MutationObserver(()=>this.requestUpdate()),this._formDisabled=!1,this._inputId=`pastis-input-${++s}`,this._internals=this.attachInternals(),this.addEventListener(`keydown`,e=>this._onKeydown(e))}get form(){return this._internals.form}get validity(){return this._internals.validity}get validationMessage(){return this._internals.validationMessage}get willValidate(){return this._internals.willValidate}checkValidity(){return this._slotted?this._slotted.checkValidity():this._internals.checkValidity()}reportValidity(){return this._slotted?this._slotted.reportValidity():this._internals.reportValidity()}formResetCallback(){if(this._slotted){queueMicrotask(()=>{this._slotted&&(this.value=this._slotted.value)});return}this.value=this._defaultValue??``}formDisabledCallback(e){this._formDisabled=e}formStateRestoreCallback(e){typeof e==`string`&&(this.value=e)}focus(e){this._slotted?this._slotted.focus(e):super.focus(e)}get _control(){return this._slotted||this.shadowRoot?.querySelector(`input`)||null}willUpdate(e){this._slotted===null&&this._adoptSlotted(),this.hasUpdated||(this._defaultValue=this.value),e.has(`disabled`)&&this.toggleAttribute(`disabled`,this.disabled),e.has(`value`)&&this._slotted&&this._slotted.value!==(this.value??``)&&(this._slotted.value=this.value??``)}firstUpdated(){this.autofocus&&this.focus()}updated(){if(this._slotted){this._syncSlotted(),this._internals.setValidity({});return}let e=this.shadowRoot.querySelector(`input`);this._internals.setFormValue(this.value??``,this.value??``),e.validity.valid?this._internals.setValidity({}):this._internals.setValidity(e.validity,e.validationMessage,e)}connectedCallback(){super.connectedCallback(),this._slotted&&this._observeSlotted()}disconnectedCallback(){super.disconnectedCallback(),this._slottedObserver.disconnect()}_adoptSlotted(){let e=this.querySelector(`:scope > input[slot="input"]`)||!1;e!==this._slotted&&(this._slottedObserver.disconnect(),this._slotted=e,this._owned={},e&&(this.value=e.value,this._internals.setFormValue(null),this._observeSlotted()))}_observeSlotted(){this._slottedObserver.observe(this._slotted,{attributes:!0,attributeFilter:[`required`,`disabled`,`readonly`,`aria-label`,`aria-labelledby`,`aria-description`,`aria-invalid`]})}_syncSlotted(){let e=this._slotted,t=e.labels?.length>0||e.hasAttribute(`aria-labelledby`);this._setOwned(e,`aria-label`,t?null:this.label||this.ariaLabel||null),this._setOwned(e,`aria-description`,this.error||this.helper||null),this._setOwned(e,`aria-invalid`,this.error?`true`:null),this._setOwned(e,`required`,this.required?``:null),this._setOwned(e,`disabled`,this.disabled?``:null),this._setOwned(e,`readonly`,this.readonly?``:null),this._slottedObserver.takeRecords()}_setOwned(e,t,n){let r=e.getAttribute(t),i=Object.hasOwn(this._owned,t);r!==null&&!(i&&r===this._owned[t])||r!==n&&(n===null?(i&&e.removeAttribute(t),delete this._owned[t]):(e.setAttribute(t,n),this._owned[t]=n))}_focusSlotted(){this._slotted&&this._slotted.focus()}render(){let e=!!this.error,n=!!this.leadingIcon,r=!!this.trailingIcon,i=!!this._slotted,a=[`input-wrap`,e?`has-error`:``,n?`has-leading`:``,r?`has-trailing`:``].filter(Boolean).join(` `),o=this._inputId,s=`${o}-error`,c=`${o}-helper`,l=this.required||i&&this._slotted.required;return t.html`
       <div class="field">
         ${this.label?t.html`
           <label
@@ -371,7 +372,7 @@
         </div>
         ${e?t.html`<p class="error-text" id="${s}" role="alert">⚠ ${this.error}</p>`:this.helper?t.html`<p class="helper-text" id="${c}" aria-hidden=${i?`true`:t.nothing}>${this.helper}</p>`:``}
       </div>
-    `}_handleInput(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-input`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_handleChange(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_handleSlottedInput(e){e.target===this._slotted&&this._handleInput(e)}_handleSlottedChange(e){e.target===this._slotted&&this._handleChange(e)}_onKeydown(e){if(e.key!==`Enter`||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;let t=this._control;if(!t||e.composedPath()[0]!==t)return;let n=this._slotted?this._slotted.form:this.form;if(!n)return;let r=o(n);if(this._slotted){if(e.defaultPrevented||r&&s(r))return;e.preventDefault(),this._submitVia(n,r);return}setTimeout(()=>{e.defaultPrevented||this._submitVia(n,r)})}_submitVia(e,t){if(!t){e.requestSubmit();return}t.disabled||t.matches(`:disabled`)||t.click()}};customElements.define(`pastis-input`,c);var l=class extends t.LitElement{static formAssociated=!0;static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},checked:{type:Boolean,reflect:!0},indeterminate:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},required:{type:Boolean,reflect:!0},name:{type:String},value:{type:String},helper:{type:String},labelCase:{type:String,attribute:`label-case`},ariaLabel:{type:String,attribute:`aria-label`},_formDisabled:{state:!0}};static styles=t.css`
+    `}_handleInput(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-input`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_handleChange(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_handleSlottedInput(e){e.target===this._slotted&&this._handleInput(e)}_handleSlottedChange(e){e.target===this._slotted&&this._handleChange(e)}_onKeydown(e){if(e.key!==`Enter`||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;let t=this._control;if(!t||e.composedPath()[0]!==t)return;let n=this._slotted?this._slotted.form:this.form;if(!n)return;let r=c(n);if(this._slotted){if(e.defaultPrevented||r&&l(r))return;e.preventDefault(),this._submitVia(n,r);return}setTimeout(()=>{e.defaultPrevented||this._submitVia(n,r)})}_submitVia(e,t){if(!t){e.requestSubmit();return}t.disabled||t.matches(`:disabled`)||t.click()}};customElements.define(`pastis-input`,u);var d=class extends t.LitElement{static formAssociated=!0;static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},checked:{type:Boolean,reflect:!0},indeterminate:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},required:{type:Boolean,reflect:!0},name:{type:String},value:{type:String},helper:{type:String},labelCase:{type:String,attribute:`label-case`},ariaLabel:{type:String,attribute:`aria-label`},_formDisabled:{state:!0}};static styles=t.css`
     :host { display: inline-flex; align-items: flex-start; position: relative; }
 
     label {
@@ -494,8 +495,8 @@
           </span>
         `:``}
       </label>
-    `}_handleClick(e){if(this.disabled||this._formDisabled){e.preventDefault();return}}_handleChange(e){this.checked=e.target.checked,this.indeterminate=!1,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{checked:this.checked,value:this.value},bubbles:!0,composed:!0}))}};customElements.define(`pastis-checkbox`,l);var u=globalThis,d=e=>e,f=u.trustedTypes,ee=f?f.createPolicy(`lit-html`,{createHTML:e=>e}):void 0,te=`$lit$`,p=`lit$${Math.random().toFixed(9).slice(2)}$`,m=`?`+p,ne=`<${m}>`,h=document,g=()=>h.createComment(``),_=e=>e===null||typeof e!=`object`&&typeof e!=`function`,v=Array.isArray,re=e=>v(e)||typeof e?.[Symbol.iterator]==`function`,y=`[ 	
-\f\r]`,b=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,ie=/-->/g,ae=/>/g,x=RegExp(`>|${y}(?:([^\\s"'>=/]+)(${y}*=${y}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,`g`),S=/'/g,oe=/"/g,se=/^(?:script|style|textarea|title)$/i,C=Symbol.for(`lit-noChange`),w=Symbol.for(`lit-nothing`),ce=new WeakMap,T=h.createTreeWalker(h,129);function le(e,t){if(!v(e)||!e.hasOwnProperty(`raw`))throw Error(`invalid template strings array`);return ee===void 0?t:ee.createHTML(t)}var ue=(e,t)=>{let n=e.length-1,r=[],i,a=t===2?`<svg>`:t===3?`<math>`:``,o=b;for(let t=0;t<n;t++){let n=e[t],s,c,l=-1,u=0;for(;u<n.length&&(o.lastIndex=u,c=o.exec(n),c!==null);)u=o.lastIndex,o===b?c[1]===`!--`?o=ie:c[1]===void 0?c[2]===void 0?c[3]!==void 0&&(o=x):(se.test(c[2])&&(i=RegExp(`</`+c[2],`g`)),o=x):o=ae:o===x?c[0]===`>`?(o=i??b,l=-1):c[1]===void 0?l=-2:(l=o.lastIndex-c[2].length,s=c[1],o=c[3]===void 0?x:c[3]===`"`?oe:S):o===oe||o===S?o=x:o===ie||o===ae?o=b:(o=x,i=void 0);let d=o===x&&e[t+1].startsWith(`/>`)?` `:``;a+=o===b?n+ne:l>=0?(r.push(s),n.slice(0,l)+te+n.slice(l)+p+d):n+p+(l===-2?t:d)}return[le(e,a+(e[n]||`<?>`)+(t===2?`</svg>`:t===3?`</math>`:``)),r]},E=class e{constructor({strings:t,_$litType$:n},r){let i;this.parts=[];let a=0,o=0,s=t.length-1,c=this.parts,[l,u]=ue(t,n);if(this.el=e.createElement(l,r),T.currentNode=this.el.content,n===2||n===3){let e=this.el.content.firstChild;e.replaceWith(...e.childNodes)}for(;(i=T.nextNode())!==null&&c.length<s;){if(i.nodeType===1){if(i.hasAttributes())for(let e of i.getAttributeNames())if(e.endsWith(te)){let t=u[o++],n=i.getAttribute(e).split(p),r=/([.?@])?(.*)/.exec(t);c.push({type:1,index:a,name:r[2],strings:n,ctor:r[1]===`.`?pe:r[1]===`?`?me:r[1]===`@`?he:O}),i.removeAttribute(e)}else e.startsWith(p)&&(c.push({type:6,index:a}),i.removeAttribute(e));if(se.test(i.tagName)){let e=i.textContent.split(p),t=e.length-1;if(t>0){i.textContent=f?f.emptyScript:``;for(let n=0;n<t;n++)i.append(e[n],g()),T.nextNode(),c.push({type:2,index:++a});i.append(e[t],g())}}}else if(i.nodeType===8)if(i.data===m)c.push({type:2,index:a});else{let e=-1;for(;(e=i.data.indexOf(p,e+1))!==-1;)c.push({type:7,index:a}),e+=p.length-1}a++}}static createElement(e,t){let n=h.createElement(`template`);return n.innerHTML=e,n}};function D(e,t,n=e,r){if(t===C)return t;let i=r===void 0?n._$Cl:n._$Co?.[r],a=_(t)?void 0:t._$litDirective$;return i?.constructor!==a&&(i?._$AO?.(!1),a===void 0?i=void 0:(i=new a(e),i._$AT(e,n,r)),r===void 0?n._$Cl=i:(n._$Co??=[])[r]=i),i!==void 0&&(t=D(e,i._$AS(e,t.values),i,r)),t}var de=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:n}=this._$AD,r=(e?.creationScope??h).importNode(t,!0);T.currentNode=r;let i=T.nextNode(),a=0,o=0,s=n[0];for(;s!==void 0;){if(a===s.index){let t;s.type===2?t=new fe(i,i.nextSibling,this,e):s.type===1?t=new s.ctor(i,s.name,s.strings,this,e):s.type===6&&(t=new ge(i,this,e)),this._$AV.push(t),s=n[++o]}a!==s?.index&&(i=T.nextNode(),a++)}return T.currentNode=h,r}p(e){let t=0;for(let n of this._$AV)n!==void 0&&(n.strings===void 0?n._$AI(e[t]):(n._$AI(e,n,t),t+=n.strings.length-2)),t++}},fe=class e{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,n,r){this.type=2,this._$AH=w,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=n,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=D(this,e,t),_(e)?e===w||e==null||e===``?(this._$AH!==w&&this._$AR(),this._$AH=w):e!==this._$AH&&e!==C&&this._(e):e._$litType$===void 0?e.nodeType===void 0?re(e)?this.k(e):this._(e):this.T(e):this.$(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==w&&_(this._$AH)?this._$AA.nextSibling.data=e:this.T(h.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:n}=e,r=typeof n==`number`?this._$AC(e):(n.el===void 0&&(n.el=E.createElement(le(n.h,n.h[0]),this.options)),n);if(this._$AH?._$AD===r)this._$AH.p(t);else{let e=new de(r,this),n=e.u(this.options);e.p(t),this.T(n),this._$AH=e}}_$AC(e){let t=ce.get(e.strings);return t===void 0&&ce.set(e.strings,t=new E(e)),t}k(t){v(this._$AH)||(this._$AH=[],this._$AR());let n=this._$AH,r,i=0;for(let a of t)i===n.length?n.push(r=new e(this.O(g()),this.O(g()),this,this.options)):r=n[i],r._$AI(a),i++;i<n.length&&(this._$AR(r&&r._$AB.nextSibling,i),n.length=i)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){let t=d(e).nextSibling;d(e).remove(),e=t}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},O=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,n,r,i){this.type=1,this._$AH=w,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=i,n.length>2||n[0]!==``||n[1]!==``?(this._$AH=Array(n.length-1).fill(new String),this.strings=n):this._$AH=w}_$AI(e,t=this,n,r){let i=this.strings,a=!1;if(i===void 0)e=D(this,e,t,0),a=!_(e)||e!==this._$AH&&e!==C,a&&(this._$AH=e);else{let r=e,o,s;for(e=i[0],o=0;o<i.length-1;o++)s=D(this,r[n+o],t,o),s===C&&(s=this._$AH[o]),a||=!_(s)||s!==this._$AH[o],s===w?e=w:e!==w&&(e+=(s??``)+i[o+1]),this._$AH[o]=s}a&&!r&&this.j(e)}j(e){e===w?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??``)}},pe=class extends O{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===w?void 0:e}},me=class extends O{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==w)}},he=class extends O{constructor(e,t,n,r,i){super(e,t,n,r,i),this.type=5}_$AI(e,t=this){if((e=D(this,e,t,0)??w)===C)return;let n=this._$AH,r=e===w&&n!==w||e.capture!==n.capture||e.once!==n.once||e.passive!==n.passive,i=e!==w&&(n===w||r);r&&this.element.removeEventListener(this.name,this,n),i&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH==`function`?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},ge=class{constructor(e,t,n){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=n}get _$AU(){return this._$AM._$AU}_$AI(e){D(this,e)}},_e=u.litHtmlPolyfillSupport;_e?.(E,fe),(u.litHtmlVersions??=[]).push(`3.3.2`);var k=e=>e??w,A=class extends t.LitElement{static properties={checked:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},label:{type:String},labelPosition:{type:String,attribute:`label-position`},size:{type:String,reflect:!0},name:{type:String}};static styles=t.css`
+    `}_handleClick(e){if(this.disabled||this._formDisabled){e.preventDefault();return}}_handleChange(e){this.checked=e.target.checked,this.indeterminate=!1,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{checked:this.checked,value:this.value},bubbles:!0,composed:!0}))}};customElements.define(`pastis-checkbox`,d);var f=globalThis,ee=e=>e,p=f.trustedTypes,te=p?p.createPolicy(`lit-html`,{createHTML:e=>e}):void 0,m=`$lit$`,h=`lit$${Math.random().toFixed(9).slice(2)}$`,ne=`?`+h,re=`<${ne}>`,g=document,_=()=>g.createComment(``),v=e=>e===null||typeof e!=`object`&&typeof e!=`function`,y=Array.isArray,ie=e=>y(e)||typeof e?.[Symbol.iterator]==`function`,b=`[ 	
+\f\r]`,x=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,ae=/-->/g,S=/>/g,C=RegExp(`>|${b}(?:([^\\s"'>=/]+)(${b}*=${b}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,`g`),oe=/'/g,se=/"/g,ce=/^(?:script|style|textarea|title)$/i,w=Symbol.for(`lit-noChange`),T=Symbol.for(`lit-nothing`),le=new WeakMap,E=g.createTreeWalker(g,129);function ue(e,t){if(!y(e)||!e.hasOwnProperty(`raw`))throw Error(`invalid template strings array`);return te===void 0?t:te.createHTML(t)}var de=(e,t)=>{let n=e.length-1,r=[],i,a=t===2?`<svg>`:t===3?`<math>`:``,o=x;for(let t=0;t<n;t++){let n=e[t],s,c,l=-1,u=0;for(;u<n.length&&(o.lastIndex=u,c=o.exec(n),c!==null);)u=o.lastIndex,o===x?c[1]===`!--`?o=ae:c[1]===void 0?c[2]===void 0?c[3]!==void 0&&(o=C):(ce.test(c[2])&&(i=RegExp(`</`+c[2],`g`)),o=C):o=S:o===C?c[0]===`>`?(o=i??x,l=-1):c[1]===void 0?l=-2:(l=o.lastIndex-c[2].length,s=c[1],o=c[3]===void 0?C:c[3]===`"`?se:oe):o===se||o===oe?o=C:o===ae||o===S?o=x:(o=C,i=void 0);let d=o===C&&e[t+1].startsWith(`/>`)?` `:``;a+=o===x?n+re:l>=0?(r.push(s),n.slice(0,l)+m+n.slice(l)+h+d):n+h+(l===-2?t:d)}return[ue(e,a+(e[n]||`<?>`)+(t===2?`</svg>`:t===3?`</math>`:``)),r]},D=class e{constructor({strings:t,_$litType$:n},r){let i;this.parts=[];let a=0,o=0,s=t.length-1,c=this.parts,[l,u]=de(t,n);if(this.el=e.createElement(l,r),E.currentNode=this.el.content,n===2||n===3){let e=this.el.content.firstChild;e.replaceWith(...e.childNodes)}for(;(i=E.nextNode())!==null&&c.length<s;){if(i.nodeType===1){if(i.hasAttributes())for(let e of i.getAttributeNames())if(e.endsWith(m)){let t=u[o++],n=i.getAttribute(e).split(h),r=/([.?@])?(.*)/.exec(t);c.push({type:1,index:a,name:r[2],strings:n,ctor:r[1]===`.`?me:r[1]===`?`?he:r[1]===`@`?ge:k}),i.removeAttribute(e)}else e.startsWith(h)&&(c.push({type:6,index:a}),i.removeAttribute(e));if(ce.test(i.tagName)){let e=i.textContent.split(h),t=e.length-1;if(t>0){i.textContent=p?p.emptyScript:``;for(let n=0;n<t;n++)i.append(e[n],_()),E.nextNode(),c.push({type:2,index:++a});i.append(e[t],_())}}}else if(i.nodeType===8)if(i.data===ne)c.push({type:2,index:a});else{let e=-1;for(;(e=i.data.indexOf(h,e+1))!==-1;)c.push({type:7,index:a}),e+=h.length-1}a++}}static createElement(e,t){let n=g.createElement(`template`);return n.innerHTML=e,n}};function O(e,t,n=e,r){if(t===w)return t;let i=r===void 0?n._$Cl:n._$Co?.[r],a=v(t)?void 0:t._$litDirective$;return i?.constructor!==a&&(i?._$AO?.(!1),a===void 0?i=void 0:(i=new a(e),i._$AT(e,n,r)),r===void 0?n._$Cl=i:(n._$Co??=[])[r]=i),i!==void 0&&(t=O(e,i._$AS(e,t.values),i,r)),t}var fe=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:n}=this._$AD,r=(e?.creationScope??g).importNode(t,!0);E.currentNode=r;let i=E.nextNode(),a=0,o=0,s=n[0];for(;s!==void 0;){if(a===s.index){let t;s.type===2?t=new pe(i,i.nextSibling,this,e):s.type===1?t=new s.ctor(i,s.name,s.strings,this,e):s.type===6&&(t=new _e(i,this,e)),this._$AV.push(t),s=n[++o]}a!==s?.index&&(i=E.nextNode(),a++)}return E.currentNode=g,r}p(e){let t=0;for(let n of this._$AV)n!==void 0&&(n.strings===void 0?n._$AI(e[t]):(n._$AI(e,n,t),t+=n.strings.length-2)),t++}},pe=class e{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,n,r){this.type=2,this._$AH=T,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=n,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=O(this,e,t),v(e)?e===T||e==null||e===``?(this._$AH!==T&&this._$AR(),this._$AH=T):e!==this._$AH&&e!==w&&this._(e):e._$litType$===void 0?e.nodeType===void 0?ie(e)?this.k(e):this._(e):this.T(e):this.$(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==T&&v(this._$AH)?this._$AA.nextSibling.data=e:this.T(g.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:n}=e,r=typeof n==`number`?this._$AC(e):(n.el===void 0&&(n.el=D.createElement(ue(n.h,n.h[0]),this.options)),n);if(this._$AH?._$AD===r)this._$AH.p(t);else{let e=new fe(r,this),n=e.u(this.options);e.p(t),this.T(n),this._$AH=e}}_$AC(e){let t=le.get(e.strings);return t===void 0&&le.set(e.strings,t=new D(e)),t}k(t){y(this._$AH)||(this._$AH=[],this._$AR());let n=this._$AH,r,i=0;for(let a of t)i===n.length?n.push(r=new e(this.O(_()),this.O(_()),this,this.options)):r=n[i],r._$AI(a),i++;i<n.length&&(this._$AR(r&&r._$AB.nextSibling,i),n.length=i)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){let t=ee(e).nextSibling;ee(e).remove(),e=t}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},k=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,n,r,i){this.type=1,this._$AH=T,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=i,n.length>2||n[0]!==``||n[1]!==``?(this._$AH=Array(n.length-1).fill(new String),this.strings=n):this._$AH=T}_$AI(e,t=this,n,r){let i=this.strings,a=!1;if(i===void 0)e=O(this,e,t,0),a=!v(e)||e!==this._$AH&&e!==w,a&&(this._$AH=e);else{let r=e,o,s;for(e=i[0],o=0;o<i.length-1;o++)s=O(this,r[n+o],t,o),s===w&&(s=this._$AH[o]),a||=!v(s)||s!==this._$AH[o],s===T?e=T:e!==T&&(e+=(s??``)+i[o+1]),this._$AH[o]=s}a&&!r&&this.j(e)}j(e){e===T?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??``)}},me=class extends k{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===T?void 0:e}},he=class extends k{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==T)}},ge=class extends k{constructor(e,t,n,r,i){super(e,t,n,r,i),this.type=5}_$AI(e,t=this){if((e=O(this,e,t,0)??T)===w)return;let n=this._$AH,r=e===T&&n!==T||e.capture!==n.capture||e.once!==n.once||e.passive!==n.passive,i=e!==T&&(n===T||r);r&&this.element.removeEventListener(this.name,this,n),i&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH==`function`?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},_e=class{constructor(e,t,n){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=n}get _$AU(){return this._$AM._$AU}_$AI(e){O(this,e)}},ve=f.litHtmlPolyfillSupport;ve?.(D,pe),(f.litHtmlVersions??=[]).push(`3.3.2`);var A=e=>e??T,j=class extends t.LitElement{static properties={checked:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},label:{type:String},labelPosition:{type:String,attribute:`label-position`},size:{type:String,reflect:!0},name:{type:String}};static styles=t.css`
     :host { display: inline-flex; align-items: center; }
 
     label {
@@ -516,46 +517,50 @@
 
     input { position: absolute; opacity: 0; width: 0; height: 0; }
 
+    /* Track size, thumb size and the gap between thumb and track edge, per size. */
+    :host { --_track-w: 56px; --_track-h: 28px; --_thumb: 16px; }
+    :host([size="sm"]) { --_track-w: 40px; --_track-h: 22px; --_thumb: 10px; }
+    :host([size="lg"]) { --_track-w: 64px; --_track-h: 32px; --_thumb: 20px; }
+
     .track {
+      --_pad: 2px;
+      /* Inner (padding-box) height minus the thumb, split evenly, so the thumb sits centred
+         and keeps the same distance to the track edge on every side. */
+      --_gap: calc((var(--_track-h) + 2 * var(--_pad) - var(--_thumb)) / 2);
       display: inline-flex;
       align-items: center;
       position: relative;
-      width: 56px;
-      height: 28px;
+      width: var(--_track-w);
+      height: var(--_track-h);
       background: var(--bg-elevated, #383c44);
       border: var(--border-width, 1px) solid var(--pastis-control-border, var(--border-subtle, #383c44));
       border-radius: var(--radius-full, 9999px);
       transition: border-color 120ms ease;
       flex-shrink: 0;
-      padding: 2px;
+      padding: var(--_pad);
     }
-
-    :host([size="sm"]) .track { width: 40px; height: 22px; }
-    :host([size="lg"]) .track { width: 64px; height: 32px; }
 
     :host([checked]) .track { border-color: var(--action-primary, #fcba28); }
 
     .thumb {
       position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
+      top: 50%;
+      left: var(--_gap);
+      width: var(--_thumb);
+      height: var(--_thumb);
       background: var(--text-tertiary, #909498);
       border-radius: 50%;
+      transform: translateY(-50%);
       transition: transform 120ms ease, background 120ms ease;
     }
 
-    :host([size="sm"]) .thumb { width: 10px; height: 10px; }
-    :host([size="lg"]) .thumb { width: 20px; height: 20px; }
-
     :host([checked]) .thumb {
-      transform: translateX(28px);
+      transform: translate(
+        calc(var(--_track-w) + 2 * var(--_pad) - var(--_thumb) - 2 * var(--_gap)),
+        -50%
+      );
       background: var(--action-primary, #fcba28);
     }
-
-    :host([size="sm"][checked]) .thumb { transform: translateX(18px); }
-    :host([size="lg"][checked]) .thumb { transform: translateX(36px); }
 
     input:focus-visible ~ .track {
       outline: 2px solid var(--border-focus, #fcba28);
@@ -573,7 +578,7 @@
           name="${this.name||``}"
           role="switch"
           aria-checked="${this.checked}"
-          aria-label="${k(n)}"
+          aria-label="${A(n)}"
           @change="${this._handleChange}"
         />
         <span class="track" aria-hidden="true">
@@ -581,7 +586,7 @@
         </span>
         ${this.labelPosition===`left`?``:e}
       </label>
-    `}_handleChange(e){if(this.disabled)return;let t=e.target.checked;this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{checked:t},bubbles:!0,composed:!0,cancelable:!0}))?this.checked=t:e.target.checked=this.checked}};customElements.define(`pastis-toggle`,A);var j=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},size:{type:String,reflect:!0},dot:{type:Boolean,reflect:!0},count:{type:Number},max:{type:Number},label:{type:String}};static styles=t.css`
+    `}_handleChange(e){if(this.disabled)return;let t=e.target.checked;this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{checked:t},bubbles:!0,composed:!0,cancelable:!0}))?this.checked=t:e.target.checked=this.checked}};customElements.define(`pastis-toggle`,j);var M=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},size:{type:String,reflect:!0},dot:{type:Boolean,reflect:!0},count:{type:Number},max:{type:Number},label:{type:String}};static styles=t.css`
     :host { display: inline-flex; align-items: center; }
 
     .badge {
@@ -621,22 +626,22 @@
     }
 
     :host([variant="success"]) .badge {
-      color: var(--status-success, #0ba95b);
+      color: var(--text-success, var(--status-success, #0ba95b));
       background: transparent;
     }
 
     :host([variant="warning"]) .badge {
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
       background: transparent;
     }
 
     :host([variant="error"]) .badge {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       background: transparent;
     }
 
     :host([variant="info"]) .badge {
-      color: var(--status-info, #12b5e5);
+      color: var(--text-info, var(--status-info, #12b5e5));
       background: transparent;
     }
 
@@ -675,7 +680,7 @@
       <span class="badge" part="badge">
         ${e===void 0?t.html`<slot></slot>`:e}
       </span>
-    `}};customElements.define(`pastis-badge`,j);var M=class extends t.LitElement{static properties={src:{type:String},alt:{type:String},name:{type:String},size:{type:String,reflect:!0},shape:{type:String,reflect:!0},status:{type:String,reflect:!0},color:{type:String}};static styles=t.css`
+    `}};customElements.define(`pastis-badge`,M);var N=class extends t.LitElement{static properties={src:{type:String},alt:{type:String},name:{type:String},size:{type:String,reflect:!0},shape:{type:String,reflect:!0},status:{type:String,reflect:!0},color:{type:String}};static styles=t.css`
     :host {
       display: inline-flex;
       position: relative;
@@ -753,7 +758,7 @@
         ${this.src?t.html`<img src="${this.src}" alt="${this.alt||this.name||`User avatar`}" />`:this.name?t.html`<span>${this._getInitials()}</span>`:t.html`<span class="icon">👤</span>`}
       </div>
       ${this.status?t.html`<span class="status-dot" aria-hidden="true"></span>`:``}
-    `}};customElements.define(`pastis-avatar`,M);var N=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},padding:{type:String,reflect:!0},hoverable:{type:Boolean,reflect:!0},clickable:{type:Boolean,reflect:!0},selected:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-avatar`,N);var P=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},padding:{type:String,reflect:!0},hoverable:{type:Boolean,reflect:!0},clickable:{type:Boolean,reflect:!0},selected:{type:Boolean,reflect:!0}};static styles=t.css`
     :host {
       display: block;
     }
@@ -1001,7 +1006,7 @@
         </div>
         <slot name="footer" class="card-footer"></slot>
       </div>
-    `}_handleClick(){this.clickable&&this.dispatchEvent(new CustomEvent(`pastis-click`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-card`,N);var P=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},title:{type:String},dismissible:{type:Boolean,reflect:!0},visible:{type:Boolean,reflect:!0},icon:{type:String}};static styles=t.css`
+    `}_handleClick(){this.clickable&&this.dispatchEvent(new CustomEvent(`pastis-click`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-card`,P);var F=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},title:{type:String},dismissible:{type:Boolean,reflect:!0},visible:{type:Boolean,reflect:!0},icon:{type:String}};static styles=t.css`
     :host { display: block; }
     :host([visible="false"]) { display: none; }
 
@@ -1017,20 +1022,20 @@
     }
 
     :host([variant="success"]) .alert {
-      color: var(--status-success, #fcba28);
+      color: var(--text-success, var(--status-success, #fcba28));
     }
 
     :host([variant="warning"]) .alert {
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
     }
 
     :host([variant="error"]) .alert {
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     :host([variant="info"]) .alert,
     :host(:not([variant])) .alert {
-      color: var(--status-info, #fc7428);
+      color: var(--text-info, var(--status-info, #fc7428));
     }
 
     .alert-icon {
@@ -1085,7 +1090,7 @@
           <button class="dismiss-btn" @click="${this._dismiss}" aria-label="Dismiss">✕</button>
         `:``}
       </div>
-    `:t.html``}_dismiss(){this.visible=!1,this.dispatchEvent(new CustomEvent(`pastis-dismiss`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-alert`,P);function F(){let e=document.activeElement;for(;e?.shadowRoot?.activeElement;)e=e.shadowRoot.activeElement;return e}function ve(e){for(let t=F();t;t=t.getRootNode().host)if(t===e||e.contains(t))return!0;return!1}function ye(e){return e.tabIndex<0||e.localName===`slot`||e.localName===`a`&&!e.hasAttribute(`href`)&&!e.hasAttribute(`tabindex`)||e.disabled||e.matches(`:disabled`)||e.inert||e.closest(`[inert]`)?!1:typeof e.checkVisibility==`function`?e.checkVisibility({visibilityProperty:!0}):e.getClientRects().length>0}function be(e){let t=e=>e instanceof HTMLInputElement&&e.type===`radio`&&e.name?e.name:null,n=new Map;for(let r of e){let e=t(r);if(!e)continue;let i=r.form??r.getRootNode(),a=n.get(i)??new Map;n.set(i,a);let o=a.get(e)??[];a.set(e,o),o.push(r)}let r=new Set;for(let e of n.values())for(let t of e.values())r.add(t.find(e=>e.checked)??t[0]);return e.filter(e=>!t(e)||r.has(e))}function*I(e){for(let t of e)if(t instanceof HTMLElement)if(ye(t)&&(yield t),t.localName===`slot`){let e=t.assignedElements({flatten:!0});yield*I(e.length?e:t.children)}else t.shadowRoot?yield*I(t.shadowRoot.children):yield*I(t.children)}var L=class extends t.LitElement{static properties={open:{type:Boolean,reflect:!0},title:{type:String},size:{type:String,reflect:!0},closable:{type:Boolean,reflect:!0},persistent:{type:Boolean,reflect:!0},role:{type:String}};static styles=t.css`
+    `:t.html``}_dismiss(){this.visible=!1,this.dispatchEvent(new CustomEvent(`pastis-dismiss`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-alert`,F);function I(){let e=document.activeElement;for(;e?.shadowRoot?.activeElement;)e=e.shadowRoot.activeElement;return e}function ye(e){for(let t=I();t;t=t.getRootNode().host)if(t===e||e.contains(t))return!0;return!1}function be(e){return e.tabIndex<0||e.localName===`slot`||e.localName===`a`&&!e.hasAttribute(`href`)&&!e.hasAttribute(`tabindex`)||e.disabled||e.matches(`:disabled`)||e.inert||e.closest(`[inert]`)?!1:typeof e.checkVisibility==`function`?e.checkVisibility({visibilityProperty:!0}):e.getClientRects().length>0}function xe(e){let t=e=>e instanceof HTMLInputElement&&e.type===`radio`&&e.name?e.name:null,n=new Map;for(let r of e){let e=t(r);if(!e)continue;let i=r.form??r.getRootNode(),a=n.get(i)??new Map;n.set(i,a);let o=a.get(e)??[];a.set(e,o),o.push(r)}let r=new Set;for(let e of n.values())for(let t of e.values())r.add(t.find(e=>e.checked)??t[0]);return e.filter(e=>!t(e)||r.has(e))}function*L(e){for(let t of e)if(t instanceof HTMLElement)if(be(t)&&(yield t),t.localName===`slot`){let e=t.assignedElements({flatten:!0});yield*L(e.length?e:t.children)}else t.shadowRoot?yield*L(t.shadowRoot.children):yield*L(t.children)}var R=class extends t.LitElement{static properties={open:{type:Boolean,reflect:!0},title:{type:String},size:{type:String,reflect:!0},closable:{type:Boolean,reflect:!0},persistent:{type:Boolean,reflect:!0},role:{type:String}};static styles=t.css`
     :host { display: contents; }
     :host(:not([open])) { display: none; }
 
@@ -1195,7 +1200,7 @@
       justify-content: flex-end;
       flex-shrink: 0;
     }
-  `;constructor(){super(),this.open=!1,this.closable=!0,this.persistent=!1,this.size=`md`,this.role=`dialog`,this._boundKeydown=this._handleKeydown.bind(this),this._previousFocus=null,this._dialogFocus=null,this._openGeneration=0}connectedCallback(){super.connectedCallback(),document.addEventListener(`keydown`,this._boundKeydown),this.open&&this.hasUpdated&&this.updateComplete.then(()=>{if(!this.open||!this.isConnected)return;let e=this._dialog;e&&!e.matches(`:modal`)&&(e.removeAttribute(`open`),e.showModal()),document.body.style.overflow=`hidden`,this._focusInitial()})}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener(`keydown`,this._boundKeydown),this.open&&(document.body.style.overflow=``)}attributeChangedCallback(e,t,n){if(e!==`role`){super.attributeChangedCallback(e,t,n);return}this._consumingRole||(this.role=n??`dialog`,n!==null&&(this._consumingRole=!0,this.removeAttribute(`role`),this._consumingRole=!1))}get _dialog(){return this.shadowRoot?.querySelector(`dialog`)??null}_getFocusableElements(){let e=this.shadowRoot?.querySelector(`.dialog`);return e?be([...I(e.children)]):[]}willUpdate(e){e.has(`open`)&&!this.open&&this._dialog?.close()}updated(e){if(e.has(`open`))if(this._openGeneration++,this.open){this._previousFocus=F(),document.body.style.overflow=`hidden`;let e=this._dialog;e&&!e.open&&e.isConnected&&e.showModal(),this._dialogFocus=F(),this._focusInitialWhenReady()}else e.get(`open`)&&(document.body.style.overflow=``,this._previousFocus?.isConnected&&F()!==this._previousFocus&&this._previousFocus.focus(),this._previousFocus=null,this._dialogFocus=null)}async _focusInitialWhenReady(){let e=this._openGeneration,t=[...this.querySelectorAll(`*`)].map(e=>e.updateComplete).filter(e=>e&&typeof e.then==`function`);if(t.length&&await Promise.all(t),e!==this._openGeneration||!this.open||!this.isConnected)return;let n=F();n&&(this.contains(n)||this.shadowRoot.contains(n)||this.contains(n.getRootNode().host))&&n!==this._dialogFocus&&n!==this._dialog||this._focusInitial()}_focusInitial(){let e=this._getFocusableElements().filter(e=>e.getRootNode()!==this.shadowRoot),t=[...this.querySelectorAll(`[autofocus]`),...e,this.shadowRoot.querySelector(`.close-btn`),this.shadowRoot.querySelector(`.modal-body`)];for(let e of t)if(e&&(e.focus(),ve(e)))return}render(){if(!this.open)return t.html``;let e=this.role===`alertdialog`?`alertdialog`:`dialog`;return t.html`
+  `;constructor(){super(),this.open=!1,this.closable=!0,this.persistent=!1,this.size=`md`,this.role=`dialog`,this._boundKeydown=this._handleKeydown.bind(this),this._previousFocus=null,this._dialogFocus=null,this._openGeneration=0}connectedCallback(){super.connectedCallback(),document.addEventListener(`keydown`,this._boundKeydown),this.open&&this.hasUpdated&&this.updateComplete.then(()=>{if(!this.open||!this.isConnected)return;let e=this._dialog;e&&!e.matches(`:modal`)&&(e.removeAttribute(`open`),e.showModal()),document.body.style.overflow=`hidden`,this._focusInitial()})}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener(`keydown`,this._boundKeydown),this.open&&(document.body.style.overflow=``)}attributeChangedCallback(e,t,n){if(e!==`role`){super.attributeChangedCallback(e,t,n);return}this._consumingRole||(this.role=n??`dialog`,n!==null&&(this._consumingRole=!0,this.removeAttribute(`role`),this._consumingRole=!1))}get _dialog(){return this.shadowRoot?.querySelector(`dialog`)??null}_getFocusableElements(){let e=this.shadowRoot?.querySelector(`.dialog`);return e?xe([...L(e.children)]):[]}willUpdate(e){e.has(`open`)&&!this.open&&this._dialog?.close()}updated(e){if(e.has(`open`))if(this._openGeneration++,this.open){this._previousFocus=I(),document.body.style.overflow=`hidden`;let e=this._dialog;e&&!e.open&&e.isConnected&&e.showModal(),this._dialogFocus=I(),this._focusInitialWhenReady()}else e.get(`open`)&&(document.body.style.overflow=``,this._previousFocus?.isConnected&&I()!==this._previousFocus&&this._previousFocus.focus(),this._previousFocus=null,this._dialogFocus=null)}async _focusInitialWhenReady(){let e=this._openGeneration,t=[...this.querySelectorAll(`*`)].map(e=>e.updateComplete).filter(e=>e&&typeof e.then==`function`);if(t.length&&await Promise.all(t),e!==this._openGeneration||!this.open||!this.isConnected)return;let n=I();n&&(this.contains(n)||this.shadowRoot.contains(n)||this.contains(n.getRootNode().host))&&n!==this._dialogFocus&&n!==this._dialog||this._focusInitial()}_focusInitial(){let e=this._getFocusableElements().filter(e=>e.getRootNode()!==this.shadowRoot),t=[...this.querySelectorAll(`[autofocus]`),...e,this.shadowRoot.querySelector(`.close-btn`),this.shadowRoot.querySelector(`.modal-body`)];for(let e of t)if(e&&(e.focus(),ye(e)))return}render(){if(!this.open)return t.html``;let e=this.role===`alertdialog`?`alertdialog`:`dialog`;return t.html`
       <dialog
         class="backdrop"
         @click="${this._handleBackdropClick}"
@@ -1221,7 +1226,7 @@
           <slot name="footer" class="modal-footer"></slot>
         </div>
       </dialog>
-    `}_handleBackdropClick(e){e.target===e.currentTarget&&(this.persistent||this.close())}_handleKeydown(e){!this.open||e.key!==`Escape`||e.defaultPrevented||(e.preventDefault(),this.persistent||this.close())}_handleCancel(e){e.preventDefault(),this.persistent||this.close()}_handleNativeClose(e){e.target!==this._dialog||e.target.open||this.open&&this.close()}_handleTab(e){if(e.key!==`Tab`||e.altKey||e.ctrlKey||e.metaKey)return;let t=this._getFocusableElements();if(!t.length){e.preventDefault();return}let n=t[0],r=t[t.length-1],i=F(),a=t.includes(i);e.shiftKey&&(i===n||!a)?(e.preventDefault(),r.focus()):!e.shiftKey&&(i===r||!a)&&(e.preventDefault(),n.focus())}open_(){this.open=!0,this.dispatchEvent(new CustomEvent(`pastis-open`,{bubbles:!0,composed:!0}))}close(){this.open=!1,this.dispatchEvent(new CustomEvent(`pastis-close`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-modal`,L);var R=class extends t.LitElement{static properties={message:{type:String},variant:{type:String,reflect:!0},duration:{type:Number},position:{type:String,reflect:!0},visible:{type:Boolean,reflect:!0},title:{type:String},dismissible:{type:Boolean,reflect:!0},_hiding:{state:!0}};static styles=t.css`
+    `}_handleBackdropClick(e){e.target===e.currentTarget&&(this.persistent||this.close())}_handleKeydown(e){!this.open||e.key!==`Escape`||e.defaultPrevented||(e.preventDefault(),this.persistent||this.close())}_handleCancel(e){e.preventDefault(),this.persistent||this.close()}_handleNativeClose(e){e.target!==this._dialog||e.target.open||this.open&&this.close()}_handleTab(e){if(e.key!==`Tab`||e.altKey||e.ctrlKey||e.metaKey)return;let t=this._getFocusableElements();if(!t.length){e.preventDefault();return}let n=t[0],r=t[t.length-1],i=I(),a=t.includes(i);e.shiftKey&&(i===n||!a)?(e.preventDefault(),r.focus()):!e.shiftKey&&(i===r||!a)&&(e.preventDefault(),n.focus())}open_(){this.open=!0,this.dispatchEvent(new CustomEvent(`pastis-open`,{bubbles:!0,composed:!0}))}close(){this.open=!1,this.dispatchEvent(new CustomEvent(`pastis-close`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-modal`,R);var z=class extends t.LitElement{static properties={message:{type:String},variant:{type:String,reflect:!0},duration:{type:Number},position:{type:String,reflect:!0},visible:{type:Boolean,reflect:!0},title:{type:String},dismissible:{type:Boolean,reflect:!0},_hiding:{state:!0}};static styles=t.css`
     :host { display: block; }
 
     .toast-container {
@@ -1263,11 +1268,11 @@
       opacity: 0;
     }
 
-    :host([variant="success"]) .toast { color: var(--status-success, #fcba28); }
-    :host([variant="error"]) .toast { color: var(--status-error, #f0505e); }
-    :host([variant="warning"]) .toast { color: var(--status-warning, #fcba28); }
+    :host([variant="success"]) .toast { color: var(--text-success, var(--status-success, #fcba28)); }
+    :host([variant="error"]) .toast { color: var(--text-error, var(--status-error, #f0505e)); }
+    :host([variant="warning"]) .toast { color: var(--text-warning, var(--status-warning, #fcba28)); }
     :host([variant="info"]) .toast,
-    :host(:not([variant])) .toast { color: var(--status-info, #fc7428); }
+    :host(:not([variant])) .toast { color: var(--text-info, var(--status-info, #fc7428)); }
     :host([variant="default"]) .toast {
       color: var(--text-primary, #f9f4da);
     }
@@ -1337,7 +1342,7 @@
           `:``}
         </div>
       </div>
-    `:t.html``}};customElements.define(`pastis-toast`,R);var z=class extends t.LitElement{static properties={size:{type:String,reflect:!0},color:{type:String},variant:{type:String,reflect:!0},label:{type:String}};static styles=t.css`
+    `:t.html``}};customElements.define(`pastis-toast`,z);var Se=class extends t.LitElement{static properties={size:{type:String,reflect:!0},color:{type:String},variant:{type:String,reflect:!0},label:{type:String}};static styles=t.css`
     :host { display: inline-flex; align-items: center; justify-content: center; }
 
     .spinner-wrap {
@@ -1427,7 +1432,7 @@
         ${this.label?t.html`<span class="label">${this.label}</span>`:``}
         <slot></slot>
       </div>
-    `}};customElements.define(`pastis-spinner`,z);var xe=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},width:{type:String},height:{type:String},lines:{type:Number},animated:{type:Boolean,reflect:!0},borderRadius:{type:String,attribute:`border-radius`}};static styles=t.css`
+    `}};customElements.define(`pastis-spinner`,Se);var Ce=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},width:{type:String},height:{type:String},lines:{type:Number},animated:{type:Boolean,reflect:!0},borderRadius:{type:String,attribute:`border-radius`}};static styles=t.css`
     :host { display: block; }
 
     .skeleton {
@@ -1477,7 +1482,7 @@
             ></div>
           `)}
         </div>
-      `;let e=[this.width?`width:${this.width}`:``,this.height?`height:${this.height}`:``,this.borderRadius?`border-radius:${this.borderRadius}`:``].filter(Boolean).join(`;`);if(this.variant===`circle`){let e=this.width||this.height||`40px`;return t.html`<div class="skeleton" style="width:${e};height:${e};border-radius:50%${this.borderRadius?`;border-radius:`+this.borderRadius:``}" part="skeleton"></div>`}return t.html`<div class="skeleton" style="${e||`width:100%;height:16px`}" part="skeleton"></div>`}};customElements.define(`pastis-skeleton`,xe);var Se=class extends t.LitElement{static properties={content:{type:String},position:{type:String,reflect:!0},visible:{type:Boolean,reflect:!0},delay:{type:Number},maxWidth:{type:String,attribute:`max-width`},variant:{type:String,reflect:!0}};static styles=t.css`
+      `;let e=[this.width?`width:${this.width}`:``,this.height?`height:${this.height}`:``,this.borderRadius?`border-radius:${this.borderRadius}`:``].filter(Boolean).join(`;`);if(this.variant===`circle`){let e=this.width||this.height||`40px`;return t.html`<div class="skeleton" style="width:${e};height:${e};border-radius:50%${this.borderRadius?`;border-radius:`+this.borderRadius:``}" part="skeleton"></div>`}return t.html`<div class="skeleton" style="${e||`width:100%;height:16px`}" part="skeleton"></div>`}};customElements.define(`pastis-skeleton`,Ce);var we=class extends t.LitElement{static properties={content:{type:String},position:{type:String,reflect:!0},visible:{type:Boolean,reflect:!0},delay:{type:Number},maxWidth:{type:String,attribute:`max-width`},variant:{type:String,reflect:!0}};static styles=t.css`
     :host { display: inline-flex; position: relative; }
 
     .trigger { display: contents; }
@@ -1561,7 +1566,7 @@
         ${this.content||``}
         <slot name="content"></slot>
       </div>
-    `}_show(){clearTimeout(this._hideTimer),this._showTimer=setTimeout(()=>{this.visible=!0},this.delay)}_hide(){clearTimeout(this._showTimer),this._hideTimer=setTimeout(()=>{this.visible=!1},100)}};customElements.define(`pastis-tooltip`,Se);var Ce=class extends t.LitElement{static properties={label:{type:String},placeholder:{type:String},options:{type:Array},value:{type:String,reflect:!0},open:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},searchable:{type:Boolean,reflect:!0},multiple:{type:Boolean,reflect:!0},size:{type:String,reflect:!0},error:{type:String}};static styles=t.css`
+    `}_show(){clearTimeout(this._hideTimer),this._showTimer=setTimeout(()=>{this.visible=!0},this.delay)}_hide(){clearTimeout(this._showTimer),this._hideTimer=setTimeout(()=>{this.visible=!1},100)}};customElements.define(`pastis-tooltip`,we);var Te=class extends t.LitElement{static properties={label:{type:String},placeholder:{type:String},options:{type:Array},value:{type:String,reflect:!0},open:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},searchable:{type:Boolean,reflect:!0},multiple:{type:Boolean,reflect:!0},size:{type:String,reflect:!0},error:{type:String}};static styles=t.css`
     :host { display: block; background: var(--bg-primary, #0d0d0d); }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
@@ -1710,7 +1715,7 @@
     .error-text {
       font-size: 11px;
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       text-transform: var(--pastis-label-case, uppercase);
       letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
@@ -1772,7 +1777,7 @@
         </div>
         ${this.error?t.html`<span class="error-text">⚠ ${this.error}</span>`:``}
       </div>
-    `}};customElements.define(`pastis-dropdown`,Ce);var we=class extends t.LitElement{static properties={tabs:{type:Array},active:{type:String,reflect:!0},variant:{type:String,reflect:!0},size:{type:String,reflect:!0},fullWidth:{type:Boolean,attribute:`full-width`,reflect:!0},labelCase:{type:String,attribute:`label-case`,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-dropdown`,Te);var Ee=class extends t.LitElement{static properties={tabs:{type:Array},active:{type:String,reflect:!0},variant:{type:String,reflect:!0},size:{type:String,reflect:!0},fullWidth:{type:Boolean,attribute:`full-width`,reflect:!0},labelCase:{type:String,attribute:`label-case`,reflect:!0}};static styles=t.css`
     :host { display: block; }
 
     .tabs-container { display: flex; flex-direction: column; }
@@ -1923,7 +1928,7 @@
           ${e?.content?t.html`${e.content}`:t.html`<slot name="${this.active}"></slot>`}
         </div>
       </div>
-    `}};customElements.define(`pastis-tabs`,we);var Te=class extends t.LitElement{static properties={items:{type:Array},multiple:{type:Boolean,reflect:!0},variant:{type:String,reflect:!0},openItems:{type:Array,attribute:!1}};static styles=t.css`
+    `}};customElements.define(`pastis-tabs`,Ee);var De=class extends t.LitElement{static properties={items:{type:Array},multiple:{type:Boolean,reflect:!0},variant:{type:String,reflect:!0},openItems:{type:Array,attribute:!1}};static styles=t.css`
     :host { display: block; }
 
     .accordion {
@@ -2060,7 +2065,7 @@
           </div>
         `)}
       </div>
-    `}};customElements.define(`pastis-accordion`,Te);var Ee=class extends t.LitElement{static properties={items:{type:Array},separator:{type:String},maxItems:{type:Number,attribute:`max-items`}};static styles=t.css`
+    `}};customElements.define(`pastis-accordion`,De);var Oe=class extends t.LitElement{static properties={items:{type:Array},separator:{type:String},maxItems:{type:Number,attribute:`max-items`}};static styles=t.css`
     :host { display: block; }
 
     nav {
@@ -2154,7 +2159,7 @@
             `})}
         </ol>
       </nav>
-    `}};customElements.define(`pastis-breadcrumb`,Ee);var De=class extends t.LitElement{static properties={total:{type:Number},page:{type:Number,reflect:!0},pageSize:{type:Number,attribute:`page-size`},siblingCount:{type:Number,attribute:`sibling-count`},variant:{type:String,reflect:!0},showInfo:{type:Boolean,attribute:`show-info`}};static styles=t.css`
+    `}};customElements.define(`pastis-breadcrumb`,Oe);var ke=class extends t.LitElement{static properties={total:{type:Number},page:{type:Number,reflect:!0},pageSize:{type:Number,attribute:`page-size`},siblingCount:{type:Number,attribute:`sibling-count`},variant:{type:String,reflect:!0},showInfo:{type:Boolean,attribute:`show-info`}};static styles=t.css`
     :host { display: block; }
 
     .pagination {
@@ -2296,7 +2301,7 @@
           `:``}
         </div>
       </nav>
-    `}};customElements.define(`pastis-pagination`,De);var Oe=class extends t.LitElement{static properties={value:{type:Number,reflect:!0},max:{type:Number},variant:{type:String,reflect:!0},size:{type:String,reflect:!0},color:{type:String},label:{type:String},labelHidden:{type:Boolean,attribute:`label-hidden`,reflect:!0},showValue:{type:Boolean,attribute:`show-value`,reflect:!0},animated:{type:Boolean,reflect:!0},indeterminate:{type:Boolean,reflect:!0},radius:{type:Number},strokeWidth:{type:Number,attribute:`stroke-width`}};static styles=t.css`
+    `}};customElements.define(`pastis-pagination`,ke);var Ae=class extends t.LitElement{static properties={value:{type:Number,reflect:!0},max:{type:Number},variant:{type:String,reflect:!0},size:{type:String,reflect:!0},color:{type:String},label:{type:String},labelHidden:{type:Boolean,attribute:`label-hidden`,reflect:!0},showValue:{type:Boolean,attribute:`show-value`,reflect:!0},animated:{type:Boolean,reflect:!0},indeterminate:{type:Boolean,reflect:!0},radius:{type:Number},strokeWidth:{type:Number,attribute:`stroke-width`}};static styles=t.css`
     :host { display: block; }
 
     .progress-wrap {
@@ -2456,7 +2461,7 @@
           ></div>
         </div>
       </div>
-    `}};customElements.define(`pastis-progress`,Oe);var ke=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},size:{type:String,reflect:!0},removable:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},icon:{type:String},color:{type:String}};static styles=t.css`
+    `}};customElements.define(`pastis-progress`,Ae);var je=class extends t.LitElement{static properties={variant:{type:String,reflect:!0},size:{type:String,reflect:!0},removable:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},icon:{type:String},color:{type:String}};static styles=t.css`
     :host { display: inline-flex; align-items: center; }
 
     .tag {
@@ -2493,22 +2498,22 @@
 
     :host([variant="success"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-success, #fcba28);
+      color: var(--text-success, var(--status-success, #fcba28));
     }
 
     :host([variant="warning"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-warning, #fcba28);
+      color: var(--text-warning, var(--status-warning, #fcba28));
     }
 
     :host([variant="error"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     :host([variant="info"]) .tag {
       background: var(--bg-primary, #0d0d0d);
-      color: var(--status-info, #fc7428);
+      color: var(--text-info, var(--status-info, #fc7428));
     }
 
     :host([variant="solid"]) .tag {
@@ -2563,7 +2568,7 @@
           >✕</button>
         `:``}
       </span>
-    `}_remove(e){e.stopPropagation(),this.dispatchEvent(new CustomEvent(`pastis-remove`,{bubbles:!0,composed:!0,detail:{value:this.textContent.trim()}}))}};customElements.define(`pastis-tag`,ke);var Ae=class extends t.LitElement{static properties={orientation:{type:String,reflect:!0},variant:{type:String,reflect:!0},label:{type:String},spacing:{type:String,reflect:!0},color:{type:String},thickness:{type:String}};static styles=t.css`
+    `}_remove(e){e.stopPropagation(),this.dispatchEvent(new CustomEvent(`pastis-remove`,{bubbles:!0,composed:!0,detail:{value:this.textContent.trim()}}))}};customElements.define(`pastis-tag`,je);var Me=class extends t.LitElement{static properties={orientation:{type:String,reflect:!0},variant:{type:String,reflect:!0},label:{type:String},spacing:{type:String,reflect:!0},color:{type:String},thickness:{type:String}};static styles=t.css`
     :host { display: block; }
 
     :host([orientation="vertical"]) {
@@ -2660,7 +2665,7 @@
         ${this.label?t.html`<span class="label">${this.label}</span>`:t.html`<slot></slot>`}
         ${n?t.html`<span class="line" style="${e}"></span>`:``}
       </div>
-    `}};customElements.define(`pastis-divider`,Ae);var je=class extends t.LitElement{static properties={heading:{type:String},subheading:{type:String},cta:{type:String},ctaSecondary:{type:String,attribute:`cta-secondary`},image:{type:String},imageAlt:{type:String,attribute:`image-alt`},align:{type:String,reflect:!0},variant:{type:String,reflect:!0},badge:{type:String},fullHeight:{type:Boolean,attribute:`full-height`,reflect:!0},bgColor:{type:String,attribute:`bg-color`},gradient:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-divider`,Me);var Ne=class extends t.LitElement{static properties={heading:{type:String},subheading:{type:String},cta:{type:String},ctaSecondary:{type:String,attribute:`cta-secondary`},image:{type:String},imageAlt:{type:String,attribute:`image-alt`},align:{type:String,reflect:!0},variant:{type:String,reflect:!0},badge:{type:String},fullHeight:{type:Boolean,attribute:`full-height`,reflect:!0},bgColor:{type:String,attribute:`bg-color`},gradient:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; }
 
     .hero {
@@ -2836,7 +2841,7 @@
           `:t.html`<slot name="image"></slot>`}
         </div>
       </section>
-    `}};customElements.define(`pastis-hero`,je);var Me=class extends t.LitElement{static properties={placeholder:{type:String},value:{type:String,reflect:!0},suggestions:{type:Array},loading:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},size:{type:String,reflect:!0},open:{type:Boolean,reflect:!0},label:{type:String},minChars:{type:Number,attribute:`min-chars`},noResultsText:{type:String,attribute:`no-results-text`}};static styles=t.css`
+    `}};customElements.define(`pastis-hero`,Ne);var Pe=class extends t.LitElement{static properties={placeholder:{type:String},value:{type:String,reflect:!0},suggestions:{type:Array},loading:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},size:{type:String,reflect:!0},open:{type:Boolean,reflect:!0},label:{type:String},minChars:{type:Number,attribute:`min-chars`},noResultsText:{type:String,attribute:`no-results-text`}};static styles=t.css`
     :host { display: block; }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
@@ -3010,7 +3015,7 @@
             aria-expanded="${this.open}"
             aria-autocomplete="list"
             aria-controls="${this._listboxId}"
-            aria-activedescendant="${k(this._focusedIndex>=0?this._optionId(this._focusedIndex):void 0)}"
+            aria-activedescendant="${A(this._focusedIndex>=0?this._optionId(this._focusedIndex):void 0)}"
             @input="${this._handleInput}"
             @focus="${()=>{this.value.length>=this.minChars&&(this.open=!0)}}"
             @keydown="${this._handleKeydown}"
@@ -3042,7 +3047,7 @@
           `:``}
         </div>
       </div>
-    `}};customElements.define(`pastis-search`,Me);var Ne=class extends t.LitElement{static properties={open:{type:Boolean,reflect:!0},position:{type:String,reflect:!0},title:{type:String},size:{type:String,reflect:!0},closable:{type:Boolean,reflect:!0},persistent:{type:Boolean,reflect:!0},overlay:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-search`,Pe);var Fe=class extends t.LitElement{static properties={open:{type:Boolean,reflect:!0},position:{type:String,reflect:!0},title:{type:String},size:{type:String,reflect:!0},closable:{type:Boolean,reflect:!0},persistent:{type:Boolean,reflect:!0},overlay:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: contents; }
 
     .backdrop {
@@ -3194,7 +3199,7 @@
           <slot name="footer" class="drawer-footer"></slot>
         </div>
       </div>
-    `:t.html``}};customElements.define(`pastis-drawer`,Ne);var Pe=class extends t.LitElement{static properties={accept:{type:String},multiple:{type:Boolean,reflect:!0},maxSize:{type:Number,attribute:`max-size`},disabled:{type:Boolean,reflect:!0},label:{type:String},helper:{type:String},dragover:{type:Boolean,reflect:!0},files:{type:Array,attribute:!1},variant:{type:String,reflect:!0},error:{type:String,attribute:!1},maxFiles:{type:Number,attribute:`max-files`}};static styles=t.css`
+    `:t.html``}};customElements.define(`pastis-drawer`,Fe);var Ie=class extends t.LitElement{static properties={accept:{type:String},multiple:{type:Boolean,reflect:!0},maxSize:{type:Number,attribute:`max-size`},disabled:{type:Boolean,reflect:!0},label:{type:String},helper:{type:String},dragover:{type:Boolean,reflect:!0},files:{type:Array,attribute:!1},variant:{type:String,reflect:!0},error:{type:String,attribute:!1},maxFiles:{type:Number,attribute:`max-files`}};static styles=t.css`
     :host { display: block; }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
@@ -3317,7 +3322,7 @@
       transition: color 120ms ease, border-color 120ms ease;
     }
 
-    .remove-file:hover { color: var(--status-error, #f0505e); border-color: var(--status-error, #f0505e); }
+    .remove-file:hover { color: var(--text-error, var(--status-error, #f0505e)); border-color: var(--status-error, #f0505e); }
 
     .error-text {
       font-size: 11px;
@@ -3325,7 +3330,7 @@
       font-weight: var(--pastis-label-weight, 700);
       text-transform: var(--pastis-label-case, uppercase);
       letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
     }
 
     .helper-text {
@@ -3404,7 +3409,7 @@
         ${this.error?t.html`<p class="error-text" aria-live="polite" role="alert">⚠ ${this.error}</p>`:``}
         ${this.helper&&!this.error?t.html`<p class="helper-text">${this.helper}</p>`:``}
       </div>
-    `}};customElements.define(`pastis-file-upload`,Pe);var Fe=class extends t.LitElement{static properties={visible:{type:Boolean,reflect:!0},position:{type:String,reflect:!0},title:{type:String},message:{type:String},acceptText:{type:String,attribute:`accept-text`},rejectText:{type:String,attribute:`reject-text`},settingsText:{type:String,attribute:`settings-text`},privacyUrl:{type:String,attribute:`privacy-url`},showSettings:{type:Boolean,attribute:`show-settings`,reflect:!0},categories:{type:Array},_showDetails:{type:Boolean,attribute:!1}};static styles=t.css`
+    `}};customElements.define(`pastis-file-upload`,Ie);var Le=class extends t.LitElement{static properties={visible:{type:Boolean,reflect:!0},position:{type:String,reflect:!0},title:{type:String},message:{type:String},acceptText:{type:String,attribute:`accept-text`},rejectText:{type:String,attribute:`reject-text`},settingsText:{type:String,attribute:`settings-text`},privacyUrl:{type:String,attribute:`privacy-url`},showSettings:{type:Boolean,attribute:`show-settings`,reflect:!0},categories:{type:Array},_showDetails:{type:Boolean,attribute:!1}};static styles=t.css`
     :host { display: block; }
     :host(:not([visible])) { display: none; }
 
@@ -3622,7 +3627,7 @@
           </div>
         `}
       </div>
-    `}};customElements.define(`pastis-cookie-banner`,Fe);var Ie=class extends t.LitElement{static properties={label:{type:String},value:{type:String},name:{type:String},checked:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},helper:{type:String}};static styles=t.css`
+    `}};customElements.define(`pastis-cookie-banner`,Le);var Re=class extends t.LitElement{static properties={label:{type:String},value:{type:String},name:{type:String},checked:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},helper:{type:String}};static styles=t.css`
     :host { display: block; }
 
     label {
@@ -3698,7 +3703,7 @@
           </span>
         `:``}
       </label>
-    `}_handleChange(e){this.checked=e.target.checked,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{checked:this.checked,value:this.value},bubbles:!0,composed:!0}))}_handleKey(e){(e.key===` `||e.key===`Enter`)&&(e.preventDefault(),this.disabled||(this.checked=!0,this._handleChange({target:{checked:!0}})))}};customElements.define(`pastis-radio`,Ie);var Le=class extends t.LitElement{static properties={label:{type:String},value:{type:String},delta:{type:String},trend:{type:String},icon:{type:String},variant:{type:String,reflect:!0}};static styles=t.css`
+    `}_handleChange(e){this.checked=e.target.checked,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{checked:this.checked,value:this.value},bubbles:!0,composed:!0}))}_handleKey(e){(e.key===` `||e.key===`Enter`)&&(e.preventDefault(),this.disabled||(this.checked=!0,this._handleChange({target:{checked:!0}})))}};customElements.define(`pastis-radio`,Re);var ze=class extends t.LitElement{static properties={label:{type:String},value:{type:String},delta:{type:String},trend:{type:String},icon:{type:String},variant:{type:String,reflect:!0}};static styles=t.css`
     :host { display: block; }
 
     .stat-card {
@@ -3760,8 +3765,8 @@
       text-transform: var(--pastis-label-case, uppercase);
     }
 
-    .trend-up   { color: var(--status-success, #fcba28); }
-    .trend-down { color: var(--status-error, #f0505e); }
+    .trend-up   { color: var(--text-success, var(--status-success, #fcba28)); }
+    .trend-down { color: var(--text-error, var(--status-error, #f0505e)); }
     .trend-neutral { color: var(--text-tertiary, #909498); }
 
     .delta-label { color: var(--text-tertiary, #909498); }
@@ -3779,7 +3784,7 @@
           </div>
         `:``}
       </div>
-    `}};customElements.define(`pastis-stat-card`,Le);var Re=class extends t.LitElement{static properties={columns:{type:Array},rows:{type:Array},selectable:{type:Boolean,reflect:!0},selected:{type:Array},striped:{type:Boolean,reflect:!0},hoverable:{type:Boolean,reflect:!0},loading:{type:Boolean,reflect:!0},emptyText:{type:String}};static styles=t.css`
+    `}};customElements.define(`pastis-stat-card`,ze);var Be=class extends t.LitElement{static properties={columns:{type:Array},rows:{type:Array},selectable:{type:Boolean,reflect:!0},selected:{type:Array},striped:{type:Boolean,reflect:!0},hoverable:{type:Boolean,reflect:!0},loading:{type:Boolean,reflect:!0},emptyText:{type:String}};static styles=t.css`
     :host { display: block; overflow-x: auto; }
 
     table {
@@ -3934,7 +3939,7 @@
           `)}
         </tbody>
       </table>
-    `}};customElements.define(`pastis-table`,Re);var ze=class extends t.LitElement{static properties={code:{type:String},language:{type:String},filename:{type:String},copyable:{type:Boolean,reflect:!0},lineNumbers:{type:Boolean,reflect:!0},_copied:{type:Boolean,state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-table`,Be);var Ve=class extends t.LitElement{static properties={code:{type:String},language:{type:String},filename:{type:String},copyable:{type:Boolean,reflect:!0},lineNumbers:{type:Boolean,reflect:!0},_copied:{type:Boolean,state:!0}};static styles=t.css`
     :host { display: block; }
 
     .code-block {
@@ -4059,7 +4064,7 @@
           </slot></pre>
         </div>
       </div>
-    `}};customElements.define(`pastis-code-block`,ze);var Be=class extends t.LitElement{static properties={icon:{type:String},heading:{type:String},body:{type:String},cta:{type:String},ctaSecondary:{type:String},variant:{type:String,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-code-block`,Ve);var He=class extends t.LitElement{static properties={icon:{type:String},heading:{type:String},body:{type:String},cta:{type:String},ctaSecondary:{type:String},variant:{type:String,reflect:!0}};static styles=t.css`
     :host { display: block; }
 
     .empty-state {
@@ -4143,7 +4148,7 @@
     /* secondary CTA hover shadow */
     .cta-secondary:hover { box-shadow: var(--pastis-offset-shadow, 4px 4px 0) var(--action-primary, #fcba28); }
 
-    :host([variant="error"]) .heading { color: var(--status-error, #f0505e); }
+    :host([variant="error"]) .heading { color: var(--text-error, var(--status-error, #f0505e)); }
     :host([variant="error"]) .empty-state { border-color: var(--status-error, #f0505e); }
 
     .pixel-deco {
@@ -4166,7 +4171,7 @@
         `:``}
         <slot></slot>
       </div>
-    `}};customElements.define(`pastis-empty-state`,Be);var Ve=class extends t.LitElement{static properties={label:{type:String},value:{type:String},selected:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},removable:{type:Boolean,reflect:!0},icon:{type:String},count:{type:Number},labelCase:{type:String,attribute:`label-case`,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-empty-state`,He);var Ue=class extends t.LitElement{static properties={label:{type:String},value:{type:String},selected:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},removable:{type:Boolean,reflect:!0},icon:{type:String},count:{type:Number},labelCase:{type:String,attribute:`label-case`,reflect:!0}};static styles=t.css`
     :host { display: inline-block; }
 
     .chip {
@@ -4280,7 +4285,7 @@
           <button class="remove" @click=${this._remove} aria-label="Remove ${e}" ?disabled=${this.disabled}>✕</button>
         `:``}
       </span>
-    `}};customElements.define(`pastis-filter-chip`,Ve);var He=class extends t.LitElement{static properties={filters:{type:Array},active:{type:Array},label:{type:String}};static styles=t.css`
+    `}};customElements.define(`pastis-filter-chip`,Ue);var We=class extends t.LitElement{static properties={filters:{type:Array},active:{type:Array},label:{type:String}};static styles=t.css`
     :host { display: block; }
 
     .filter-bar {
@@ -4335,7 +4340,7 @@
           <button class="clear-btn" @click=${this._clearAll}>✕ Clear</button>
         `:``}
       </div>
-    `}};customElements.define(`pastis-filter-bar`,He);var Ue=class extends t.LitElement{static properties={theme:{type:String,reflect:!0},size:{type:String,reflect:!0},label:{type:Boolean,reflect:!0},target:{type:String}};static styles=t.css`
+    `}};customElements.define(`pastis-filter-bar`,We);var Ge=class extends t.LitElement{static properties={theme:{type:String,reflect:!0},size:{type:String,reflect:!0},label:{type:Boolean,reflect:!0},target:{type:String}};static styles=t.css`
     :host { display: inline-block; }
 
     button {
@@ -4377,7 +4382,7 @@
         <span class="icon" aria-hidden="true">${n}</span>
         ${this.label?t.html`<span class="label-text">${r} Mode</span>`:``}
       </button>
-    `}};customElements.define(`pastis-theme-toggle`,Ue);var We=class extends t.LitElement{static properties={slides:{type:Array},active:{type:Number,reflect:!0},autoplay:{type:Number},loop:{type:Boolean,reflect:!0},showDots:{type:Boolean,reflect:!0},showArrows:{type:Boolean,reflect:!0},variant:{type:String,reflect:!0},_timer:{state:!0},_paused:{state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-theme-toggle`,Ge);var Ke=class extends t.LitElement{static properties={slides:{type:Array},active:{type:Number,reflect:!0},autoplay:{type:Number},loop:{type:Boolean,reflect:!0},showDots:{type:Boolean,reflect:!0},showArrows:{type:Boolean,reflect:!0},variant:{type:String,reflect:!0},_timer:{state:!0},_paused:{state:!0}};static styles=t.css`
     :host { display: block; }
 
     .carousel {
@@ -4620,7 +4625,7 @@
           </div>
         `:``}
       </div>
-    `}};customElements.define(`pastis-carousel`,We);var Ge=class extends t.LitElement{static properties={items:{type:Array},variant:{type:String,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-carousel`,Ke);var qe=class extends t.LitElement{static properties={items:{type:Array},variant:{type:String,reflect:!0}};static styles=t.css`
     :host {
       display: block;
       container-type: inline-size;
@@ -4696,7 +4701,7 @@
             </li>
           `})}
       </ol>
-    `}};customElements.define(`pastis-timeline`,Ge);var Ke=class extends t.LitElement{static properties={quote:{type:String},name:{type:String},role:{type:String},company:{type:String},src:{type:String},rating:{type:Number},variant:{type:String,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-timeline`,qe);var Je=class extends t.LitElement{static properties={quote:{type:String},name:{type:String},role:{type:String},company:{type:String},src:{type:String},rating:{type:Number},variant:{type:String,reflect:!0}};static styles=t.css`
     :host { display: block; }
 
     .testimonial {
@@ -4839,7 +4844,7 @@
           </div>
         </figcaption>
       </figure>
-    `}};customElements.define(`pastis-testimonial`,Ke);var qe=class extends t.LitElement{static properties={label:{type:String},heading:{type:String},subheading:{type:String},align:{type:String,reflect:!0},padding:{type:String,reflect:!0},background:{type:String,reflect:!0},hasDivider:{type:Boolean,attribute:`has-divider`,reflect:!0},maxWidth:{type:String,attribute:`max-width`}};static styles=t.css`
+    `}};customElements.define(`pastis-testimonial`,Je);var Ye=class extends t.LitElement{static properties={label:{type:String},heading:{type:String},subheading:{type:String},align:{type:String,reflect:!0},padding:{type:String,reflect:!0},background:{type:String,reflect:!0},hasDivider:{type:Boolean,attribute:`has-divider`,reflect:!0},maxWidth:{type:String,attribute:`max-width`}};static styles=t.css`
     :host { display: block; }
 
     section {
@@ -4934,7 +4939,7 @@
           <slot></slot>
         </div>
       </section>
-    `}};customElements.define(`pastis-section`,qe);var Je=class extends t.LitElement{static properties={brand:{type:String},tagline:{type:String},copyright:{type:String},links:{type:Array},socials:{type:Array},variant:{type:String,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-section`,Ye);var Xe=class extends t.LitElement{static properties={brand:{type:String},tagline:{type:String},copyright:{type:String},links:{type:Array},socials:{type:Array},variant:{type:String,reflect:!0}};static styles=t.css`
     :host { display: block; }
 
     footer {
@@ -5142,7 +5147,7 @@
           </div>
         </div>
       </footer>
-    `}};customElements.define(`pastis-footer`,Je);var Ye=class extends t.LitElement{static properties={brand:{type:String},items:{type:Array},active:{type:String},sticky:{type:Boolean,reflect:!0},variant:{type:String,reflect:!0},_mobileOpen:{state:!0},_openDropdown:{state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-footer`,Xe);var Ze=class extends t.LitElement{static properties={brand:{type:String},items:{type:Array},active:{type:String},sticky:{type:Boolean,reflect:!0},variant:{type:String,reflect:!0},_mobileOpen:{state:!0},_openDropdown:{state:!0}};static styles=t.css`
     :host { display: block; }
 
     nav {
@@ -5552,7 +5557,7 @@
         <slot name="mobile-links"></slot>
         <slot name="mobile-actions"></slot>
       </div>
-    `}};customElements.define(`pastis-nav`,Ye);var Xe=class extends t.LitElement{static properties={href:{type:String},heading:{type:String},client:{type:String},year:{type:String},summary:{type:String},image:{type:String},imageAlt:{type:String,attribute:`image-alt`},video:{type:String},tags:{type:Array},index:{type:String},size:{type:String,reflect:!0},reveal:{type:Boolean,reflect:!0},revealed:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-nav`,Ze);var Qe=class extends t.LitElement{static properties={href:{type:String},heading:{type:String},client:{type:String},year:{type:String},summary:{type:String},image:{type:String},imageAlt:{type:String,attribute:`image-alt`},video:{type:String},tags:{type:Array},index:{type:String},size:{type:String,reflect:!0},reveal:{type:Boolean,reflect:!0},revealed:{type:Boolean,reflect:!0}};static styles=t.css`
     :host {
       display: block;
       --_ratio: 1 / 1;
@@ -5751,7 +5756,7 @@
           ${this.summary?t.html`<p class="summary">${this.summary}</p>`:``}
         </div>
       </a>
-    `}};customElements.define(`pastis-project-card`,Xe);var Ze=class extends t.LitElement{static properties={eyebrow:{type:String},size:{type:String,reflect:!0},reveal:{type:Boolean,reflect:!0},_visible:{state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-project-card`,Qe);var $e=class extends t.LitElement{static properties={eyebrow:{type:String},size:{type:String,reflect:!0},reveal:{type:Boolean,reflect:!0},_visible:{state:!0}};static styles=t.css`
     :host {
       display: block;
       --_size: var(--font-size-statement-lg, clamp(2.25rem, 1.4rem + 3.6vw, 5.5rem));
@@ -5821,7 +5826,7 @@
   `;constructor(){super(),this.size=`lg`,this.reveal=!1,this._visible=!1}updated(e){e.has(`reveal`)&&this.reveal&&!this._observer&&(this._observer=new IntersectionObserver(e=>{e.some(e=>e.isIntersecting)&&(this._visible=!0,this._observer.disconnect())},{threshold:.15}),this._observer.observe(this))}disconnectedCallback(){super.disconnectedCallback(),this._observer?.disconnect(),this._observer=null}render(){let e=this._visible?`visible`:``;return t.html`
       ${this.eyebrow?t.html`<span class="eyebrow ${e}" part="eyebrow">${this.eyebrow}</span>`:``}
       <div class="body ${e}" part="body"><slot></slot></div>
-    `}};customElements.define(`pastis-statement`,Ze);var Qe=class extends t.LitElement{static properties={token:{type:String},label:{type:String},_value:{state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-statement`,$e);var et=class extends t.LitElement{static properties={token:{type:String},label:{type:String},_value:{state:!0}};static styles=t.css`
     :host { display: block; }
 
     figure {
@@ -5869,7 +5874,7 @@
           <code class="value">${this._value||`—`}</code>
         </figcaption>
       </figure>
-    `}};customElements.define(`pastis-token-swatch`,Qe);var $e=class extends t.LitElement{static properties={tokens:{type:Array},kind:{type:String,reflect:!0},caption:{type:String},sample:{type:String},_values:{state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-token-swatch`,et);var tt=class extends t.LitElement{static properties={tokens:{type:Array},kind:{type:String,reflect:!0},caption:{type:String},sample:{type:String},_values:{state:!0}};static styles=t.css`
     :host { display: block; }
 
     table {
@@ -5984,7 +5989,7 @@
           `)}
         </tbody>
       </table>
-    `}};customElements.define(`pastis-spec-table`,$e);var et=class extends t.LitElement{static properties={label:{type:String},stagger:{type:Number},_progress:{state:!0},_atStart:{state:!0},_atEnd:{state:!0},_dragging:{state:!0}};static styles=t.css`
+    `}};customElements.define(`pastis-spec-table`,tt);var nt=class extends t.LitElement{static properties={label:{type:String},stagger:{type:Number},_progress:{state:!0},_atStart:{state:!0},_atEnd:{state:!0},_dragging:{state:!0}};static styles=t.css`
     :host {
       display: block;
       --_inset: var(--pastis-shelf-inset, var(--layout-gutter, 24px));
@@ -6100,7 +6105,7 @@
         <button aria-label="Previous" ?disabled=${this._atStart} @click=${()=>this._scrollByPage(-1)}>←</button>
         <button aria-label="Next" ?disabled=${this._atEnd} @click=${()=>this._scrollByPage(1)}>→</button>
       </div>
-    `}};customElements.define(`pastis-shelf`,et);var B={today:t.svg`<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />`,calendar:t.svg`<path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" />`,list:t.svg`<path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" />`,search:t.svg`<path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />`,grip:t.svg`<circle cx="9" cy="12" r="1" /><circle cx="9" cy="5" r="1" /><circle cx="9" cy="19" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="15" cy="5" r="1" /><circle cx="15" cy="19" r="1" />`,flag:t.svg`<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />`,repeat:t.svg`<path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />`,clock:t.svg`<circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />`,tag:t.svg`<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />`,subtasks:t.svg`<path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" />`,alert:t.svg`<circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" />`,plus:t.svg`<path d="M5 12h14" /><path d="M12 5v14" />`,check:t.svg`<path d="M20 6 9 17l-5-5" />`,close:t.svg`<path d="M18 6 6 18" /><path d="m6 6 12 12" />`,more:t.svg`<circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />`,edit:t.svg`<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" />`,trash:t.svg`<path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />`,"chevron-right":t.svg`<path d="m9 18 6-6-6-6" />`,"chevron-left":t.svg`<path d="m15 18-6-6 6-6" />`,"chevron-down":t.svg`<path d="m6 9 6 6 6-6" />`,inbox:t.svg`<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />`,"trash-restore":t.svg`<path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />`,"panel-left":t.svg`<rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" />`,settings:t.svg`<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" />`,board:t.svg`<rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" />`,layers:t.svg`<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />`,keyboard:t.svg`<path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" />`,folder:t.svg`<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />`,"folder-open":t.svg`<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />`,notebook:t.svg`<path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M16 2v20" />`,note:t.svg`<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />`,link:t.svg`<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />`,attachment:t.svg`<path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" />`,copy:t.svg`<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />`,"external-link":t.svg`<path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />`,archive:t.svg`<rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" />`},tt=Object.keys(B),nt=class extends t.LitElement{static properties={name:{type:String,reflect:!0},size:{type:String,reflect:!0},label:{type:String}};static styles=t.css`
+    `}};customElements.define(`pastis-shelf`,nt);var B={today:t.svg`<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />`,calendar:t.svg`<path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" />`,list:t.svg`<path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" />`,search:t.svg`<path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />`,grip:t.svg`<circle cx="9" cy="12" r="1" /><circle cx="9" cy="5" r="1" /><circle cx="9" cy="19" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="15" cy="5" r="1" /><circle cx="15" cy="19" r="1" />`,flag:t.svg`<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />`,repeat:t.svg`<path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />`,clock:t.svg`<circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />`,tag:t.svg`<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />`,subtasks:t.svg`<path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" />`,alert:t.svg`<circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" />`,plus:t.svg`<path d="M5 12h14" /><path d="M12 5v14" />`,check:t.svg`<path d="M20 6 9 17l-5-5" />`,close:t.svg`<path d="M18 6 6 18" /><path d="m6 6 12 12" />`,more:t.svg`<circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />`,edit:t.svg`<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" />`,trash:t.svg`<path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />`,"chevron-right":t.svg`<path d="m9 18 6-6-6-6" />`,"chevron-left":t.svg`<path d="m15 18-6-6 6-6" />`,"chevron-down":t.svg`<path d="m6 9 6 6 6-6" />`,inbox:t.svg`<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />`,"trash-restore":t.svg`<path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />`,"panel-left":t.svg`<rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" />`,settings:t.svg`<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" />`,board:t.svg`<rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" />`,layers:t.svg`<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />`,keyboard:t.svg`<path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" />`,folder:t.svg`<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />`,"folder-open":t.svg`<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />`,notebook:t.svg`<path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M16 2v20" />`,note:t.svg`<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />`,link:t.svg`<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />`,attachment:t.svg`<path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" />`,copy:t.svg`<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />`,"external-link":t.svg`<path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />`,archive:t.svg`<rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" />`},rt=Object.keys(B),it=class extends t.LitElement{static properties={name:{type:String,reflect:!0},size:{type:String,reflect:!0},label:{type:String}};static styles=t.css`
     :host {
       --_size: calc(var(--space-md, 16px) + var(--space-xs, 4px));
       display: inline-flex;
@@ -6124,7 +6129,7 @@
       stroke-linejoin="round"
       aria-hidden="true"
       focusable="false"
-    >${e}</svg>`:t.nothing}};customElements.define(`pastis-icon`,nt);var rt=[``,`low`,`medium`,`high`],V=`Untitled task`,it=class extends t.LitElement{static properties={taskTitle:{type:String,attribute:`task-title`},done:{type:Boolean,reflect:!0},toggleLabel:{type:String,attribute:`toggle-label`},due:{type:String},overdue:{type:Boolean,reflect:!0},repeats:{type:Boolean,reflect:!0},flagged:{type:Boolean,reflect:!0},priority:{type:Number,reflect:!0},subtasks:{type:String},tags:{type:Array},indent:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},reorderable:{type:Boolean,reflect:!0},reorderLabel:{type:String,attribute:`reorder-label`},density:{type:String,reflect:!0},selected:{type:Boolean,reflect:!0},_hasMeta:{state:!0},_hasActions:{state:!0},_menuOpen:{state:!0}};static styles=t.css`
+    >${e}</svg>`:t.nothing}};customElements.define(`pastis-icon`,it);var at=[``,`low`,`medium`,`high`],V=`Untitled task`,ot=class extends t.LitElement{static properties={taskTitle:{type:String,attribute:`task-title`},done:{type:Boolean,reflect:!0},toggleLabel:{type:String,attribute:`toggle-label`},due:{type:String},overdue:{type:Boolean,reflect:!0},repeats:{type:Boolean,reflect:!0},flagged:{type:Boolean,reflect:!0},priority:{type:Number,reflect:!0},subtasks:{type:String},tags:{type:Array},indent:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},reorderable:{type:Boolean,reflect:!0},reorderLabel:{type:String,attribute:`reorder-label`},density:{type:String,reflect:!0},selected:{type:Boolean,reflect:!0},_hasMeta:{state:!0},_hasActions:{state:!0},_menuOpen:{state:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -6322,6 +6327,8 @@
     .row.compact {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
+      /* A reorder handle is a fourth child: an extra auto column, never a second line */
+      grid-auto-flow: column;
       grid-auto-columns: auto;
       align-items: center;
       gap: 0 var(--space-sm, 8px);
@@ -6418,7 +6425,7 @@
   `;constructor(){super(),this.taskTitle=``,this.done=!1,this.overdue=!1,this.repeats=!1,this.flagged=!1,this.priority=0,this.tags=[],this.indent=!1,this.disabled=!1,this.reorderable=!1,this.selected=!1,this._hasMeta=!1,this._hasActions=!1,this._menuOpen=!1,this._openMenus=new Set,this.addEventListener(`pastis-menu-toggle`,this._onMenuToggle.bind(this))}connectedCallback(){super.connectedCallback(),this.hasAttribute(`role`)||this.setAttribute(`role`,`listitem`)}_metaItems(){let e=[];(this.due||this.overdue)&&e.push({text:this.overdue?this.due?`Overdue: ${this.due}`:`Overdue`:this.due,view:t.html`<span class="meta-item due ${this.overdue?`overdue`:``}">
           <pastis-icon name=${this.overdue?`alert`:`clock`} size="sm"></pastis-icon>
           <span>${this.due||`Overdue`}</span>
-        </span>`}),this.repeats&&e.push({text:`Repeats`,view:t.html`<span class="meta-item repeats"><pastis-icon name="repeat" size="sm"></pastis-icon></span>`}),this.flagged&&e.push({text:`Flagged`,view:t.html`<span class="meta-item flagged"><pastis-icon name="flag" size="sm"></pastis-icon></span>`});let n=Math.trunc(Number(this.priority));n>=1&&n<=3&&e.push({text:`Priority ${rt[n]}`,view:t.html`<span class="meta-item priority">${`!`.repeat(n)}</span>`}),this.subtasks&&e.push({text:`Subtasks ${this.subtasks}`,view:t.html`<span class="meta-item subtasks">
+        </span>`}),this.repeats&&e.push({text:`Repeats`,view:t.html`<span class="meta-item repeats"><pastis-icon name="repeat" size="sm"></pastis-icon></span>`}),this.flagged&&e.push({text:`Flagged`,view:t.html`<span class="meta-item flagged"><pastis-icon name="flag" size="sm"></pastis-icon></span>`});let n=Math.trunc(Number(this.priority));n>=1&&n<=3&&e.push({text:`Priority ${at[n]}`,view:t.html`<span class="meta-item priority">${`!`.repeat(n)}</span>`}),this.subtasks&&e.push({text:`Subtasks ${this.subtasks}`,view:t.html`<span class="meta-item subtasks">
           <pastis-icon name="subtasks" size="sm"></pastis-icon><span>${this.subtasks}</span>
         </span>`});let r=Array.isArray(this.tags)?this.tags.filter(Boolean).map(String):[];return r.length&&e.push({text:`Tags: ${r.join(`, `)}`,view:t.html`<span class="meta-item tags">
           ${r.map(e=>t.html`<pastis-tag size="sm">${e}</pastis-tag>`)}
@@ -6511,7 +6518,7 @@
           ><pastis-icon name="grip"></pastis-icon></button>
         `:t.nothing}
       </div>
-    `}_onMetaSlotChange(e){this._hasMeta=e.target.assignedElements().length>0}_onActionsSlotChange(e){this._hasActions=e.target.assignedElements().length>0,this._syncOpenMenus()}_onMenuToggle(e){let t=e.composedPath()[0];e.detail?.open?this._openMenus.add(t):this._openMenus.delete(t),this._syncOpenMenus()}_syncOpenMenus(){for(let e of this._openMenus)(!e.isConnected||!e.open)&&this._openMenus.delete(e);this._menuOpen=this._openMenus.size>0}_onToggleKeydown(e){e.key===`Enter`&&e.preventDefault()}_onToggle(){if(this.disabled)return;let e=!this.done,t=new CustomEvent(`pastis-toggle`,{detail:{done:e},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)&&(this.done=e)}_onOpen(){this.disabled||this.dispatchEvent(new CustomEvent(`pastis-open`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-task-row`,it);var at=class extends t.LitElement{static properties={label:{type:String}};static styles=t.css`
+    `}_onMetaSlotChange(e){this._hasMeta=e.target.assignedElements().length>0}_onActionsSlotChange(e){this._hasActions=e.target.assignedElements().length>0,this._syncOpenMenus()}_onMenuToggle(e){let t=e.composedPath()[0];e.detail?.open?this._openMenus.add(t):this._openMenus.delete(t),this._syncOpenMenus()}_syncOpenMenus(){for(let e of this._openMenus)(!e.isConnected||!e.open)&&this._openMenus.delete(e);this._menuOpen=this._openMenus.size>0}_onToggleKeydown(e){e.key===`Enter`&&e.preventDefault()}_onToggle(){if(this.disabled)return;let e=!this.done,t=new CustomEvent(`pastis-toggle`,{detail:{done:e},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)&&(this.done=e)}_onOpen(){this.disabled||this.dispatchEvent(new CustomEvent(`pastis-open`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-task-row`,ot);var st=class extends t.LitElement{static properties={label:{type:String}};static styles=t.css`
     :host {
       position: fixed;
       inset-inline: 0;
@@ -6534,7 +6541,7 @@
     }
 
     ::slotted(*) { flex: 1 1 0; min-width: 0; }
-  `;render(){return t.html`<nav part="nav" aria-label=${this.label||t.nothing}><slot></slot></nav>`}},ot=class extends t.LitElement{static properties={href:{type:String},icon:{type:String},label:{type:String},current:{type:Boolean,reflect:!0},badge:{type:String},badgeLabel:{type:String,attribute:`badge-label`}};static styles=t.css`
+  `;render(){return t.html`<nav part="nav" aria-label=${this.label||t.nothing}><slot></slot></nav>`}},ct=class extends t.LitElement{static properties={href:{type:String},icon:{type:String},label:{type:String},current:{type:Boolean,reflect:!0},badge:{type:String},badgeLabel:{type:String,attribute:`badge-label`}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -6613,7 +6620,7 @@
         </span>
         <span class="label" part="label">${this.label}</span>
       </a>
-    `}_onKeydown(e){e.key!==`Enter`||this.href||(e.preventDefault(),e.currentTarget.click())}_onClick(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=new CustomEvent(`pastis-navigate`,{detail:{href:this.href},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)||e.preventDefault()}};customElements.define(`pastis-tab-bar`,at),customElements.define(`pastis-tab-bar-item`,ot);var st=0,H={};function U(e,t){return t==null||t===``?``:(H[e]??=Object.assign(document.createElement(`input`),{type:e}),H[e].value=String(t),H[e].value)}function ct(e){return Array.from(e.elements).find(e=>e.type===`submit`||e instanceof HTMLInputElement&&e.type===`image`)}var W=class extends t.LitElement{static formAssociated=!0;static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static inputType=`text`;static properties={label:{type:String},value:{type:String,reflect:!0},min:{type:String},max:{type:String},helper:{type:String},error:{type:String},disabled:{type:Boolean,reflect:!0},required:{type:Boolean,reflect:!0},name:{type:String},chips:{type:Array},_formDisabled:{state:!0}};static styles=t.css`
+    `}_onKeydown(e){e.key!==`Enter`||this.href||(e.preventDefault(),e.currentTarget.click())}_onClick(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=new CustomEvent(`pastis-navigate`,{detail:{href:this.href},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)||e.preventDefault()}};customElements.define(`pastis-tab-bar`,st),customElements.define(`pastis-tab-bar-item`,ct);var lt=0,H={};function U(e,t){return t==null||t===``?``:(H[e]??=Object.assign(document.createElement(`input`),{type:e}),H[e].value=String(t),H[e].value)}function ut(e){return Array.from(e.elements).find(e=>e.type===`submit`||e instanceof HTMLInputElement&&e.type===`image`)}var W=class extends t.LitElement{static formAssociated=!0;static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static inputType=`text`;static properties={label:{type:String},value:{type:String,reflect:!0},min:{type:String},max:{type:String},helper:{type:String},error:{type:String},disabled:{type:Boolean,reflect:!0},required:{type:Boolean,reflect:!0},name:{type:String},chips:{type:Array},_formDisabled:{state:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -6670,7 +6677,8 @@
 
     input:focus { border-color: var(--border-focus, #fcba28); outline: none; }
 
-    input:focus-visible {
+    /* The outer ring only for keyboard focus (focus-modality.js). */
+    :host([focus-keyboard]) input:focus {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
@@ -6763,7 +6771,7 @@
     @media (forced-colors: active) {
       .chip[aria-pressed="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
     }
-  `;constructor(){super(),this.value=``,this.disabled=!1,this.required=!1,this.chips=[],this._formDisabled=!1,this._id=`pastis-dt-field-${++st}`,this._internals=this.attachInternals(),this.addEventListener(`keydown`,e=>this._onKeydown(e))}get form(){return this._internals.form}get validity(){return this._internals.validity}get validationMessage(){return this._internals.validationMessage}get willValidate(){return this._internals.willValidate}checkValidity(){return this._internals.checkValidity()}reportValidity(){return this._internals.reportValidity()}formResetCallback(){this.value=this._defaultValue??``,this._input&&(this._input.value=this.value),this._syncForm()}formDisabledCallback(e){this._formDisabled=e}formStateRestoreCallback(e){typeof e==`string`&&(this.value=e)}focus(e){this._input?this._input.focus(e):super.focus(e)}get _input(){return this.shadowRoot?.querySelector(`input`)??null}get _isDisabled(){return this.disabled||this._formDisabled}willUpdate(e){e.has(`value`)&&(this.value=U(this.constructor.inputType,this.value)),this.hasUpdated||(this._defaultValue=this.value),e.has(`disabled`)&&this.toggleAttribute(`disabled`,this.disabled)}updated(){this._syncForm()}_syncForm(){let e=this._input;e&&(this._internals.setFormValue(this.value,this.value),e.validity.valid?this._internals.setValidity({}):this._internals.setValidity(e.validity,e.validationMessage,e))}_inputAttributes(){return{}}render(){let e=this._id,n=!!this.error,r=this._isDisabled,i=Array.isArray(this.chips)?this.chips.filter(e=>e&&e.label):[],a=!this.required&&!r&&this.value!==``,o=this._inputAttributes();return t.html`
+  `;constructor(){super(),o(this),this.value=``,this.disabled=!1,this.required=!1,this.chips=[],this._formDisabled=!1,this._id=`pastis-dt-field-${++lt}`,this._internals=this.attachInternals(),this.addEventListener(`keydown`,e=>this._onKeydown(e))}get form(){return this._internals.form}get validity(){return this._internals.validity}get validationMessage(){return this._internals.validationMessage}get willValidate(){return this._internals.willValidate}checkValidity(){return this._internals.checkValidity()}reportValidity(){return this._internals.reportValidity()}formResetCallback(){this.value=this._defaultValue??``,this._input&&(this._input.value=this.value),this._syncForm()}formDisabledCallback(e){this._formDisabled=e}formStateRestoreCallback(e){typeof e==`string`&&(this.value=e)}focus(e){this._input?this._input.focus(e):super.focus(e)}get _input(){return this.shadowRoot?.querySelector(`input`)??null}get _isDisabled(){return this.disabled||this._formDisabled}willUpdate(e){e.has(`value`)&&(this.value=U(this.constructor.inputType,this.value)),this.hasUpdated||(this._defaultValue=this.value),e.has(`disabled`)&&this.toggleAttribute(`disabled`,this.disabled)}updated(){this._syncForm()}_syncForm(){let e=this._input;e&&(this._internals.setFormValue(this.value,this.value),e.validity.valid?this._internals.setValidity({}):this._internals.setValidity(e.validity,e.validationMessage,e))}_inputAttributes(){return{}}render(){let e=this._id,n=!!this.error,r=this._isDisabled,i=Array.isArray(this.chips)?this.chips.filter(e=>e&&e.label):[],a=!this.required&&!r&&this.value!==``,o=this._inputAttributes();return t.html`
       <div class="field ${n?`has-error`:``}">
         ${this.label?t.html`
           <label for="${e}">
@@ -6816,7 +6824,7 @@
           </div>
         `:t.nothing}
       </div>
-    `}_emit(e){this.dispatchEvent(new CustomEvent(e,{detail:{value:this.value},bubbles:!0,composed:!0}))}_onInput(e){this.value=e.target.value,this._syncForm(),this._emit(`pastis-input`)}_onChange(e){this.value=e.target.value,this._syncForm(),this._emit(`pastis-change`)}_setByUser(e){let t=U(this.constructor.inputType,e);return t===this.value&&(!this._input||this._input.value===t)?!1:(this.value=t,this._input&&(this._input.value=t),this._syncForm(),this._emit(`pastis-input`),this._emit(`pastis-change`),!0)}_pick(e){this._isDisabled||this._setByUser(e)}_onClear(){this._isDisabled||(this._setByUser(``),this._input?.focus())}_onKeydown(e){if(e.key!==`Enter`||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.composedPath()[0]!==this._input)return;let t=this.form;t&&setTimeout(()=>{if(e.defaultPrevented)return;let n=ct(t);n?!n.disabled&&!n.matches(`:disabled`)&&n.click():t.requestSubmit()})}},lt=class extends W{static inputType=`date`};customElements.define(`pastis-date-field`,lt);var ut=class extends W{static inputType=`time`;static properties={...W.properties,step:{type:Number}};_inputAttributes(){return{step:this.step}}};customElements.define(`pastis-time-field`,ut);var dt=0,ft=class extends t.LitElement{static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},value:{type:String},placeholder:{type:String},maxlength:{type:Number},submitLabel:{type:String,attribute:`submit-label`},tokensLabel:{type:String,attribute:`tokens-label`},tokens:{type:Array},disabled:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_emit(e){this.dispatchEvent(new CustomEvent(e,{detail:{value:this.value},bubbles:!0,composed:!0}))}_onInput(e){this.value=e.target.value,this._syncForm(),this._emit(`pastis-input`)}_onChange(e){this.value=e.target.value,this._syncForm(),this._emit(`pastis-change`)}_setByUser(e){let t=U(this.constructor.inputType,e);return t===this.value&&(!this._input||this._input.value===t)?!1:(this.value=t,this._input&&(this._input.value=t),this._syncForm(),this._emit(`pastis-input`),this._emit(`pastis-change`),!0)}_pick(e){this._isDisabled||this._setByUser(e)}_onClear(){this._isDisabled||(this._setByUser(``),this._input?.focus())}_onKeydown(e){if(e.key!==`Enter`||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.composedPath()[0]!==this._input)return;let t=this.form;t&&setTimeout(()=>{if(e.defaultPrevented)return;let n=ut(t);n?!n.disabled&&!n.matches(`:disabled`)&&n.click():t.requestSubmit()})}},dt=class extends W{static inputType=`date`};customElements.define(`pastis-date-field`,dt);var ft=class extends W{static inputType=`time`;static properties={...W.properties,step:{type:Number}};_inputAttributes(){return{step:this.step}}};customElements.define(`pastis-time-field`,ft);var pt=0,mt=class extends t.LitElement{static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},value:{type:String},placeholder:{type:String},maxlength:{type:Number},submitLabel:{type:String,attribute:`submit-label`},tokensLabel:{type:String,attribute:`tokens-label`},tokens:{type:Array},disabled:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -6862,7 +6870,8 @@
     input::placeholder { color: var(--text-tertiary, #a39b90); font-weight: 400; }
     input:hover { border-color: var(--text-tertiary, #a39b90); }
     input:focus { border-color: var(--border-focus, #fcba28); outline: none; }
-    input:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
+    /* The outer ring only for keyboard focus (focus-modality.js). */
+    :host([focus-keyboard]) input:focus { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
     input:disabled { opacity: 0.4; cursor: not-allowed; }
 
     button {
@@ -6947,7 +6956,7 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
     }
-  `;constructor(){super(),this.value=``,this.tokens=[],this.disabled=!1,this._id=`pastis-quick-add-${++dt}`}focus(e){let t=this.shadowRoot?.querySelector(`input`);t?t.focus(e):super.focus(e)}_tokens(){return Array.isArray(this.tokens)?this.tokens.filter(e=>e&&e.label):[]}render(){let e=this._id,n=this._tokens(),r=this.tokensLabel||`Will set`;return t.html`
+  `;constructor(){super(),o(this),this.value=``,this.tokens=[],this.disabled=!1,this._id=`pastis-quick-add-${++pt}`}focus(e){let t=this.shadowRoot?.querySelector(`input`);t?t.focus(e):super.focus(e)}_tokens(){return Array.isArray(this.tokens)?this.tokens.filter(e=>e&&e.label):[]}render(){let e=this._id,n=this._tokens(),r=this.tokensLabel||`Will set`;return t.html`
       <form @submit=${this._onSubmit} novalidate>
         ${this.label?t.html`<label for="${e}">${this.label}</label>`:t.nothing}
         <div class="control">
@@ -6993,7 +7002,7 @@
           </ul>
         `:t.nothing}
       </form>
-    `}_onInput(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-input`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_onSubmit(e){e.preventDefault(),!(this.disabled||(this.value??``).trim()===``)&&this.dispatchEvent(new CustomEvent(`pastis-submit`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_remove(e){this.dispatchEvent(new CustomEvent(`pastis-token-remove`,{detail:{id:e},bubbles:!0,composed:!0})),this.focus()}};customElements.define(`pastis-quick-add`,ft);var pt=0,mt=[[``,`Never`],[`daily`,`Daily`],[`weekly`,`Weekly`],[`monthly`,`Monthly`],[`yearly`,`Yearly`]],ht={daily:[`day`,`days`],weekly:[`week`,`weeks`],monthly:[`month`,`months`],yearly:[`year`,`years`]},gt=[`MO`,`TU`,`WE`,`TH`,`FR`,`SA`,`SU`],G=99;function K(e){if(!e||!ht[e.freq])return null;let t=Math.min(G,Math.max(1,Math.trunc(Number(e.interval))||1)),n=gt.filter(t=>Array.isArray(e.byDay)&&e.byDay.includes(t));return{freq:e.freq,interval:t,byDay:n,mode:e.mode===`completion`?`completion`:`schedule`,until:typeof e.until==`string`&&/^\d{4}-\d{2}-\d{2}$/.test(e.until)?e.until:null}}var _t=class extends t.LitElement{static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},value:{type:Object},weekdayLabels:{type:Array,attribute:`weekday-labels`},helper:{type:String},disabled:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_onInput(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-input`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_onSubmit(e){e.preventDefault(),!(this.disabled||(this.value??``).trim()===``)&&this.dispatchEvent(new CustomEvent(`pastis-submit`,{detail:{value:this.value},bubbles:!0,composed:!0}))}_remove(e){this.dispatchEvent(new CustomEvent(`pastis-token-remove`,{detail:{id:e},bubbles:!0,composed:!0})),this.focus()}};customElements.define(`pastis-quick-add`,mt);var ht=0,gt=[[``,`Never`],[`daily`,`Daily`],[`weekly`,`Weekly`],[`monthly`,`Monthly`],[`yearly`,`Yearly`]],_t={daily:[`day`,`days`],weekly:[`week`,`weeks`],monthly:[`month`,`months`],yearly:[`year`,`years`]},vt=[`MO`,`TU`,`WE`,`TH`,`FR`,`SA`,`SU`],G=99;function K(e){if(!e||!_t[e.freq])return null;let t=Math.min(G,Math.max(1,Math.trunc(Number(e.interval))||1)),n=vt.filter(t=>Array.isArray(e.byDay)&&e.byDay.includes(t));return{freq:e.freq,interval:t,byDay:n,mode:e.mode===`completion`?`completion`:`schedule`,until:typeof e.until==`string`&&/^\d{4}-\d{2}-\d{2}$/.test(e.until)?e.until:null}}var yt=class extends t.LitElement{static shadowRootOptions={...t.LitElement.shadowRootOptions,delegatesFocus:!0};static properties={label:{type:String},value:{type:Object},weekdayLabels:{type:Array,attribute:`weekday-labels`},helper:{type:String},disabled:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -7117,7 +7126,7 @@
     @media (forced-colors: active) {
       .choice input:checked + span { background: Highlight; color: HighlightText; border-color: Highlight; }
     }
-  `;constructor(){super(),this.value=null,this.disabled=!1,this._id=`pastis-recurrence-${++pt}`}_labels(){return Array.isArray(this.weekdayLabels)&&this.weekdayLabels.length===7?this.weekdayLabels:[`Mon`,`Tue`,`Wed`,`Thu`,`Fri`,`Sat`,`Sun`]}_choice({type:e,name:n,checked:r,label:i,onChange:a,value:o=``}){return t.html`
+  `;constructor(){super(),this.value=null,this.disabled=!1,this._id=`pastis-recurrence-${++ht}`}_labels(){return Array.isArray(this.weekdayLabels)&&this.weekdayLabels.length===7?this.weekdayLabels:[`Mon`,`Tue`,`Wed`,`Thu`,`Fri`,`Sat`,`Sun`]}_choice({type:e,name:n,checked:r,label:i,onChange:a,value:o=``}){return t.html`
       <label class="choice">
         <input
           type=${e}
@@ -7128,12 +7137,12 @@
           @change=${a}
         /><span>${i}</span>
       </label>
-    `}render(){let e=this._id,n=K(this.value),r=n?.freq??``,i=n?ht[n.freq]:null,a=this._labels();return t.html`
+    `}render(){let e=this._id,n=K(this.value),r=n?.freq??``,i=n?_t[n.freq]:null,a=this._labels();return t.html`
       <div class="picker">
         <!-- aria-label on each fieldset: Chrome would name it by the uppercased legend -->
         <fieldset part="group" aria-label=${this.label||`Repeat`}>
           <legend>${this.label||`Repeat`}</legend>
-          ${mt.map(([t,n])=>this._choice({type:`radio`,name:`${e}-freq`,value:t,checked:r===t,label:n,onChange:()=>this._setFreq(t)}))}
+          ${gt.map(([t,n])=>this._choice({type:`radio`,name:`${e}-freq`,value:t,checked:r===t,label:n,onChange:()=>this._setFreq(t)}))}
         </fieldset>
         ${n?t.html`
           <div class="every">
@@ -7159,7 +7168,7 @@
           ${n.freq===`weekly`&&n.mode===`schedule`?t.html`
             <fieldset part="group" aria-label="On">
               <legend>On</legend>
-              ${gt.map((t,r)=>this._choice({type:`checkbox`,name:`${e}-day`,value:t,checked:n.byDay.includes(t),label:a[r],onChange:e=>this._toggleDay(t,e.target.checked)}))}
+              ${vt.map((t,r)=>this._choice({type:`checkbox`,name:`${e}-day`,value:t,checked:n.byDay.includes(t),label:a[r],onChange:e=>this._toggleDay(t,e.target.checked)}))}
             </fieldset>
           `:t.nothing}
           <fieldset part="group" aria-label="Ends">
@@ -7179,7 +7188,7 @@
         `:t.nothing}
         ${this.helper?t.html`<p class="helper">${this.helper}</p>`:t.nothing}
       </div>
-    `}_emit(e){this.value=e,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:e},bubbles:!0,composed:!0}))}_update(e){let t=K(this.value);t&&this._emit(K({...t,...e}))}_setFreq(e){if(!e){this._emit(null);return}let t=K(this.value);this._emit(K({interval:1,byDay:[],mode:`schedule`,until:null,...t,freq:e,...e===`weekly`?{}:{byDay:[]}}))}_onInterval(e){let t=Math.min(G,Math.max(1,Math.trunc(Number(e.target.value))||1));e.target.value=String(t),this._update({interval:t})}_toggleDay(e,t){let n=K(this.value);if(!n)return;let r=t?[...n.byDay,e]:n.byDay.filter(t=>t!==e);this._update({byDay:r})}_endOn(){let e=new Date;e.setDate(e.getDate()+28);let t=`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`;this._update({until:t})}_onUntil(e){if(!e.target.value){e.target.value=K(this.value)?.until??``;return}this._update({until:e.target.value})}};customElements.define(`pastis-recurrence-picker`,_t);var q=null;function vt(){return q?.isConnected?q:(q=document.createElement(`div`),q.setAttribute(`aria-live`,`polite`),q.setAttribute(`aria-atomic`,`true`),q.dataset.pastisAnnouncer=``,Object.assign(q.style,{position:`absolute`,width:`1px`,height:`1px`,padding:`0`,margin:`-1px`,overflow:`hidden`,clip:`rect(0, 0, 0, 0)`,whiteSpace:`nowrap`,border:`0`}),document.body.append(q),q)}function J(e){let t=vt();t.textContent=``,setTimeout(()=>{t.textContent=e},50)}function Y(e){return e.getAttribute(`data-sortable-label`)||e.getAttribute(`aria-label`)||e.taskTitle||e.textContent.trim().replace(/\s+/g,` `)||`Item`}var yt=6,bt=class extends t.LitElement{static properties={disabled:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_emit(e){this.value=e,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:e},bubbles:!0,composed:!0}))}_update(e){let t=K(this.value);t&&this._emit(K({...t,...e}))}_setFreq(e){if(!e){this._emit(null);return}let t=K(this.value);this._emit(K({interval:1,byDay:[],mode:`schedule`,until:null,...t,freq:e,...e===`weekly`?{}:{byDay:[]}}))}_onInterval(e){let t=Math.min(G,Math.max(1,Math.trunc(Number(e.target.value))||1));e.target.value=String(t),this._update({interval:t})}_toggleDay(e,t){let n=K(this.value);if(!n)return;let r=t?[...n.byDay,e]:n.byDay.filter(t=>t!==e);this._update({byDay:r})}_endOn(){let e=new Date;e.setDate(e.getDate()+28);let t=`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`;this._update({until:t})}_onUntil(e){if(!e.target.value){e.target.value=K(this.value)?.until??``;return}this._update({until:e.target.value})}};customElements.define(`pastis-recurrence-picker`,yt);var q=null;function bt(){return q?.isConnected?q:(q=document.createElement(`div`),q.setAttribute(`aria-live`,`polite`),q.setAttribute(`aria-atomic`,`true`),q.dataset.pastisAnnouncer=``,Object.assign(q.style,{position:`absolute`,width:`1px`,height:`1px`,padding:`0`,margin:`-1px`,overflow:`hidden`,clip:`rect(0, 0, 0, 0)`,whiteSpace:`nowrap`,border:`0`}),document.body.append(q),q)}function J(e){let t=bt();t.textContent=``,setTimeout(()=>{t.textContent=e},50)}function Y(e){return e.getAttribute(`data-sortable-label`)||e.getAttribute(`aria-label`)||e.taskTitle||e.textContent.trim().replace(/\s+/g,` `)||`Item`}var xt=6,St=class extends t.LitElement{static properties={disabled:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; position: relative; }
     :host([hidden]) { display: none; }
 
@@ -7210,7 +7219,7 @@
   `;constructor(){super(),this.disabled=!1,this._press=null,this._picked=null,this._onPointerDown=this._onPointerDown.bind(this),this._onPointerMove=this._onPointerMove.bind(this),this._onPointerUp=this._onPointerUp.bind(this),this._onClick=this._onClick.bind(this),this._onKeydown=this._onKeydown.bind(this)}connectedCallback(){super.connectedCallback(),this.addEventListener(`pointerdown`,this._onPointerDown),this.addEventListener(`click`,this._onClick),this.addEventListener(`keydown`,this._onKeydown)}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener(`pointerdown`,this._onPointerDown),this.removeEventListener(`click`,this._onClick),this.removeEventListener(`keydown`,this._onKeydown),this._endPress()}render(){return t.html`
       <slot></slot>
       <div class="indicator" part="indicator" aria-hidden="true" hidden></div>
-    `}_items(){return[...this.children].filter(e=>!e.hidden)}_childOfHandle(e){let t=e.composedPath(),n=t.findIndex(e=>e instanceof Element&&(e.hasAttribute(`data-sortable-handle`)||(e.getAttribute(`part`)??``).split(/\s+/).includes(`handle`)));return n===-1||t[n].disabled?null:t.slice(n).find(e=>e instanceof Element&&e.parentElement===this)??null}_move(e,t){let n=this._items();e===t||e<0||t<0||t>=n.length||(this.dispatchEvent(new CustomEvent(`pastis-reorder`,{detail:{from:e,to:t},bubbles:!0,composed:!0})),J(`${Y(n[e])}, ${t+1} of ${n.length}`))}_setPicked(e,{announced:t=!0}={}){let n=this._picked;n?.removeAttribute(`data-picked`),this._picked=e,e?.setAttribute(`data-picked`,``),t&&(e?J(`${Y(e)} picked up. Choose its place with another handle, or press Escape.`):n&&J(`${Y(n)} put back`))}_onClick(e){if(this.disabled)return;let t=this._childOfHandle(e);if(!t)return;if(this._suppressClick){this._suppressClick=!1;return}if(!this._picked){this._setPicked(t);return}let n=this._items(),r=n.indexOf(this._picked),i=n.indexOf(t);this._setPicked(null,{announced:r===i}),r!==i&&this._move(r,i)}_onKeydown(e){if(this.disabled)return;if(e.key===`Escape`&&this._picked){this._setPicked(null);return}if(e.key!==`ArrowUp`&&e.key!==`ArrowDown`)return;let t=this._childOfHandle(e);if(!t)return;e.preventDefault();let n=e.composedPath()[0],r=this._items().indexOf(t);this._move(r,r+(e.key===`ArrowUp`?-1:1)),requestAnimationFrame(()=>{n instanceof HTMLElement&&n.isConnected&&!n.matches(`:focus`)&&n.focus()})}_onPointerDown(e){if(this.disabled||e.button!==0||this._press)return;let t=this._childOfHandle(e);t&&(this._press={child:t,pointerId:e.pointerId,startY:e.clientY,dragging:!1,to:null},this.addEventListener(`pointermove`,this._onPointerMove),this.addEventListener(`pointerup`,this._onPointerUp),this.addEventListener(`pointercancel`,this._onPointerUp))}_onPointerMove(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;let n=e.clientY-t.startY;if(!t.dragging){if(Math.abs(n)<yt)return;t.dragging=!0;try{this.setPointerCapture(t.pointerId)}catch{}this._setPicked(null,{announced:!1}),t.child.setAttribute(`data-dragging`,``)}e.preventDefault(),t.child.style.transform=`translateY(${n}px)`,t.to=this._dropIndex(e.clientY,t.child),this._showIndicator(t.to,t.child)}_onPointerUp(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;let{child:n,dragging:r,to:i}=t;this._endPress(),r&&(this._suppressClick=!0,setTimeout(()=>{this._suppressClick=!1},0),!(e.type===`pointercancel`||i===null)&&this._move(this._items().indexOf(n),i))}_endPress(){let e=this._press;if(e){this._press=null,e.child.removeAttribute(`data-dragging`),e.child.style.transform=``,this.shadowRoot?.querySelector(`.indicator`)?.setAttribute(`hidden`,``),this.removeEventListener(`pointermove`,this._onPointerMove),this.removeEventListener(`pointerup`,this._onPointerUp),this.removeEventListener(`pointercancel`,this._onPointerUp);try{this.hasPointerCapture(e.pointerId)&&this.releasePointerCapture(e.pointerId)}catch{}}}_dropIndex(e,t){let n=this._items().filter(e=>e!==t),r=0;for(let t of n){let n=t.getBoundingClientRect();e>n.top+n.height/2&&r++}return r}_showIndicator(e,t){let n=this.shadowRoot?.querySelector(`.indicator`);if(!n)return;let r=this._items().filter(e=>e!==t),i=this.getBoundingClientRect(),a=e<r.length?r[e].getBoundingClientRect().top:r.at(-1)?.getBoundingClientRect().bottom??i.top;n.style.top=`${a-i.top}px`,n.removeAttribute(`hidden`)}};customElements.define(`pastis-sortable`,bt);var xt=class extends t.LitElement{static properties={label:{type:String},helper:{type:String},error:{type:String},disabled:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_items(){return[...this.children].filter(e=>!e.hidden)}_childOfHandle(e){let t=e.composedPath(),n=t.findIndex(e=>e instanceof Element&&(e.hasAttribute(`data-sortable-handle`)||(e.getAttribute(`part`)??``).split(/\s+/).includes(`handle`)));return n===-1||t[n].disabled?null:t.slice(n).find(e=>e instanceof Element&&e.parentElement===this)??null}_move(e,t){let n=this._items();e===t||e<0||t<0||t>=n.length||(this.dispatchEvent(new CustomEvent(`pastis-reorder`,{detail:{from:e,to:t},bubbles:!0,composed:!0})),J(`${Y(n[e])}, ${t+1} of ${n.length}`))}_setPicked(e,{announced:t=!0}={}){let n=this._picked;n?.removeAttribute(`data-picked`),this._picked=e,e?.setAttribute(`data-picked`,``),t&&(e?J(`${Y(e)} picked up. Choose its place with another handle, or press Escape.`):n&&J(`${Y(n)} put back`))}_onClick(e){if(this.disabled)return;let t=this._childOfHandle(e);if(!t)return;if(this._suppressClick){this._suppressClick=!1;return}if(!this._picked){this._setPicked(t);return}let n=this._items(),r=n.indexOf(this._picked),i=n.indexOf(t);this._setPicked(null,{announced:r===i}),r!==i&&this._move(r,i)}_onKeydown(e){if(this.disabled)return;if(e.key===`Escape`&&this._picked){this._setPicked(null);return}if(e.key!==`ArrowUp`&&e.key!==`ArrowDown`)return;let t=this._childOfHandle(e);if(!t)return;e.preventDefault();let n=e.composedPath()[0],r=this._items().indexOf(t);this._move(r,r+(e.key===`ArrowUp`?-1:1)),requestAnimationFrame(()=>{n instanceof HTMLElement&&n.isConnected&&!n.matches(`:focus`)&&n.focus()})}_onPointerDown(e){if(this.disabled||e.button!==0||this._press)return;let t=this._childOfHandle(e);t&&(this._press={child:t,pointerId:e.pointerId,startY:e.clientY,dragging:!1,to:null},this.addEventListener(`pointermove`,this._onPointerMove),this.addEventListener(`pointerup`,this._onPointerUp),this.addEventListener(`pointercancel`,this._onPointerUp))}_onPointerMove(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;let n=e.clientY-t.startY;if(!t.dragging){if(Math.abs(n)<xt)return;t.dragging=!0;try{this.setPointerCapture(t.pointerId)}catch{}this._setPicked(null,{announced:!1}),t.child.setAttribute(`data-dragging`,``)}e.preventDefault(),t.child.style.transform=`translateY(${n}px)`,t.to=this._dropIndex(e.clientY,t.child),this._showIndicator(t.to,t.child)}_onPointerUp(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;let{child:n,dragging:r,to:i}=t;this._endPress(),r&&(this._suppressClick=!0,setTimeout(()=>{this._suppressClick=!1},0),!(e.type===`pointercancel`||i===null)&&this._move(this._items().indexOf(n),i))}_endPress(){let e=this._press;if(e){this._press=null,e.child.removeAttribute(`data-dragging`),e.child.style.transform=``,this.shadowRoot?.querySelector(`.indicator`)?.setAttribute(`hidden`,``),this.removeEventListener(`pointermove`,this._onPointerMove),this.removeEventListener(`pointerup`,this._onPointerUp),this.removeEventListener(`pointercancel`,this._onPointerUp);try{this.hasPointerCapture(e.pointerId)&&this.releasePointerCapture(e.pointerId)}catch{}}}_dropIndex(e,t){let n=this._items().filter(e=>e!==t),r=0;for(let t of n){let n=t.getBoundingClientRect();e>n.top+n.height/2&&r++}return r}_showIndicator(e,t){let n=this.shadowRoot?.querySelector(`.indicator`);if(!n)return;let r=this._items().filter(e=>e!==t),i=this.getBoundingClientRect(),a=e<r.length?r[e].getBoundingClientRect().top:r.at(-1)?.getBoundingClientRect().bottom??i.top;n.style.top=`${a-i.top}px`,n.removeAttribute(`hidden`)}};customElements.define(`pastis-sortable`,St);var Ct=class extends t.LitElement{static properties={label:{type:String},helper:{type:String},error:{type:String},disabled:{type:Boolean,reflect:!0},fill:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -7240,8 +7249,9 @@
 
     .frame:hover { border-color: var(--text-tertiary, #a39b90); }
 
-    .frame:focus-within {
-      border-color: var(--border-focus, #fcba28);
+    .frame:focus-within { border-color: var(--border-focus, #fcba28); }
+    /* The outer ring only for keyboard focus (focus-modality.js): a click shows the border. */
+    :host([focus-keyboard]) .frame:focus-within {
       outline: 2px solid var(--border-focus, #fcba28);
       outline-offset: 2px;
     }
@@ -7260,6 +7270,11 @@
 
     .toolbar:not(.filled) { display: none; }
 
+    :host([fill]) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .field { flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .frame { flex: 1 1 auto; min-height: 0; }
+    :host([fill]) .content { flex: 1 1 auto; }
+
     .content {
       display: flex;
       flex-direction: column;
@@ -7276,7 +7291,7 @@
 
     .helper-text { color: var(--text-tertiary, #a39b90); }
     .error-text { color: var(--text-error, #f45f6b); }
-  `;constructor(){super(),this.disabled=!1,this._toolbarFilled=!1}render(){let e=!!this.error;return t.html`
+  `;constructor(){super(),o(this),this.disabled=!1,this.fill=!1,this._toolbarFilled=!1}render(){let e=!!this.error;return t.html`
       <div class="field ${e?`has-error`:``}">
         ${this.label?t.html`<span class="label">${this.label}</span>`:t.nothing}
         <div class="frame" part="frame">
@@ -7287,7 +7302,7 @@
         </div>
         ${e?t.html`<p class="error-text" role="alert">${this.error}</p>`:this.helper?t.html`<p class="helper-text">${this.helper}</p>`:t.nothing}
       </div>
-    `}updated(e){e.has(`disabled`)&&this._applyDisabled()}_applyDisabled(){for(let e of this.children)e.inert=this.disabled}_focusEditor(e){if(this.disabled)return;let t=this.querySelector(`[contenteditable="true"]`);t&&!t.contains(e.target)&&t.focus()}_onToolbarChange(e){let t=e.target.assignedElements().length>0;t!==this._toolbarFilled&&(this._toolbarFilled=t,this.requestUpdate())}};customElements.define(`pastis-editor`,xt);var X=class extends t.LitElement{static properties={value:{type:String,reflect:!0},label:{type:String},dropTarget:{type:Boolean,reflect:!0,attribute:`drop-target`},over:{type:Boolean,reflect:!0},_count:{state:!0}};static styles=t.css`
+    `}updated(e){e.has(`disabled`)&&this._applyDisabled()}_applyDisabled(){for(let e of this.children)e.inert=this.disabled}_focusEditor(e){if(this.disabled)return;let t=this.querySelector(`[contenteditable="true"]`);t&&!t.contains(e.target)&&t.focus()}_onToolbarChange(e){let t=e.target.assignedElements().length>0;t!==this._toolbarFilled&&(this._toolbarFilled=t,this.requestUpdate())}};customElements.define(`pastis-editor`,Ct);var wt=class extends t.LitElement{static properties={value:{type:String,reflect:!0},label:{type:String},dropTarget:{type:Boolean,reflect:!0,attribute:`drop-target`},over:{type:Boolean,reflect:!0},_count:{state:!0}};static styles=t.css`
     :host {
       display: flex;
       flex-direction: column;
@@ -7361,7 +7376,7 @@
       <div class="cards" part="cards" role="list" aria-label="${e}, ${this._count} ${this._count===1?`item`:`items`}">
         <slot @slotchange=${this._onSlotChange}></slot>
       </div>
-    `}_onSlotChange(e){this._count=e.target.assignedElements().length}_moveHere(){this.dispatchEvent(new CustomEvent(`pastis-kanban-move-here`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-kanban-column`,X);var St=6,Ct=class extends t.LitElement{static properties={disabled:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_onSlotChange(e){this._count=e.target.assignedElements().length}_moveHere(){this.dispatchEvent(new CustomEvent(`pastis-kanban-move-here`,{bubbles:!0,composed:!0}))}};customElements.define(`pastis-kanban-column`,wt);var Tt=6,Et=class extends t.LitElement{static properties={disabled:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; position: relative; }
     :host([hidden]) { display: none; }
 
@@ -7390,7 +7405,7 @@
   `;constructor(){super(),this.disabled=!1,this._press=null,this._picked=null,this._onPointerDown=this._onPointerDown.bind(this),this._onPointerMove=this._onPointerMove.bind(this),this._onPointerUp=this._onPointerUp.bind(this),this._onClick=this._onClick.bind(this),this._onKeydown=this._onKeydown.bind(this),this._onMoveHere=this._onMoveHere.bind(this)}connectedCallback(){super.connectedCallback(),this.addEventListener(`pointerdown`,this._onPointerDown),this.addEventListener(`click`,this._onClick),this.addEventListener(`keydown`,this._onKeydown),this.addEventListener(`pastis-kanban-move-here`,this._onMoveHere)}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener(`pointerdown`,this._onPointerDown),this.removeEventListener(`click`,this._onClick),this.removeEventListener(`keydown`,this._onKeydown),this.removeEventListener(`pastis-kanban-move-here`,this._onMoveHere),this._endPress()}render(){return t.html`
       <div class="columns"><slot></slot></div>
       <div class="indicator" part="indicator" aria-hidden="true" hidden></div>
-    `}_columns(){return[...this.children].filter(e=>e.localName===`pastis-kanban-column`&&!e.hidden)}_cards(e){return[...e.children].filter(e=>!e.hidden)}_cardOfHandle(e){let t=e.composedPath(),n=t.findIndex(e=>e instanceof Element&&(e.hasAttribute(`data-sortable-handle`)||(e.getAttribute(`part`)??``).split(/\s+/).includes(`handle`)));if(n===-1||t[n].disabled)return null;let r=t.slice(n),i=r.find(e=>e instanceof Element&&e.localName===`pastis-kanban-column`&&e.parentElement===this);if(!i)return null;let a=r.find(e=>e instanceof Element&&e.parentElement===i);return a?{card:a,column:i}:null}_where(e,t){return{column:t.value,index:this._cards(t).indexOf(e)}}_move(e,t){if(e.column===t.column&&e.index===t.index)return;let n=this._columns().find(t=>t.value===e.column),r=this._columns().find(e=>e.value===t.column),i=n?this._cards(n)[e.index]:null;if(this.dispatchEvent(new CustomEvent(`pastis-kanban-move`,{detail:{from:e,to:t},bubbles:!0,composed:!0})),i&&r){let e=this._cards(r).length+(n===r?0:1);J(`${Y(i)}, ${r.label||r.value}, ${t.index+1} of ${e}`)}}_setPicked(e){this._picked&&this._picked.card.removeAttribute(`data-picked`),e&&J(`${Y(e.card)} picked up. Choose its place with another handle or a column's Move here, or press Escape.`),this._picked=e,e&&e.card.setAttribute(`data-picked`,``);for(let t of this._columns())t.dropTarget=!!e&&t!==e.column}_onClick(e){if(this.disabled)return;let t=this._cardOfHandle(e);if(!t)return;if(this._suppressClick){this._suppressClick=!1;return}if(!this._picked){this._setPicked(t);return}let n=this._picked;if(this._setPicked(null),n.card===t.card)return;let r=this._where(n.card,n.column),i=this._where(t.card,t.column);this._move(r,i)}_onMoveHere(e){if(this.disabled||!this._picked)return;let t=e.composedPath().find(e=>e instanceof Element&&e.localName===`pastis-kanban-column`);if(!t)return;let n=this._picked;this._setPicked(null),this._move(this._where(n.card,n.column),{column:t.value,index:this._cards(t).length})}_onKeydown(e){if(this.disabled)return;if(e.key===`Escape`&&this._picked){this._setPicked(null);return}if(![`ArrowUp`,`ArrowDown`,`ArrowLeft`,`ArrowRight`].includes(e.key))return;let t=this._cardOfHandle(e);if(!t)return;e.preventDefault();let n=this._where(t.card,t.column);if(e.key===`ArrowUp`||e.key===`ArrowDown`){let r=n.index+(e.key===`ArrowUp`?-1:1);if(r<0||r>=this._cards(t.column).length)return;this._move(n,{column:n.column,index:r});return}let r=this._columns(),i=r[r.indexOf(t.column)+(e.key===`ArrowLeft`?-1:1)];i&&this._move(n,{column:i.value,index:this._cards(i).length})}_onPointerDown(e){if(this.disabled||e.button!==0||this._press)return;let t=this._cardOfHandle(e);t&&(this._press={...t,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,dragging:!1,to:null},this.addEventListener(`pointermove`,this._onPointerMove),this.addEventListener(`pointerup`,this._onPointerUp),this.addEventListener(`pointercancel`,this._onPointerUp))}_onPointerMove(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;if(!t.dragging){if(Math.hypot(e.clientX-t.startX,e.clientY-t.startY)<St)return;t.dragging=!0;try{this.setPointerCapture(t.pointerId)}catch{}this._setPicked(null),t.card.setAttribute(`data-dragging`,``)}e.preventDefault();let n=this._columnAt(e.clientX);for(let e of this._columns())e.over=e===n;if(!n){t.to=null,this.shadowRoot?.querySelector(`.indicator`)?.setAttribute(`hidden`,``);return}let r=this._dropIndex(n,e.clientY,t.card);t.to={column:n.value,index:r},this._showIndicator(n,r,t.card)}_onPointerUp(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;let{card:n,column:r,dragging:i,to:a}=t;this._endPress(),i&&(this._suppressClick=!0,setTimeout(()=>{this._suppressClick=!1},0),!(e.type===`pointercancel`||!a)&&this._move(this._where(n,r),a))}_endPress(){let e=this._press;if(e){this._press=null,e.card.removeAttribute(`data-dragging`);for(let e of this._columns())e.over=!1;this.shadowRoot?.querySelector(`.indicator`)?.setAttribute(`hidden`,``),this.removeEventListener(`pointermove`,this._onPointerMove),this.removeEventListener(`pointerup`,this._onPointerUp),this.removeEventListener(`pointercancel`,this._onPointerUp);try{this.hasPointerCapture(e.pointerId)&&this.releasePointerCapture(e.pointerId)}catch{}}}_columnAt(e){return this._columns().find(t=>{let n=t.getBoundingClientRect();return e>=n.left&&e<=n.right})??null}_dropIndex(e,t,n){let r=0;for(let i of this._cards(e)){if(i===n)continue;let e=i.getBoundingClientRect();t>e.top+e.height/2&&r++}return r}_showIndicator(e,t,n){let r=this.shadowRoot?.querySelector(`.indicator`);if(!r)return;let i=this._cards(e).filter(e=>e!==n),a=this.getBoundingClientRect(),o=e.getBoundingClientRect(),s=t<i.length?i[t].getBoundingClientRect().top:i.at(-1)?.getBoundingClientRect().bottom??o.top+o.height/2;r.style.top=`${s-a.top}px`,r.style.left=`${o.left-a.left+8}px`,r.style.width=`${o.width-16}px`,r.removeAttribute(`hidden`)}};customElements.define(`pastis-kanban-board`,Ct);var wt=0,Tt=class extends t.LitElement{static formAssociated=!0;static properties={label:{type:String},value:{type:String},options:{type:Array,attribute:!1},required:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},helper:{type:String},error:{type:String},name:{type:String,reflect:!0},ariaLabel:{type:String,attribute:`aria-label`},_formDisabled:{state:!0}};static styles=t.css`
+    `}_columns(){return[...this.children].filter(e=>e.localName===`pastis-kanban-column`&&!e.hidden)}_cards(e){return[...e.children].filter(e=>!e.hidden)}_cardOfHandle(e){let t=e.composedPath(),n=t.findIndex(e=>e instanceof Element&&(e.hasAttribute(`data-sortable-handle`)||(e.getAttribute(`part`)??``).split(/\s+/).includes(`handle`)));if(n===-1||t[n].disabled)return null;let r=t.slice(n),i=r.find(e=>e instanceof Element&&e.localName===`pastis-kanban-column`&&e.parentElement===this);if(!i)return null;let a=r.find(e=>e instanceof Element&&e.parentElement===i);return a?{card:a,column:i}:null}_where(e,t){return{column:t.value,index:this._cards(t).indexOf(e)}}_move(e,t){if(e.column===t.column&&e.index===t.index)return;let n=this._columns().find(t=>t.value===e.column),r=this._columns().find(e=>e.value===t.column),i=n?this._cards(n)[e.index]:null;if(this.dispatchEvent(new CustomEvent(`pastis-kanban-move`,{detail:{from:e,to:t},bubbles:!0,composed:!0})),i&&r){let e=this._cards(r).length+(n===r?0:1);J(`${Y(i)}, ${r.label||r.value}, ${t.index+1} of ${e}`)}}_setPicked(e){this._picked&&this._picked.card.removeAttribute(`data-picked`),e&&J(`${Y(e.card)} picked up. Choose its place with another handle or a column's Move here, or press Escape.`),this._picked=e,e&&e.card.setAttribute(`data-picked`,``);for(let t of this._columns())t.dropTarget=!!e&&t!==e.column}_onClick(e){if(this.disabled)return;let t=this._cardOfHandle(e);if(!t)return;if(this._suppressClick){this._suppressClick=!1;return}if(!this._picked){this._setPicked(t);return}let n=this._picked;if(this._setPicked(null),n.card===t.card)return;let r=this._where(n.card,n.column),i=this._where(t.card,t.column);this._move(r,i)}_onMoveHere(e){if(this.disabled||!this._picked)return;let t=e.composedPath().find(e=>e instanceof Element&&e.localName===`pastis-kanban-column`);if(!t)return;let n=this._picked;this._setPicked(null),this._move(this._where(n.card,n.column),{column:t.value,index:this._cards(t).length})}_onKeydown(e){if(this.disabled)return;if(e.key===`Escape`&&this._picked){this._setPicked(null);return}if(![`ArrowUp`,`ArrowDown`,`ArrowLeft`,`ArrowRight`].includes(e.key))return;let t=this._cardOfHandle(e);if(!t)return;e.preventDefault();let n=this._where(t.card,t.column);if(e.key===`ArrowUp`||e.key===`ArrowDown`){let r=n.index+(e.key===`ArrowUp`?-1:1);if(r<0||r>=this._cards(t.column).length)return;this._move(n,{column:n.column,index:r});return}let r=this._columns(),i=r[r.indexOf(t.column)+(e.key===`ArrowLeft`?-1:1)];i&&this._move(n,{column:i.value,index:this._cards(i).length})}_onPointerDown(e){if(this.disabled||e.button!==0||this._press)return;let t=this._cardOfHandle(e);t&&(this._press={...t,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,dragging:!1,to:null},this.addEventListener(`pointermove`,this._onPointerMove),this.addEventListener(`pointerup`,this._onPointerUp),this.addEventListener(`pointercancel`,this._onPointerUp))}_onPointerMove(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;if(!t.dragging){if(Math.hypot(e.clientX-t.startX,e.clientY-t.startY)<Tt)return;t.dragging=!0;try{this.setPointerCapture(t.pointerId)}catch{}this._setPicked(null),t.card.setAttribute(`data-dragging`,``)}e.preventDefault();let n=this._columnAt(e.clientX);for(let e of this._columns())e.over=e===n;if(!n){t.to=null,this.shadowRoot?.querySelector(`.indicator`)?.setAttribute(`hidden`,``);return}let r=this._dropIndex(n,e.clientY,t.card);t.to={column:n.value,index:r},this._showIndicator(n,r,t.card)}_onPointerUp(e){let t=this._press;if(!t||e.pointerId!==t.pointerId)return;let{card:n,column:r,dragging:i,to:a}=t;this._endPress(),i&&(this._suppressClick=!0,setTimeout(()=>{this._suppressClick=!1},0),!(e.type===`pointercancel`||!a)&&this._move(this._where(n,r),a))}_endPress(){let e=this._press;if(e){this._press=null,e.card.removeAttribute(`data-dragging`);for(let e of this._columns())e.over=!1;this.shadowRoot?.querySelector(`.indicator`)?.setAttribute(`hidden`,``),this.removeEventListener(`pointermove`,this._onPointerMove),this.removeEventListener(`pointerup`,this._onPointerUp),this.removeEventListener(`pointercancel`,this._onPointerUp);try{this.hasPointerCapture(e.pointerId)&&this.releasePointerCapture(e.pointerId)}catch{}}}_columnAt(e){return this._columns().find(t=>{let n=t.getBoundingClientRect();return e>=n.left&&e<=n.right})??null}_dropIndex(e,t,n){let r=0;for(let i of this._cards(e)){if(i===n)continue;let e=i.getBoundingClientRect();t>e.top+e.height/2&&r++}return r}_showIndicator(e,t,n){let r=this.shadowRoot?.querySelector(`.indicator`);if(!r)return;let i=this._cards(e).filter(e=>e!==n),a=this.getBoundingClientRect(),o=e.getBoundingClientRect(),s=t<i.length?i[t].getBoundingClientRect().top:i.at(-1)?.getBoundingClientRect().bottom??o.top+o.height/2;r.style.top=`${s-a.top}px`,r.style.left=`${o.left-a.left+8}px`,r.style.width=`${o.width-16}px`,r.removeAttribute(`hidden`)}};customElements.define(`pastis-kanban-board`,Et);var Dt=0,Ot=class extends t.LitElement{static formAssociated=!0;static properties={label:{type:String},value:{type:String},options:{type:Array,attribute:!1},required:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},helper:{type:String},error:{type:String},name:{type:String,reflect:!0},ariaLabel:{type:String,attribute:`aria-label`},_formDisabled:{state:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -7449,8 +7464,8 @@
       margin: 0;
     }
     .helper { color: var(--text-tertiary, #909498); }
-    .error { color: var(--status-error, #f0505e); }
-  `;constructor(){super(),this.label=``,this.value=``,this.options=[],this.required=!1,this.disabled=!1,this._formDisabled=!1,this._id=`pastis-select-${++wt}`,this._internals=this.attachInternals()}get form(){return this._internals.form}get validity(){return this._internals.validity}get validationMessage(){return this._internals.validationMessage}checkValidity(){return this._internals.checkValidity()}reportValidity(){return this._internals.reportValidity()}formResetCallback(){this.value=this._defaultValue??``}formDisabledCallback(e){this._formDisabled=e}formStateRestoreCallback(e){typeof e==`string`&&(this.value=e)}focus(e){this.shadowRoot?.querySelector(`select`)?.focus(e)}willUpdate(e){this.hasUpdated||(this._defaultValue=this.value),e.has(`disabled`)&&this.toggleAttribute(`disabled`,this.disabled)}updated(){let e=this.shadowRoot.querySelector(`select`);e.value!==(this.value??``)&&(e.value=this.value??``),this._internals.setFormValue(this.value??``,this.value??``),e.validity.valid||e.disabled?this._internals.setValidity({}):this._internals.setValidity(e.validity,e.validationMessage||`Choose an option`,e)}render(){let e=this.error?`${this._id}-error`:this.helper?`${this._id}-helper`:null;return t.html`
+    .error { color: var(--text-error, var(--status-error, #f0505e)); }
+  `;constructor(){super(),this.label=``,this.value=``,this.options=[],this.required=!1,this.disabled=!1,this._formDisabled=!1,this._id=`pastis-select-${++Dt}`,this._internals=this.attachInternals()}get form(){return this._internals.form}get validity(){return this._internals.validity}get validationMessage(){return this._internals.validationMessage}checkValidity(){return this._internals.checkValidity()}reportValidity(){return this._internals.reportValidity()}formResetCallback(){this.value=this._defaultValue??``}formDisabledCallback(e){this._formDisabled=e}formStateRestoreCallback(e){typeof e==`string`&&(this.value=e)}focus(e){this.shadowRoot?.querySelector(`select`)?.focus(e)}willUpdate(e){this.hasUpdated||(this._defaultValue=this.value),e.has(`disabled`)&&this.toggleAttribute(`disabled`,this.disabled)}updated(){let e=this.shadowRoot.querySelector(`select`);e.value!==(this.value??``)&&(e.value=this.value??``),this._internals.setFormValue(this.value??``,this.value??``),e.validity.valid||e.disabled?this._internals.setValidity({}):this._internals.setValidity(e.validity,e.validationMessage||`Choose an option`,e)}render(){let e=this.error?`${this._id}-error`:this.helper?`${this._id}-helper`:null;return t.html`
       <div class="field ${this.error?`has-error`:``}">
         ${this.label?t.html`<label for=${this._id}>${this.label}</label>`:``}
         <div class="wrap">
@@ -7477,7 +7492,7 @@
         </div>
         ${this.error?t.html`<p class="error" id="${this._id}-error" role="alert">${this.error}</p>`:this.helper?t.html`<p class="helper" id="${this._id}-helper">${this.helper}</p>`:``}
       </div>
-    `}_onChange(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:this.value},bubbles:!0,composed:!0}))}};customElements.define(`pastis-select`,Tt);var Et=class extends t.LitElement{static properties={label:{type:String},labelHidden:{type:Boolean,attribute:`label-hidden`,reflect:!0},value:{type:String},options:{type:Array,attribute:!1},disabled:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_onChange(e){this.value=e.target.value,this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:this.value},bubbles:!0,composed:!0}))}};customElements.define(`pastis-select`,Ot);var kt=class extends t.LitElement{static properties={label:{type:String},labelHidden:{type:Boolean,attribute:`label-hidden`,reflect:!0},value:{type:String},options:{type:Array,attribute:!1},disabled:{type:Boolean,reflect:!0},size:{type:String,reflect:!0},fullWidth:{type:Boolean,attribute:`full-width`,reflect:!0},variant:{type:String,reflect:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -7538,7 +7553,32 @@
     button[aria-checked="true"]:focus-visible { outline-color: var(--action-primary-text, #0d0d0d); }
 
     :host([disabled]) button { opacity: 0.3; cursor: not-allowed; }
-  `;constructor(){super(),this.label=``,this.labelHidden=!1,this.value=``,this.options=[],this.disabled=!1}focus(e){let t=this._buttons();(t.find(e=>e.getAttribute(`aria-checked`)===`true`)??t[0])?.focus(e)}_buttons(){return[...this.shadowRoot?.querySelectorAll(`button`)??[]]}render(){let e=this.options.findIndex(e=>e.value===this.value),n=e===-1?0:e;return t.html`
+
+    :host([full-width]) .group { display: flex; }
+    :host([full-width]) button { flex: 1 1 0; min-width: 0; }
+
+    :host([size="sm"]) button {
+      min-height: 32px;
+      min-width: 32px;
+      padding: 0 var(--space-sm, 8px);
+      font-size: var(--font-size-caption, 12px);
+    }
+
+    :host([variant="subtle"]) .group { background: transparent; }
+    :host([variant="subtle"]) button {
+      color: var(--text-secondary, #fff);
+      font-weight: var(--font-weight-regular, 400);
+    }
+    :host([variant="subtle"]) button[aria-checked="true"],
+    :host([variant="subtle"]) button[aria-checked="true"]:hover {
+      background: var(--bg-elevated, #383c44);
+      color: var(--text-primary, #f9f4da);
+      font-weight: var(--font-weight-semibold, 600);
+    }
+    :host([variant="subtle"]) button[aria-checked="true"]:focus-visible {
+      outline-color: var(--border-focus, #fcba28);
+    }
+  `;constructor(){super(),this.label=``,this.labelHidden=!1,this.value=``,this.options=[],this.disabled=!1,this.size=`md`,this.fullWidth=!1,this.variant=`default`}focus(e){let t=this._buttons();(t.find(e=>e.getAttribute(`aria-checked`)===`true`)??t[0])?.focus(e)}_buttons(){return[...this.shadowRoot?.querySelectorAll(`button`)??[]]}render(){let e=this.options.findIndex(e=>e.value===this.value),n=e===-1?0:e;return t.html`
       ${this.label?t.html`<span class="label" id="label">${this.label}</span>`:``}
       <div
         class="group"
@@ -7559,7 +7599,7 @@
           >${e.label}</button>
         `)}
       </div>
-    `}_choose(e,{focus:t=!1}={}){let n=this.options[e];!n||this.disabled||(t&&this._buttons()[e]?.focus(),n.value!==this.value&&this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:n.value},bubbles:!0,composed:!0,cancelable:!0}))&&(this.value=n.value))}_onKeydown(e){let t=this._buttons(),n=t.indexOf(e.composedPath()[0]);if(n===-1)return;let r=t.length-1,i=getComputedStyle(this).direction===`rtl`,a={ArrowRight:i?n-1:n+1,ArrowLeft:i?n+1:n-1,ArrowDown:n+1,ArrowUp:n-1,Home:0,End:r}[e.key];a!==void 0&&(e.preventDefault(),this._choose((a+t.length)%t.length,{focus:!0}))}};customElements.define(`pastis-segmented-control`,Et);var Dt=class extends t.LitElement{static styles=t.css`
+    `}_choose(e,{focus:t=!1}={}){let n=this.options[e];!n||this.disabled||(t&&this._buttons()[e]?.focus(),n.value!==this.value&&this.dispatchEvent(new CustomEvent(`pastis-change`,{detail:{value:n.value},bubbles:!0,composed:!0,cancelable:!0}))&&(this.value=n.value))}_onKeydown(e){let t=this._buttons(),n=t.indexOf(e.composedPath()[0]);if(n===-1)return;let r=t.length-1,i=getComputedStyle(this).direction===`rtl`,a={ArrowRight:i?n-1:n+1,ArrowLeft:i?n+1:n-1,ArrowDown:n+1,ArrowUp:n-1,Home:0,End:r}[e.key];a!==void 0&&(e.preventDefault(),this._choose((a+t.length)%t.length,{focus:!0}))}};customElements.define(`pastis-segmented-control`,kt);var X=class extends t.LitElement{static styles=t.css`
     :host {
       display: block;
       background: var(--bg-card, #1e1e1e);
@@ -7568,7 +7608,7 @@
       overflow: hidden;
     }
     :host([hidden]) { display: none; }
-  `;render(){return t.html`<slot></slot>`}},Ot=class extends t.LitElement{static properties={label:{type:String},href:{type:String},icon:{type:String},marker:{type:String},count:{type:Number},meta:{type:String},linkLabel:{type:String,attribute:`link-label`}};static styles=t.css`
+  `;render(){return t.html`<slot></slot>`}},At=class extends t.LitElement{static properties={label:{type:String},href:{type:String},icon:{type:String},marker:{type:String},count:{type:Number},meta:{type:String},linkLabel:{type:String,attribute:`link-label`}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
     :host(:not(:last-child)) .row { border-bottom: var(--border-width, 1px) solid var(--border-subtle, #383c44); }
@@ -7620,7 +7660,7 @@
         ${this.meta?t.html`<span class="meta">${this.meta}</span>`:``}
       </span>
       ${this.count==null?``:t.html`<span class="count" aria-hidden=${this.linkLabel?`true`:t.nothing}>${this.count}</span>`}
-    `;return t.html`<div class="wrap">${this.href?t.html`<a class="row" part="row" href=${this.href} aria-label=${this.linkLabel||t.nothing} @click=${this._onClick}>${e}</a>`:t.html`<div class="row" part="row">${e}</div>`}<slot name="trailing"></slot></div>`}_onClick(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=new CustomEvent(`pastis-navigate`,{detail:{href:this.href},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)||e.preventDefault()}};customElements.define(`pastis-list-group`,Dt),customElements.define(`pastis-list-row`,Ot);var kt=380,At=.6,jt=16,Mt=64,Nt=class extends t.LitElement{static properties={sidebarCollapsed:{type:Boolean,reflect:!0,attribute:`sidebar-collapsed`},detailOpen:{type:Boolean,reflect:!0,attribute:`detail-open`},detailWidth:{type:Number,attribute:`detail-width`},breakpoint:{type:Number},sidebarLabel:{type:String,attribute:`sidebar-label`},detailLabel:{type:String,attribute:`detail-label`},splitterLabel:{type:String,attribute:`splitter-label`},mode:{type:String,reflect:!0},_width:{state:!0}};static styles=t.css`
+    `;return t.html`<div class="wrap">${this.href?t.html`<a class="row" part="row" href=${this.href} aria-label=${this.linkLabel||t.nothing} @click=${this._onClick}>${e}</a>`:t.html`<div class="row" part="row">${e}</div>`}<slot name="trailing"></slot></div>`}_onClick(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=new CustomEvent(`pastis-navigate`,{detail:{href:this.href},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)||e.preventDefault()}};customElements.define(`pastis-list-group`,X),customElements.define(`pastis-list-row`,At);var jt=380,Mt=.6,Nt=16,Pt=64,Ft=class extends t.LitElement{static properties={sidebarCollapsed:{type:Boolean,reflect:!0,attribute:`sidebar-collapsed`},detailOpen:{type:Boolean,reflect:!0,attribute:`detail-open`},detailWidth:{type:Number,attribute:`detail-width`},breakpoint:{type:Number},sidebarLabel:{type:String,attribute:`sidebar-label`},detailLabel:{type:String,attribute:`detail-label`},splitterLabel:{type:String,attribute:`splitter-label`},mode:{type:String,reflect:!0},_width:{state:!0}};static styles=t.css`
     :host {
       display: block;
       box-sizing: border-box;
@@ -7717,7 +7757,7 @@
     @media (forced-colors: active) {
       .splitter:focus-visible::before { background: Highlight; }
     }
-  `;constructor(){super(),this.sidebarCollapsed=!1,this.detailOpen=!1,this.detailWidth=420,this.breakpoint=1024,this._width=0,this._onMediaChange=this._onMediaChange.bind(this)}connectedCallback(){super.connectedCallback(),this._watchMedia(),this._resizeObserver=new ResizeObserver(e=>{this._width=e[0].contentRect.width}),this._resizeObserver.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._unwatchMedia(),this._resizeObserver?.disconnect(),this._resizeObserver=void 0}willUpdate(e){e.has(`breakpoint`)&&this.hasUpdated&&this._watchMedia()}get detailMaxWidth(){let e=this._width||window.innerWidth;return Math.max(380,Math.floor(e*At))}get detailEffectiveWidth(){return this._clamp(Number(this.detailWidth)||380)}_clamp(e){return Math.round(Math.min(Math.max(e,380),this.detailMaxWidth))}_watchMedia(){this._unwatchMedia();let e=Number.isFinite(Number(this.breakpoint))?Number(this.breakpoint):1024;this._media=window.matchMedia(`(min-width: ${e}px)`),this._media.addEventListener(`change`,this._onMediaChange),this._setMode(this._media.matches?`wide`:`narrow`)}_unwatchMedia(){this._media?.removeEventListener(`change`,this._onMediaChange),this._media=void 0}_onMediaChange(e){this._setMode(e.matches?`wide`:`narrow`)}_setMode(e){let t=this.mode;t!==e&&(this.mode=e,t!==void 0&&this.dispatchEvent(new CustomEvent(`pastis-layout-change`,{detail:{mode:e},bubbles:!0,composed:!0})))}render(){if(this.mode!==`wide`)return t.html`<div class="layout" part="layout"><main part="main"><slot></slot></main></div>`;let e=!this.sidebarCollapsed,n=this.detailOpen;return t.html`
+  `;constructor(){super(),this.sidebarCollapsed=!1,this.detailOpen=!1,this.detailWidth=420,this.breakpoint=1024,this._width=0,this._onMediaChange=this._onMediaChange.bind(this)}connectedCallback(){super.connectedCallback(),this._watchMedia(),this._resizeObserver=new ResizeObserver(e=>{this._width=e[0].contentRect.width}),this._resizeObserver.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._unwatchMedia(),this._resizeObserver?.disconnect(),this._resizeObserver=void 0}willUpdate(e){e.has(`breakpoint`)&&this.hasUpdated&&this._watchMedia()}get detailMaxWidth(){let e=this._width||window.innerWidth;return Math.max(380,Math.floor(e*Mt))}get detailEffectiveWidth(){return this._clamp(Number(this.detailWidth)||380)}_clamp(e){return Math.round(Math.min(Math.max(e,380),this.detailMaxWidth))}_watchMedia(){this._unwatchMedia();let e=Number.isFinite(Number(this.breakpoint))?Number(this.breakpoint):1024;this._media=window.matchMedia(`(min-width: ${e}px)`),this._media.addEventListener(`change`,this._onMediaChange),this._setMode(this._media.matches?`wide`:`narrow`)}_unwatchMedia(){this._media?.removeEventListener(`change`,this._onMediaChange),this._media=void 0}_onMediaChange(e){this._setMode(e.matches?`wide`:`narrow`)}_setMode(e){let t=this.mode;t!==e&&(this.mode=e,t!==void 0&&this.dispatchEvent(new CustomEvent(`pastis-layout-change`,{detail:{mode:e},bubbles:!0,composed:!0})))}render(){if(this.mode!==`wide`)return t.html`<div class="layout" part="layout"><main part="main"><slot></slot></main></div>`;let e=!this.sidebarCollapsed,n=this.detailOpen;return t.html`
       <div class="layout" part="layout" style="grid-template-columns: ${[e?`var(--pastis-app-layout-sidebar-width, 260px)`:``,`minmax(0, 1fr)`,n?`${this.detailEffectiveWidth}px`:``].filter(Boolean).join(` `)}">
         ${e?t.html`
           <nav part="sidebar" aria-label=${this.sidebarLabel||`Sidebar`}><slot name="sidebar"></slot></nav>
@@ -7748,7 +7788,7 @@
           </aside>
         `:t.nothing}
       </div>
-    `}_resize(e){let t=this._clamp(e),n=t!==this.detailEffectiveWidth;return this.detailWidth=t,n}_emitResize(){this.dispatchEvent(new CustomEvent(`pastis-resize`,{detail:{width:this.detailEffectiveWidth},bubbles:!0,composed:!0}))}_onSplitterKeydown(e){let t=e.shiftKey?Mt:jt,n=this.detailEffectiveWidth,r;if(e.key===`ArrowLeft`)r=n+t;else if(e.key===`ArrowRight`)r=n-t;else if(e.key===`Home`)r=380;else if(e.key===`End`)r=this.detailMaxWidth;else return;e.preventDefault(),this._resize(r)&&this._emitResize()}_onSplitterDoubleClick(){let e=this.detailMaxWidth;this._resize(this.detailEffectiveWidth>=e?380:e)&&this._emitResize()}_onPointerDown(e){if(e.button===0){e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}this._drag={x:e.clientX,width:this.detailEffectiveWidth},this.toggleAttribute(`data-dragging`,!0)}}_onPointerMove(e){this._drag&&this._resize(this._drag.width+(this._drag.x-e.clientX))}_onPointerUp(){if(!this._drag)return;let e=this._drag.width;this._drag=void 0,this.removeAttribute(`data-dragging`),this.detailEffectiveWidth!==e&&this._emitResize()}};customElements.define(`pastis-app-layout`,Nt);var Pt=class extends t.LitElement{static properties={label:{type:String},_filled:{state:!0}};static styles=t.css`
+    `}_resize(e){let t=this._clamp(e),n=t!==this.detailEffectiveWidth;return this.detailWidth=t,n}_emitResize(){this.dispatchEvent(new CustomEvent(`pastis-resize`,{detail:{width:this.detailEffectiveWidth},bubbles:!0,composed:!0}))}_onSplitterKeydown(e){let t=e.shiftKey?Pt:Nt,n=this.detailEffectiveWidth,r;if(e.key===`ArrowLeft`)r=n+t;else if(e.key===`ArrowRight`)r=n-t;else if(e.key===`Home`)r=380;else if(e.key===`End`)r=this.detailMaxWidth;else return;e.preventDefault(),this._resize(r)&&this._emitResize()}_onSplitterDoubleClick(){let e=this.detailMaxWidth;this._resize(this.detailEffectiveWidth>=e?380:e)&&this._emitResize()}_onPointerDown(e){if(e.button===0){e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}this._drag={x:e.clientX,width:this.detailEffectiveWidth},this.toggleAttribute(`data-dragging`,!0)}}_onPointerMove(e){this._drag&&this._resize(this._drag.width+(this._drag.x-e.clientX))}_onPointerUp(){if(!this._drag)return;let e=this._drag.width;this._drag=void 0,this.removeAttribute(`data-dragging`),this.detailEffectiveWidth!==e&&this._emitResize()}};customElements.define(`pastis-app-layout`,Ft);var It=class extends t.LitElement{static properties={label:{type:String},_filled:{state:!0}};static styles=t.css`
     :host {
       display: flex;
       flex-direction: column;
@@ -7788,7 +7828,7 @@
       <div class="footer ${this._filled.footer?`filled`:``}" part="footer">
         <slot name="footer" @slotchange=${this._onSlotChange}></slot>
       </div>
-    `}_onSlotChange(e){let t=e.target;this._filled={...this._filled,[t.name]:t.assignedNodes({flatten:!0}).length>0}}},Ft=class extends t.LitElement{static properties={label:{type:String},collapsed:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_onSlotChange(e){let t=e.target;this._filled={...this._filled,[t.name]:t.assignedNodes({flatten:!0}).length>0}}},Lt=class extends t.LitElement{static properties={label:{type:String},collapsed:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; margin-block-start: var(--space-sm, 8px); }
     :host([hidden]) { display: none; }
 
@@ -7854,7 +7894,7 @@
       <div id="items" class="items" part="items" role="list" aria-label=${this.label||t.nothing} ?hidden=${this.collapsed}>
         <slot></slot>
       </div>
-    `}_onToggle(){let e=!this.collapsed,t=new CustomEvent(`pastis-toggle`,{detail:{collapsed:e},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)&&(this.collapsed=e)}},It=class extends t.LitElement{static properties={href:{type:String},icon:{type:String},marker:{type:String},label:{type:String},count:{type:Number},countLabel:{type:String,attribute:`count-label`},current:{type:Boolean,reflect:!0}};static styles=t.css`
+    `}_onToggle(){let e=!this.collapsed,t=new CustomEvent(`pastis-toggle`,{detail:{collapsed:e},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)&&(this.collapsed=e)}},Rt=class extends t.LitElement{static properties={href:{type:String},icon:{type:String},marker:{type:String},label:{type:String},count:{type:Number},countLabel:{type:String,attribute:`count-label`},current:{type:Boolean,reflect:!0}};static styles=t.css`
     :host { display: block; }
     :host([hidden]) { display: none; }
 
@@ -7926,7 +7966,7 @@
         </a>
         <slot name="trailing"></slot>
       </div>
-    `}_onKeydown(e){e.key!==`Enter`||this.href||(e.preventDefault(),e.currentTarget.click())}_onClick(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=new CustomEvent(`pastis-navigate`,{detail:{href:this.href},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)||e.preventDefault()}};customElements.define(`pastis-sidebar`,Pt),customElements.define(`pastis-sidebar-section`,Ft),customElements.define(`pastis-sidebar-item`,It);var Lt=class extends t.LitElement{static properties={label:{type:String}};static styles=t.css`
+    `}_onKeydown(e){e.key!==`Enter`||this.href||(e.preventDefault(),e.currentTarget.click())}_onClick(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=new CustomEvent(`pastis-navigate`,{detail:{href:this.href},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)||e.preventDefault()}};customElements.define(`pastis-sidebar`,It),customElements.define(`pastis-sidebar-section`,Lt),customElements.define(`pastis-sidebar-item`,Rt);var zt=class extends t.LitElement{static properties={label:{type:String}};static styles=t.css`
     :host { display: inline-flex; vertical-align: baseline; }
     :host([hidden]) { display: none; }
 
@@ -7957,7 +7997,7 @@
       clip-path: inset(50%);
       white-space: nowrap;
     }
-  `;render(){return this.label?t.html`<kbd part="kbd"><span aria-hidden="true"><slot></slot></span><span class="sr">${this.label}</span></kbd>`:t.html`<kbd part="kbd"><slot></slot></kbd>`}};customElements.define(`pastis-kbd`,Lt);var Rt=4,Z=8,zt=500,Q=typeof HTMLElement<`u`&&typeof HTMLElement.prototype.showPopover==`function`,Bt=class extends t.LitElement{static properties={value:{type:String,reflect:!0},icon:{type:String},disabled:{type:Boolean,reflect:!0},destructive:{type:Boolean,reflect:!0}};static styles=t.css`
+  `;render(){return this.label?t.html`<kbd part="kbd"><span aria-hidden="true"><slot></slot></span><span class="sr">${this.label}</span></kbd>`:t.html`<kbd part="kbd"><slot></slot></kbd>`}};customElements.define(`pastis-kbd`,zt);var Bt=4,Z=8,Vt=500,Q=typeof HTMLElement<`u`&&typeof HTMLElement.prototype.showPopover==`function`,Ht=class extends t.LitElement{static properties={value:{type:String,reflect:!0},icon:{type:String},disabled:{type:Boolean,reflect:!0},destructive:{type:Boolean,reflect:!0}};static styles=t.css`
     :host {
       display: block;
       border-radius: var(--radius-sm, 4px);
@@ -8102,4 +8142,4 @@
         @keydown=${this._onMenuKeydown}
         @click=${this._onMenuClick}
       ><slot></slot></div>
-    `}updated(e){if(!e.has(`open`))return;let t=this._popup;if(t){if(this.open){Q&&!t.matches(`:popover-open`)&&t.showPopover(),this._reposition(),this._listen(!0);let e=this._items();this._focusItem(this._focusOnOpen===`last`?e.length-1:0)}else e.get(`open`)!==void 0&&(Q&&t.matches(`:popover-open`)&&t.hidePopover(),this._listen(!1));(this.open||e.get(`open`)!==void 0)&&this.dispatchEvent(new CustomEvent(`pastis-menu-toggle`,{detail:{open:this.open},bubbles:!0,composed:!0}))}}_listen(e){let t=e?`addEventListener`:`removeEventListener`;document[t](`pointerdown`,this._onDocumentPointerDown,!0),window[t](`resize`,this._reposition),window[t](`scroll`,this._reposition,!0)}_items(){return((this.shadowRoot?.querySelector(`.menu slot`))?.assignedElements({flatten:!0})??[]).filter(e=>e.getAttribute(`role`)===`menuitem`&&!e.hidden)}_focusItem(e){let t=this._items();t.length&&t[(e+t.length)%t.length].focus()}_reposition(){let e=this._popup,t=this._trigger;if(!this.open||!e||!t)return;let n=t.getBoundingClientRect(),{width:r,height:i}=e.getBoundingClientRect(),a=document.documentElement.clientWidth,o=document.documentElement.clientHeight,s=getComputedStyle(this).direction===`rtl`,c=this.align===`end`===s?n.left:n.right-r;c=Math.max(Z,Math.min(c,a-r-Z));let l=n.bottom+Rt,u=n.top-Rt-i,d;d=l+i<=o-Z?l:u>=Z?u:Math.max(Z,Math.min(l,o-i-Z)),e.style.left=`${Math.round(c)}px`,e.style.top=`${Math.round(d)}px`,e.dataset.placement=d===u?`above`:`below`}_onTriggerClick(){this.open?this.close():this.show(`first`)}_onTriggerKeydown(e){(e.key===`ArrowDown`||e.key===`ArrowUp`)&&(e.preventDefault(),this.show(e.key===`ArrowUp`?`last`:`first`))}_onDocumentPointerDown(e){e.composedPath().includes(this)||this.close()}_onMenuClick(e){let t=e.composedPath().find(e=>e instanceof Element&&e.getAttribute?.(`role`)===`menuitem`);t&&this._choose(t)}_onMenuKeydown(e){let t=this._items(),n=t.indexOf(e.composedPath().find(e=>t.includes(e))),r=()=>{e.preventDefault(),e.stopPropagation()};switch(e.key){case`ArrowDown`:r(),this._focusItem(n+1);return;case`ArrowUp`:r(),this._focusItem(n-1);return;case`Home`:r(),this._focusItem(0);return;case`End`:r(),this._focusItem(t.length-1);return;case`Escape`:r(),this.close({focusTrigger:!0});return;case`Tab`:this.close({focusTrigger:!0});return;case`Enter`:case` `:r(),t[n]&&this._choose(t[n]);return}e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(r(),this._typeahead(e.key,t,n))}_typeahead(e,t,n){let r=Date.now();this._typed=r-this._typedAt>zt?e:this._typed+e,this._typedAt=r;let i=this._typed.toLowerCase(),a=i.length>1&&[...i].every(e=>e===i[0])?i[0]:i,o=a.length===1?n+1:n;for(let e=0;e<t.length;e++){let n=(o+e+t.length)%t.length;if(t[n].textContent.trim().toLowerCase().startsWith(a)){t[n].focus();return}}}_choose(e){e.disabled||e.getAttribute(`aria-disabled`)===`true`||(this.close({focusTrigger:!0}),this.dispatchEvent(new CustomEvent(`pastis-select`,{detail:{value:e.value??e.getAttribute(`value`)??``},bubbles:!0,composed:!0})))}};customElements.define(`pastis-menu-item`,Bt),customElements.define(`pastis-menu`,$),e.DETAIL_MAX_RATIO=At,e.DETAIL_MIN_WIDTH=kt,e.PastisAccordion=Te,e.PastisAlert=P,e.PastisAppLayout=Nt,e.PastisAvatar=M,e.PastisBadge=j,e.PastisBreadcrumb=Ee,e.PastisButton=r,e.PastisButtonSplit=i,e.PastisCard=N,e.PastisCarousel=We,e.PastisCheckbox=l,e.PastisCodeBlock=ze,e.PastisCookieBanner=Fe,e.PastisDateField=lt,e.PastisDivider=Ae,e.PastisDrawer=Ne,e.PastisDropdown=Ce,e.PastisEditor=xt,e.PastisEmptyState=Be,e.PastisFileUpload=Pe,e.PastisFilterBar=He,e.PastisFilterChip=Ve,e.PastisFooter=Je,e.PastisHero=je,e.PastisIcon=nt,e.PastisInput=c,e.PastisKanbanBoard=Ct,e.PastisKanbanColumn=X,e.PastisKbd=Lt,e.PastisListGroup=Dt,e.PastisListRow=Ot,e.PastisMenu=$,e.PastisMenuItem=Bt,e.PastisModal=L,e.PastisNav=Ye,e.PastisPagination=De,e.PastisProgress=Oe,e.PastisProjectCard=Xe,e.PastisQuickAdd=ft,e.PastisRadio=Ie,e.PastisRecurrencePicker=_t,e.PastisSearch=Me,e.PastisSection=qe,e.PastisSegmentedControl=Et,e.PastisSelect=Tt,e.PastisShelf=et,e.PastisSidebar=Pt,e.PastisSidebarItem=It,e.PastisSidebarSection=Ft,e.PastisSkeleton=xe,e.PastisSortable=bt,e.PastisSpecTable=$e,e.PastisSpinner=z,e.PastisStatCard=Le,e.PastisStatement=Ze,e.PastisTabBar=at,e.PastisTabBarItem=ot,e.PastisTable=Re,e.PastisTabs=we,e.PastisTag=ke,e.PastisTaskRow=it,e.PastisTestimonial=Ke,e.PastisThemeToggle=Ue,e.PastisTimeField=ut,e.PastisTimeline=Ge,e.PastisToast=R,e.PastisToggle=A,e.PastisTokenSwatch=Qe,e.PastisTooltip=Se,e.iconNames=tt,e.icons=B});
+    `}updated(e){if(!e.has(`open`))return;let t=this._popup;if(t){if(this.open){Q&&!t.matches(`:popover-open`)&&t.showPopover(),this._reposition(),this._listen(!0);let e=this._items();this._focusItem(this._focusOnOpen===`last`?e.length-1:0)}else e.get(`open`)!==void 0&&(Q&&t.matches(`:popover-open`)&&t.hidePopover(),this._listen(!1));(this.open||e.get(`open`)!==void 0)&&this.dispatchEvent(new CustomEvent(`pastis-menu-toggle`,{detail:{open:this.open},bubbles:!0,composed:!0}))}}_listen(e){let t=e?`addEventListener`:`removeEventListener`;document[t](`pointerdown`,this._onDocumentPointerDown,!0),window[t](`resize`,this._reposition),window[t](`scroll`,this._reposition,!0)}_items(){return((this.shadowRoot?.querySelector(`.menu slot`))?.assignedElements({flatten:!0})??[]).filter(e=>e.getAttribute(`role`)===`menuitem`&&!e.hidden)}_focusItem(e){let t=this._items();t.length&&t[(e+t.length)%t.length].focus()}_reposition(){let e=this._popup,t=this._trigger;if(!this.open||!e||!t)return;let n=t.getBoundingClientRect(),{width:r,height:i}=e.getBoundingClientRect(),a=document.documentElement.clientWidth,o=document.documentElement.clientHeight,s=getComputedStyle(this).direction===`rtl`,c=this.align===`end`===s?n.left:n.right-r;c=Math.max(Z,Math.min(c,a-r-Z));let l=n.bottom+Bt,u=n.top-Bt-i,d;d=l+i<=o-Z?l:u>=Z?u:Math.max(Z,Math.min(l,o-i-Z)),e.style.left=`${Math.round(c)}px`,e.style.top=`${Math.round(d)}px`,e.dataset.placement=d===u?`above`:`below`}_onTriggerClick(){this.open?this.close():this.show(`first`)}_onTriggerKeydown(e){(e.key===`ArrowDown`||e.key===`ArrowUp`)&&(e.preventDefault(),this.show(e.key===`ArrowUp`?`last`:`first`))}_onDocumentPointerDown(e){e.composedPath().includes(this)||this.close()}_onMenuClick(e){let t=e.composedPath().find(e=>e instanceof Element&&e.getAttribute?.(`role`)===`menuitem`);t&&this._choose(t)}_onMenuKeydown(e){let t=this._items(),n=t.indexOf(e.composedPath().find(e=>t.includes(e))),r=()=>{e.preventDefault(),e.stopPropagation()};switch(e.key){case`ArrowDown`:r(),this._focusItem(n+1);return;case`ArrowUp`:r(),this._focusItem(n-1);return;case`Home`:r(),this._focusItem(0);return;case`End`:r(),this._focusItem(t.length-1);return;case`Escape`:r(),this.close({focusTrigger:!0});return;case`Tab`:this.close({focusTrigger:!0});return;case`Enter`:case` `:r(),t[n]&&this._choose(t[n]);return}e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(r(),this._typeahead(e.key,t,n))}_typeahead(e,t,n){let r=Date.now();this._typed=r-this._typedAt>Vt?e:this._typed+e,this._typedAt=r;let i=this._typed.toLowerCase(),a=i.length>1&&[...i].every(e=>e===i[0])?i[0]:i,o=a.length===1?n+1:n;for(let e=0;e<t.length;e++){let n=(o+e+t.length)%t.length;if(t[n].textContent.trim().toLowerCase().startsWith(a)){t[n].focus();return}}}_choose(e){e.disabled||e.getAttribute(`aria-disabled`)===`true`||(this.close({focusTrigger:!0}),this.dispatchEvent(new CustomEvent(`pastis-select`,{detail:{value:e.value??e.getAttribute(`value`)??``},bubbles:!0,composed:!0})))}};customElements.define(`pastis-menu-item`,Ht),customElements.define(`pastis-menu`,$),e.DETAIL_MAX_RATIO=Mt,e.DETAIL_MIN_WIDTH=jt,e.PastisAccordion=De,e.PastisAlert=F,e.PastisAppLayout=Ft,e.PastisAvatar=N,e.PastisBadge=M,e.PastisBreadcrumb=Oe,e.PastisButton=r,e.PastisButtonSplit=i,e.PastisCard=P,e.PastisCarousel=Ke,e.PastisCheckbox=d,e.PastisCodeBlock=Ve,e.PastisCookieBanner=Le,e.PastisDateField=dt,e.PastisDivider=Me,e.PastisDrawer=Fe,e.PastisDropdown=Te,e.PastisEditor=Ct,e.PastisEmptyState=He,e.PastisFileUpload=Ie,e.PastisFilterBar=We,e.PastisFilterChip=Ue,e.PastisFooter=Xe,e.PastisHero=Ne,e.PastisIcon=it,e.PastisInput=u,e.PastisKanbanBoard=Et,e.PastisKanbanColumn=wt,e.PastisKbd=zt,e.PastisListGroup=X,e.PastisListRow=At,e.PastisMenu=$,e.PastisMenuItem=Ht,e.PastisModal=R,e.PastisNav=Ze,e.PastisPagination=ke,e.PastisProgress=Ae,e.PastisProjectCard=Qe,e.PastisQuickAdd=mt,e.PastisRadio=Re,e.PastisRecurrencePicker=yt,e.PastisSearch=Pe,e.PastisSection=Ye,e.PastisSegmentedControl=kt,e.PastisSelect=Ot,e.PastisShelf=nt,e.PastisSidebar=It,e.PastisSidebarItem=Rt,e.PastisSidebarSection=Lt,e.PastisSkeleton=Ce,e.PastisSortable=St,e.PastisSpecTable=tt,e.PastisSpinner=Se,e.PastisStatCard=ze,e.PastisStatement=$e,e.PastisTabBar=st,e.PastisTabBarItem=ct,e.PastisTable=Be,e.PastisTabs=Ee,e.PastisTag=je,e.PastisTaskRow=ot,e.PastisTestimonial=Je,e.PastisThemeToggle=Ge,e.PastisTimeField=ft,e.PastisTimeline=qe,e.PastisToast=z,e.PastisToggle=j,e.PastisTokenSwatch=et,e.PastisTooltip=we,e.iconNames=rt,e.icons=B});

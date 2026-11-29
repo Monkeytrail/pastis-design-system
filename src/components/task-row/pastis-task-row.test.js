@@ -470,6 +470,20 @@ describe('pastis-task-row', () => {
       }
     });
 
+    it('a reorderable row stays one line: the handle sits at the end of the title line', async () => {
+      container = await mount(compactList(`
+        <pastis-task-row density="compact" reorderable task-title="Buy oat milk">
+          <span slot="meta" aria-hidden="true" style="grid-column: due">Today</span>
+        </pastis-task-row>`));
+      const height = sr(row()).querySelector('.row').getBoundingClientRect().height;
+      expect(height).toBeLessThanOrEqual(34);
+      const handle = sr(row()).querySelector('.handle').getBoundingClientRect();
+      const toggle = sr(row()).querySelector('.toggle').getBoundingClientRect();
+      const trail = sr(row()).querySelector('.trail').getBoundingClientRect();
+      expect(handle.top).toBe(toggle.top);
+      expect(handle.left).toBeGreaterThanOrEqual(trail.right);
+    });
+
     it('without slotted meta, the built-in meta shows on the title line', async () => {
       container = await mount(compactList('<pastis-task-row density="compact" task-title="Buy oat milk" due="Today 14:00" flagged></pastis-task-row>'));
       const meta = sr(row()).querySelector('.meta');

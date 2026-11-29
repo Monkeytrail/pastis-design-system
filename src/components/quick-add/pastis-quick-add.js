@@ -1,3 +1,4 @@
+import { trackFocusModality } from '../focus-modality.js';
 import { LitElement, html, css, nothing } from 'lit';
 import '../icon/pastis-icon.js';
 
@@ -97,7 +98,8 @@ export class PastisQuickAdd extends LitElement {
     input::placeholder { color: var(--text-tertiary, #a39b90); font-weight: 400; }
     input:hover { border-color: var(--text-tertiary, #a39b90); }
     input:focus { border-color: var(--border-focus, #fcba28); outline: none; }
-    input:focus-visible { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
+    /* The outer ring only for keyboard focus (focus-modality.js). */
+    :host([focus-keyboard]) input:focus { outline: 2px solid var(--border-focus, #fcba28); outline-offset: 2px; }
     input:disabled { opacity: 0.4; cursor: not-allowed; }
 
     button {
@@ -186,6 +188,7 @@ export class PastisQuickAdd extends LitElement {
 
   constructor() {
     super();
+    trackFocusModality(this);
     this.value = '';
     this.tokens = [];
     this.disabled = false;

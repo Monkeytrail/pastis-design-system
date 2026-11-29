@@ -39,6 +39,22 @@ describe('colour tokens', () => {
     }
   });
 
+  it.each(['dark', 'light'])('--action-secondary (secondary buttons\' text) is at least 4.5:1 on every background, and its text on it (%s)', (theme) => {
+    const colours = resolve(theme, ['--action-secondary', '--action-secondary-text', ...BACKGROUNDS]);
+    for (const bg of BACKGROUNDS) {
+      expect(ratio(colours['--action-secondary'], colours[bg]), bg).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(colours['--action-secondary-text'], colours['--action-secondary'])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(['dark', 'light'])('status text (--text-success, -warning, -info, -error) is at least 4.5:1 on every background (%s)', (theme) => {
+    const text = ['--text-success', '--text-warning', '--text-info', '--text-error'];
+    const colours = resolve(theme, [...text, ...BACKGROUNDS]);
+    for (const t of text) for (const bg of BACKGROUNDS) {
+      expect(ratio(colours[t], colours[bg]), `${t} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it.each(['dark', 'light'])('--border-focus is at least 3:1 on every background (%s)', (theme) => {
     const colours = resolve(theme, ['--border-focus', ...BACKGROUNDS]);
     for (const bg of BACKGROUNDS) {
@@ -47,8 +63,6 @@ describe('colour tokens', () => {
   });
 });
 
-const TEXT = ['--text-primary', '--text-secondary', '--text-tertiary', '--text-accent', '--text-error', '--text-code', '--action-secondary'];
-const UI = ['--border-focus', '--pastis-control-border', '--action-primary', '--status-success', '--status-warning', '--status-error', '--status-info'];
 /** [text on top, the colour under it]: buttons and tinted fills. */
 const ON_ACTION = [
   ['--action-primary-text', '--action-primary'],
@@ -75,67 +89,26 @@ describe('calm theme tokens', () => {
     return Object.fromEntries(tokens.map((t, i) => [t, getComputedStyle(spans[i]).color]));
   }
 
-  it.each(['light', 'dark'])('every text token is at least 4.5:1 on every background (calm %s)', (theme) => {
-    const c = resolveCalm(theme, [...TEXT, ...BACKGROUNDS]);
-    for (const t of TEXT) for (const bg of BACKGROUNDS) {
-      expect(ratio(c[t], c[bg]), `${t} on ${bg}`).toBeGreaterThanOrEqual(4.5);
-    }
-  });
-
-  it.each(['light', 'dark'])('focus, accent and status colours are at least 3:1 on every background (calm %s)', (theme) => {
-    const c = resolveCalm(theme, [...UI, ...BACKGROUNDS]);
-    for (const t of UI) for (const bg of BACKGROUNDS) {
-      expect(ratio(c[t], c[bg]), `${t} on ${bg}`).toBeGreaterThanOrEqual(3);
-    }
-  });
-
+  // Contrast is the palette's (the tests above): the calm theme sets no colour.
   it.each(['light', 'dark'])('text on action colours is at least 4.5:1 (calm %s)', (theme) => {
     const c = resolveCalm(theme, ON_ACTION.flat());
     for (const [fg, bg] of ON_ACTION) expect(ratio(c[fg], c[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('is light first: with data-theme unset it is calm light', () => {
-    const unset = resolveCalm(null, ['--bg-primary', '--text-primary', '--action-primary']);
-    el.remove();
-    const light = resolveCalm('light', ['--bg-primary', '--text-primary', '--action-primary']);
-    expect(unset).toEqual(light);
-    expect(light['--action-primary']).toBe('rgb(15, 122, 90)');
-  });
-
-  it('dark is neutral grey, not the warm Pastis brown', () => {
-    const { '--bg-primary': bg } = resolveCalm('dark', ['--bg-primary']);
-    const [r, g, b] = bg.match(/\d+/g).map(Number);
-    expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThanOrEqual(4);
-  });
-
   it.each([
-    ['light', 'rgb(24, 25, 27)'],
-    ['dark', 'rgb(245, 246, 246)'],
-    [null, 'rgb(24, 25, 27)'],
-  ])('data-surface="inverse" flips calm %s to the other calm variant', (theme, expected) => {
-    const c = resolveCalm(theme, ['--bg-primary'], { surface: 'inverse' });
-    expect(c['--bg-primary']).toBe(expected);
+    ['dark', 'rgb(17, 13, 10)'],
+    ['light', 'rgb(244, 241, 234)'],
+    [null, 'rgb(17, 13, 10)'],
+  ])('uses the Pastis palette: calm %s has its background', (theme, bg) => {
+    const c = resolveCalm(theme, ['--bg-primary', '--action-primary']);
+    expect(c['--bg-primary']).toBe(bg);
+    // The yellow accent.
+    expect(c['--action-primary']).toBe('rgb(252, 186, 40)');
   });
 
-  it('calm on an ancestor wins over data-theme on a descendant', () => {
-    el = document.createElement('div');
-    el.dataset.pastisTheme = 'calm';
-    el.innerHTML = '<div data-theme="dark"><span style="color: var(--bg-primary)"></span></div>';
-    document.body.appendChild(el);
-    expect(getComputedStyle(el.querySelector('span')).color).toBe('rgb(24, 25, 27)');
-  });
-
-  it.each([
-    ['dark', 'light', 'rgb(245, 246, 246)'],
-    ['light', 'dark', 'rgb(24, 25, 27)'],
-    ['dark', null, 'rgb(24, 25, 27)'],
-    ['light', null, 'rgb(245, 246, 246)'],
-  ])('under data-theme="%s", a calm element with data-theme=%s follows the nearest one', (outer, own, expected) => {
-    el = document.createElement('div');
-    el.dataset.theme = outer;
-    el.innerHTML = `<div data-pastis-theme="calm" ${own ? `data-theme="${own}"` : ''}><span style="color: var(--bg-primary)"></span></div>`;
-    document.body.appendChild(el);
-    expect(getComputedStyle(el.querySelector('span')).color).toBe(expected);
+  it('data-surface="inverse" flips calm light to the dark palette', () => {
+    const c = resolveCalm('light', ['--bg-primary'], { surface: 'inverse' });
+    expect(c['--bg-primary']).toBe('rgb(17, 13, 10)');
   });
 
   it('without the attribute the Pastis palette is unchanged', () => {

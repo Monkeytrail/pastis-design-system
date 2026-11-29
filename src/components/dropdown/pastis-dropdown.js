@@ -163,7 +163,7 @@ export class PastisDropdown extends LitElement {
     .error-text {
       font-size: 11px;
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
-      color: var(--status-error, #f0505e);
+      color: var(--text-error, var(--status-error, #f0505e));
       text-transform: var(--pastis-label-case, uppercase);
       letter-spacing: var(--pastis-label-letter-spacing, var(--letter-spacing-wide, 0.05em));
     }
