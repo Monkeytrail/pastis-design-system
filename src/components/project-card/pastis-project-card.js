@@ -88,6 +88,11 @@ export class PastisProjectCard extends LitElement {
     :host([reveal]:not([revealed])) .info { opacity: 0; }
 
     .info {
+      --_title-size: clamp(24px, 1.4rem + 0.7vw, 32px);
+      --_meta-gap: 8px;
+      /* Reserve title lines (e.g. 2) plus the meta row (~1.4em), so media bottoms line up
+         across cards in a row while the meta stays directly under the title */
+      min-height: calc(var(--pastis-project-card-title-lines, 0) * 1.15 * var(--_title-size) + var(--_meta-gap) + 1.4em);
       transition: opacity var(--duration-slow, 400ms) var(--ease-standard, ease) 150ms;
     }
 
@@ -142,6 +147,7 @@ export class PastisProjectCard extends LitElement {
       grid-template-columns: auto 1fr auto;
       align-items: baseline;
       gap: 12px;
+      margin-top: var(--_meta-gap);
     }
 
     .index,
@@ -156,13 +162,11 @@ export class PastisProjectCard extends LitElement {
 
     .title {
       font-family: var(--pastis-heading-font, var(--font-family-display, 'Instrument Serif', serif));
-      font-size: clamp(24px, 1.4rem + 0.7vw, 32px);
+      font-size: var(--_title-size);
       font-weight: var(--pastis-heading-weight, var(--font-weight-display, 400));
       line-height: 1.1;
       letter-spacing: -0.01em;
       margin: 0;
-      /* Reserve lines (e.g. 2) so media bottoms line up across cards in a row */
-      min-height: calc(var(--pastis-project-card-title-lines, 0) * 1.15em);
     }
 
     .arrow {
@@ -253,12 +257,12 @@ export class PastisProjectCard extends LitElement {
           </div>
         </div>
         <div class="info">
+          <h3 class="title">${this.heading || ''} <span class="arrow" aria-hidden="true">→</span></h3>
           <div class="meta">
             ${this.index ? html`<span class="index">${this.index}</span>` : html`<span></span>`}
             <span class="client">${this.client || ''}</span>
             ${this.year ? html`<span class="year">${this.year}</span>` : ''}
           </div>
-          <h3 class="title">${this.heading || ''} <span class="arrow" aria-hidden="true">→</span></h3>
           ${this.summary ? html`<p class="summary">${this.summary}</p>` : ''}
         </div>
       </a>

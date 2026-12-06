@@ -47,6 +47,10 @@ export const icons = {
   'chevron-right': svg`<path d="m9 18 6-6-6-6" />`,
   // chevron-left
   'chevron-left': svg`<path d="m15 18-6-6 6-6" />`,
+  // arrow-left
+  'arrow-left': svg`<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />`,
+  // arrow-right
+  'arrow-right': svg`<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />`,
   // chevron-down
   'chevron-down': svg`<path d="m6 9 6 6 6-6" />`,
   // inbox

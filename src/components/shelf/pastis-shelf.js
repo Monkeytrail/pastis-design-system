@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit';
+import '../icon/pastis-icon.js';
 
 /**
  * Horizontal, snapping shelf of slotted items (e.g. project cards).
@@ -88,8 +89,7 @@ export class PastisShelf extends LitElement {
       border: var(--border-width, 1px) solid var(--border-default, #383c44);
       background: transparent;
       color: var(--text-primary, #f9f4da);
-      font-family: var(--pastis-control-font, var(--font-family-mono, 'JetBrains Mono', monospace));
-      font-size: 16px;
+      padding: 0;
       cursor: pointer;
       transition:
         border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
@@ -241,8 +241,8 @@ export class PastisShelf extends LitElement {
         <div class="progress" aria-hidden="true">
           <div class="progress-bar" style="transform: scaleX(${Math.max(this._progress, 0.04)})"></div>
         </div>
-        <button aria-label="Previous" ?disabled=${this._atStart} @click=${() => this._scrollByPage(-1)}>←</button>
-        <button aria-label="Next" ?disabled=${this._atEnd} @click=${() => this._scrollByPage(1)}>→</button>
+        <button aria-label="Previous" ?disabled=${this._atStart} @click=${() => this._scrollByPage(-1)}><pastis-icon name="arrow-left" size="sm"></pastis-icon></button>
+        <button aria-label="Next" ?disabled=${this._atEnd} @click=${() => this._scrollByPage(1)}><pastis-icon name="arrow-right" size="sm"></pastis-icon></button>
       </div>
     `;
   }
