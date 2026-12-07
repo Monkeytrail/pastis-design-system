@@ -4944,7 +4944,7 @@
 
     footer {
       margin: var(--space-lg, 24px);
-      border-radius: var(--radius-2xl, 2px);
+      border-radius: var(--radius-2xl, 24px);
       background: var(--bg-card, #1e1e1e);
       font-family: var(--pastis-control-font, var(--font-family-mono, 'Fira Code', monospace));
       padding: var(--space-4xl, 96px) var(--grid-margin, 40px) var(--space-xl, 32px);
@@ -4952,7 +4952,6 @@
 
     :host([variant="minimal"]) footer {
       padding: var(--space-xl, 32px) var(--grid-margin, 40px);
-      border-radius: 16px;
     }
 
     .inner {
